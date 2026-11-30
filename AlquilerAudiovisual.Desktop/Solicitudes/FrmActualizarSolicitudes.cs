@@ -67,7 +67,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 gestorSolicitud.ActualizarSolicitud(solicitud);
                 MessageBox.Show("Solicitud actualizada correctamente");
 
-                if(ParentForm is FrmPrincipal principal)
+                if (ParentForm is FrmPrincipal principal)
                 {
                     principal.AbrirEnPanel(new FrmListadoSolicitudes());
                 }
@@ -75,6 +75,14 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoSolicitudes());
             }
         }
     }

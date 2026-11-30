@@ -31,8 +31,8 @@
             btnVolver = new Button();
             btnAgregarUsuario = new Button();
             btnEditarDatos = new Button();
-            btnActivarUsuario = new Button();
-            btnDesactivarUsuario = new Button();
+            btnAceptarSolicitud = new Button();
+            btnRechazarSolicitud = new Button();
             dgvSolicitudes = new DataGridView();
             IdSolicitud = new DataGridViewTextBoxColumn();
             FechaSolicitud = new DataGridViewTextBoxColumn();
@@ -44,6 +44,8 @@
             CantidadAsistentes = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
             TipoEvento = new DataGridViewTextBoxColumn();
+            btnCancelarSolicitud = new Button();
+            btnGenerarContratacion = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
             SuspendLayout();
             // 
@@ -78,23 +80,24 @@
             btnEditarDatos.UseVisualStyleBackColor = true;
             btnEditarDatos.Click += btnEditarDatos_Click;
             // 
-            // btnActivarUsuario
+            // btnAceptarSolicitud
             // 
-            btnActivarUsuario.Location = new Point(530, 395);
-            btnActivarUsuario.Name = "btnActivarUsuario";
-            btnActivarUsuario.Size = new Size(126, 23);
-            btnActivarUsuario.TabIndex = 9;
-            btnActivarUsuario.Text = "&Activar usuario";
-            btnActivarUsuario.UseVisualStyleBackColor = true;
+            btnAceptarSolicitud.Location = new Point(567, 395);
+            btnAceptarSolicitud.Name = "btnAceptarSolicitud";
+            btnAceptarSolicitud.Size = new Size(105, 23);
+            btnAceptarSolicitud.TabIndex = 9;
+            btnAceptarSolicitud.Text = "&Aceptar solicitud";
+            btnAceptarSolicitud.UseVisualStyleBackColor = true;
+            btnAceptarSolicitud.Click += btnAceptarSolicitud_Click;
             // 
-            // btnDesactivarUsuario
+            // btnRechazarSolicitud
             // 
-            btnDesactivarUsuario.Location = new Point(662, 395);
-            btnDesactivarUsuario.Name = "btnDesactivarUsuario";
-            btnDesactivarUsuario.Size = new Size(126, 23);
-            btnDesactivarUsuario.TabIndex = 8;
-            btnDesactivarUsuario.Text = "&Desactivar usuario";
-            btnDesactivarUsuario.UseVisualStyleBackColor = true;
+            btnRechazarSolicitud.Location = new Point(678, 395);
+            btnRechazarSolicitud.Name = "btnRechazarSolicitud";
+            btnRechazarSolicitud.Size = new Size(110, 23);
+            btnRechazarSolicitud.TabIndex = 8;
+            btnRechazarSolicitud.Text = "&Rechazar solicitud";
+            btnRechazarSolicitud.UseVisualStyleBackColor = true;
             // 
             // dgvSolicitudes
             // 
@@ -180,17 +183,38 @@
             TipoEvento.Name = "TipoEvento";
             TipoEvento.ReadOnly = true;
             // 
+            // btnCancelarSolicitud
+            // 
+            btnCancelarSolicitud.Location = new Point(450, 395);
+            btnCancelarSolicitud.Name = "btnCancelarSolicitud";
+            btnCancelarSolicitud.Size = new Size(111, 23);
+            btnCancelarSolicitud.TabIndex = 13;
+            btnCancelarSolicitud.Text = "&Cancelar solicitud";
+            btnCancelarSolicitud.UseVisualStyleBackColor = true;
+            btnCancelarSolicitud.Click += btnCancelarSolicitud_Click;
+            // 
+            // btnGenerarContratacion
+            // 
+            btnGenerarContratacion.Location = new Point(654, 451);
+            btnGenerarContratacion.Name = "btnGenerarContratacion";
+            btnGenerarContratacion.Size = new Size(134, 23);
+            btnGenerarContratacion.TabIndex = 14;
+            btnGenerarContratacion.Text = "&Generar contratacion";
+            btnGenerarContratacion.UseVisualStyleBackColor = true;
+            // 
             // FrmListadoSolicitudes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(800, 493);
+            Controls.Add(btnGenerarContratacion);
+            Controls.Add(btnCancelarSolicitud);
             Controls.Add(btnVolver);
             Controls.Add(btnAgregarUsuario);
             Controls.Add(btnEditarDatos);
-            Controls.Add(btnActivarUsuario);
-            Controls.Add(btnDesactivarUsuario);
+            Controls.Add(btnAceptarSolicitud);
+            Controls.Add(btnRechazarSolicitud);
             Controls.Add(dgvSolicitudes);
             Name = "FrmListadoSolicitudes";
             Text = "FrmListadoSolicitudes";
@@ -203,8 +227,8 @@
         private Button btnVolver;
         private Button btnAgregarUsuario;
         private Button btnEditarDatos;
-        private Button btnActivarUsuario;
-        private Button btnDesactivarUsuario;
+        private Button btnAceptarSolicitud;
+        private Button btnRechazarSolicitud;
         private DataGridView dgvSolicitudes;
         private DataGridViewTextBoxColumn IdSolicitud;
         private DataGridViewTextBoxColumn FechaSolicitud;
@@ -216,5 +240,7 @@
         private DataGridViewTextBoxColumn CantidadAsistentes;
         private DataGridViewTextBoxColumn Estado;
         private DataGridViewTextBoxColumn TipoEvento;
+        private Button btnCancelarSolicitud;
+        private Button btnGenerarContratacion;
     }
 }

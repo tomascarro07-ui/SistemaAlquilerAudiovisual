@@ -1,12 +1,6 @@
 ﻿using AlquilerAudiovisual.Dominio;
+using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Solicitudes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace AlquilerAudiovisual.Desktop.Solicitudes
 {
@@ -40,10 +34,18 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 MessageBox.Show("Por favor seleccione una solicitud para editar.");
                 return;
             }
+
             if (dgvSolicitudes.SelectedRows[0].DataBoundItem is not Solicitud solicitud)
             {
                 return;
             }
+
+            if(solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada)
+            {
+                MessageBox.Show("No se puede modificar una solicitud rechazada o cancelada");
+                return;
+            }
+
             if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmActualizarSolicitudes(solicitud));
@@ -57,9 +59,80 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
 
         private void btnVolver_Click(object sender, EventArgs e)
         {
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.MostrarInicio();
+            }
+        }
+
+        private void btnCancelarSolicitud_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para desactivar");
+                return;
+            }
+
+            if (dgvSolicitudes.SelectedRows[0].DataBoundItem is not Solicitud solicitud)
+            {
+                return;
+            }
+
+            if (solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada)
+            {
+                return;
+            }
+
+            try
+            {
+                if (!gestorSolicitudes.ActualizarSolicitud(solicitud))
+                {
+                    MessageBox.Show("No se encontro la solicitud");
+                    return;
+                }
+                DialogResult respuesta = MessageBox.Show("Una vez cancelada la solicitud no podra realizar ninguna acción en la misma. ¿Desea hacerlo?", "Contratacion", MessageBoxButtons.YesNo);
+                if (respuesta == DialogResult.Yes)
+                {
+                    solicitud.Estado = EstadoSolicitud.Cancelada;
+                    gestorSolicitudes.ActualizarSolicitud(solicitud);
+                    CargarSolicitudes();
+                    MessageBox.Show("Solicitud cancelada");
+                }
+            }
+            catch (Exception ex)
+            {
+                CargarSolicitudes();
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnAceptarSolicitud_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para aceptarla");
+                return;
+            }
+            if (dgvSolicitudes.SelectedRows[0].DataBoundItem is not Solicitud solicitud)
+            {
+                return;
+            }
+
+            try
+            {
+                solicitud.Estado = EstadoSolicitud.Aceptada;
+                gestorSolicitudes.ActualizarSolicitud(solicitud);
+                CargarSolicitudes();
+                DialogResult respuesta = MessageBox.Show("Solicitud aceptada. ¿Desea generar la contratación ahora?", "Contratacion", MessageBoxButtons.YesNo);
+                if(respuesta == DialogResult.Yes)
+                {
+                    // Cuando lo tengamos abrir el form de contratación aca!!
+                }
+            }
+            catch (Exception ex)
+            {
+                CargarSolicitudes();
+                MessageBox.Show(ex.Message);
             }
         }
     }

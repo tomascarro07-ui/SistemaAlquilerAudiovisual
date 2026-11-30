@@ -201,6 +201,7 @@
             btnGenerarContratacion.TabIndex = 14;
             btnGenerarContratacion.Text = "&Generar contratacion";
             btnGenerarContratacion.UseVisualStyleBackColor = true;
+            btnGenerarContratacion.Click += btnGenerarContratacion_Click;
             // 
             // FrmListadoSolicitudes
             // 

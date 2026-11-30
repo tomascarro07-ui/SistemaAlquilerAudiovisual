@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlquilerAudiovisual.Dominio")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff52165f3678f004ee37b55f77978b82bc737d54")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d5b62e2fc60ec66a1e514579432c0cd02feff34")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlquilerAudiovisual.Dominio")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlquilerAudiovisual.Dominio")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

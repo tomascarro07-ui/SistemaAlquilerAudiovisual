@@ -10,6 +10,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
         public FrmListadoSolicitudes()
         {
             InitializeComponent();
+            dgvSolicitudes.AutoGenerateColumns = false;
             CargarSolicitudes();
         }
 
@@ -40,7 +41,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 return;
             }
 
-            if(solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada)
+            if (solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada)
             {
                 MessageBox.Show("No se puede modificar una solicitud rechazada o cancelada");
                 return;
@@ -124,15 +125,43 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 gestorSolicitudes.ActualizarSolicitud(solicitud);
                 CargarSolicitudes();
                 DialogResult respuesta = MessageBox.Show("Solicitud aceptada. ¿Desea generar la contratación ahora?", "Contratacion", MessageBoxButtons.YesNo);
-                if(respuesta == DialogResult.Yes)
+                if (respuesta == DialogResult.Yes)
                 {
-                    // Cuando lo tengamos abrir el form de contratación aca!!
+                    if(ParentForm is FrmPrincipal principal)
+                    {
+                        principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
+                    }
                 }
             }
             catch (Exception ex)
             {
                 CargarSolicitudes();
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnGenerarContratacion_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para editar.");
+                return;
+            }
+
+            if (dgvSolicitudes.SelectedRows[0].DataBoundItem is not Solicitud solicitud)
+            {
+                return;
+            }
+
+            if (solicitud.Estado != EstadoSolicitud.Aceptada)
+            {
+                MessageBox.Show("No se puede generar la contratación de una solicitud que no ha sido aceptada");
+                return;
+            }
+
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
             }
         }
     }

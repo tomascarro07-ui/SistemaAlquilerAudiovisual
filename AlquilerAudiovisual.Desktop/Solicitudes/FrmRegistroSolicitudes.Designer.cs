@@ -122,6 +122,7 @@
             // 
             // dtpFechaInicio
             // 
+            dtpFechaInicio.Format = DateTimePickerFormat.Short;
             dtpFechaInicio.Location = new Point(110, 113);
             dtpFechaInicio.Name = "dtpFechaInicio";
             dtpFechaInicio.Size = new Size(200, 23);

@@ -16,6 +16,9 @@
     <Compile Update="Contrataciones\FrmPreparacionEquipamiento.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Contrataciones\FrmRegistroContrataciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Contrataciones\FrmRegistroPagos.cs">
       <SubType>Form</SubType>
     </Compile>

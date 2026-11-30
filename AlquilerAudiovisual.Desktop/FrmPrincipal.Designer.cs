@@ -130,6 +130,7 @@
             listadoDeContratacionesToolStripMenuItem.Name = "listadoDeContratacionesToolStripMenuItem";
             listadoDeContratacionesToolStripMenuItem.Size = new Size(230, 22);
             listadoDeContratacionesToolStripMenuItem.Text = "&Listado de contrataciones";
+            listadoDeContratacionesToolStripMenuItem.Click += listadoDeContratacionesToolStripMenuItem_Click;
             // 
             // preparaciónDeEquipamientoToolStripMenuItem
             // 

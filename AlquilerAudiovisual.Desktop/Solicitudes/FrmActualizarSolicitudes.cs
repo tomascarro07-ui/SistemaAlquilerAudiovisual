@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Net.Sockets;
 using System.Text;
 using System.Windows.Forms;
 
@@ -44,11 +45,13 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             if (cbClientes.SelectedItem is not Cliente cliente)
             {
                 MessageBox.Show("Seleccione un cliente");
+                return;
             }
 
             if (cbTipoEvento.SelectedItem is not TipoEvento tipoEvento)
             {
                 MessageBox.Show("Seleccione un tipo de evento");
+                return;
             }
 
             try
@@ -59,6 +62,19 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 solicitud.FechaFin = DateOnly.FromDateTime(dtpFechaFin.Value);
                 solicitud.HoraInicio = TimeOnly.FromDateTime(dtpHoraInicio.Value);
                 solicitud.HoraFin = TimeOnly.FromDateTime(dtpHoraFin.Value);
+                solicitud.TipoEvento = tipoEvento;
+
+                gestorSolicitud.ActualizarSolicitud(solicitud);
+                MessageBox.Show("Solicitud actualizada correctamente");
+
+                if(ParentForm is FrmPrincipal principal)
+                {
+                    principal.AbrirEnPanel(new FrmListadoSolicitudes());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
     }

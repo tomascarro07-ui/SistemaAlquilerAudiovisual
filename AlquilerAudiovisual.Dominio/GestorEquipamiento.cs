@@ -1,6 +1,7 @@
 ﻿using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
+using System.Collections.Immutable;
 
 namespace AlquilerAudiovisual.Dominio
 {
@@ -16,7 +17,7 @@ namespace AlquilerAudiovisual.Dominio
 
         public bool ActualizarEquipoIdentificable(EquipoIdentificable equipo)
         {
-            if (dalEquipamiento.ObtenerEquipoPorId(equipo.IdEquipo) == null)
+            if(dalEquipamiento.ObtenerEquipoPorId(equipo.IdEquipo) == null)
             {
                 throw new Exception("El equipo no existe");
             }
@@ -55,29 +56,30 @@ namespace AlquilerAudiovisual.Dominio
             return dalEquipamiento.LeerCaracteristicas(idEquipo);
         }
 
-        public int AgregarTipoEquipamiento(TipoEquipamiento tipoEquipamiento)
+        public int AgregarTipoEquipamiento(TipoEquipamiento tipo)
         {
-            if (string.IsNullOrWhiteSpace(tipoEquipamiento.Nombre))
+            if (string.IsNullOrWhiteSpace(tipo.Nombre))
             {
                 throw new Exception("El nombre del tipo de equipamiento es obligatorio");
             }
-            if (dalEquipamiento.LeerTiposEquipamientos().Any(t => t.Nombre.Equals(tipoEquipamiento.Nombre, StringComparison.OrdinalIgnoreCase)))
+
+            if(dalEquipamiento.LeerTiposEquipamientos().Any(t => t.Nombre.Equals(tipo.Nombre, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new Exception("Ya existe un tipo de equipamiento con ese nombre");
             }
-            return dalEquipamiento.AgregarTipoEquipamiento(tipoEquipamiento);
+            return dalEquipamiento.AgregarTipoEquipamiento(tipo);
         }
 
         public List<TipoEquipamiento> LeerTiposEquipamientos()
         {
-            return dalEquipamiento.LeerTiposEquipamientos();
+           return dalEquipamiento.LeerTiposEquipamientos();
         }
 
         public int AgregarDeposito(Deposito deposito)
         {
-            if (string.IsNullOrWhiteSpace(deposito.Nombre) || string.IsNullOrWhiteSpace(deposito.Direccion))
+            if(string.IsNullOrWhiteSpace(deposito.Nombre) || string.IsNullOrWhiteSpace(deposito.Direccion))
             {
-                throw new Exception("El nombre y la dirección del depósito son obligatorios");
+                throw new Exception("El nombre y la dirección del depósito son obligatorias");
             }
             return dalEquipamiento.AgregarDeposito(deposito);
         }
@@ -93,17 +95,15 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("El motivo del mantenimiento es obligatorio");
             }
+
             if (string.IsNullOrWhiteSpace(mantenimiento.Tipo))
             {
-                throw new Exception("El tipo de mantenimiento es obligatorio");
+                throw new Exception("El tipo de matenimiento es obligatorio");
             }
-            if (mantenimiento.Costo < 0)
+
+            if(mantenimiento.Costo < 0)
             {
                 throw new Exception("El costo no puede ser negativo");
-            }
-            if (dalEquipamiento.ObtenerEquipoPorId(mantenimiento.EquipoIdentificable.IdEquipo) is not EquipoIdentificable)
-            {
-                throw new Exception("El equipo del mantenimiento no existe o no es un equipo identificable");
             }
             return dalEquipamiento.AgregarMantenimiento(mantenimiento);
         }
@@ -119,38 +119,49 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("La marca y el modelo son obligatorios");
             }
+
             if (equipo.TipoEquipamiento.IdTipoEquipamiento <= 0 || equipo.Deposito.IdDeposito <= 0)
             {
                 throw new Exception("Debe seleccionar el tipo de equipamiento y el depósito");
             }
+
             if (equipo.Caracteristicas.Any(c => string.IsNullOrWhiteSpace(c.Nombre) || string.IsNullOrWhiteSpace(c.Valor)))
             {
-                throw new Exception("Las características deben tener nombre y valor");
+                throw new Exception("Las caracteristicas deben tener nombre y valor");
             }
         }
 
         private void ValidarEquipoIdentificable(EquipoIdentificable equipo)
         {
             ValidarEquipo(equipo);
-            if (string.IsNullOrWhiteSpace(equipo.NumeroSerie) || string.IsNullOrWhiteSpace(equipo.CodigoInterno))
+            if(string.IsNullOrWhiteSpace(equipo.NumeroSerie) || string.IsNullOrWhiteSpace(equipo.CodigoInterno))
             {
                 throw new Exception("El número de serie y el código interno son obligatorios");
             }
-            List<EquipoIdentificable> otros = dalEquipamiento.LeerEquipos().OfType<EquipoIdentificable>().Where(e => e.IdEquipo != equipo.IdEquipo).ToList();
-            if (otros.Any(e => e.NumeroSerie == equipo.NumeroSerie))
+
+            List<EquipoIdentificable> equiposIdentificables = new List<EquipoIdentificable>();
+            foreach(var e in dalEquipamiento.LeerEquipos())
+            {
+                if(e is EquipoIdentificable identificable && identificable.IdEquipo != equipo.IdEquipo)
+                {
+                    equiposIdentificables.Add(identificable);
+                }
+            }
+            if(equiposIdentificables.Any(e => e.NumeroSerie == equipo.NumeroSerie))
             {
                 throw new Exception("Ya existe un equipo con ese número de serie");
             }
-            if (otros.Any(e => e.CodigoInterno == equipo.CodigoInterno))
+
+            if(equiposIdentificables.Any(e => e.CodigoInterno == equipo.CodigoInterno))
             {
-                throw new Exception("Ya existe un equipo con ese código interno");
+                throw new Exception("Ya existe un equipo con ese codigo interno");
             }
         }
 
         private void ValidarEquipoPorCantidad(EquipoPorCantidad equipo)
         {
             ValidarEquipo(equipo);
-            if (equipo.Stock < 0)
+            if(equipo.Stock < 0)
             {
                 throw new Exception("El stock no puede ser negativo");
             }

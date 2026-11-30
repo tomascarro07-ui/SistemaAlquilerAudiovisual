@@ -10,6 +10,7 @@ namespace AlquilerAudiovisual.Desktop.Clientes
         {
             InitializeComponent();
             CargarClientes();
+            dgvClientes.AutoGenerateColumns = false;
         }
         private void CargarClientes()
         {

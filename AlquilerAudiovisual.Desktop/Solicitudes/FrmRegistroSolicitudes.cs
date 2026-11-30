@@ -49,7 +49,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
 
             if(cbClientes.SelectedItem is not Cliente cliente)
             {
-                MessageBox.Show("Seleccione un tipo de evento.");
+                MessageBox.Show("Seleccione un tipo de cliente.");
                 return;
             }
 

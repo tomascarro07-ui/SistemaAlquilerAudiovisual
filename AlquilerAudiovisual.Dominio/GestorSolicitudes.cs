@@ -3,6 +3,7 @@ using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
+using System.Reflection.Metadata;
 
 namespace AlquilerAudiovisual.Dominio
 {
@@ -11,17 +12,12 @@ namespace AlquilerAudiovisual.Dominio
         private readonly IDalSolicitud dalSolicitud = new SolicitudDb();
         private readonly IDalCliente dalCliente = new ClienteDb();
         private readonly IDalContratacion dalContratacion = new ContratacionDb();
-
         public int AgregarSolicitud(Solicitud solicitud)
         {
             ValidarSolicitud(solicitud, true);
-            if (solicitud.FechaInicio < solicitud.FechaSolicitud)
+            if(solicitud.FechaInicio < solicitud.FechaSolicitud)
             {
                 throw new Exception("La fecha de inicio no puede ser anterior a la fecha de la solicitud");
-            }
-            if (solicitud.Estado != EstadoSolicitud.Pendiente)
-            {
-                throw new Exception("Una solicitud nueva debe estar pendiente");
             }
             return dalSolicitud.AgregarSolicitud(solicitud);
         }
@@ -29,30 +25,30 @@ namespace AlquilerAudiovisual.Dominio
         public bool ActualizarSolicitud(Solicitud solicitud)
         {
             Solicitud? actual = dalSolicitud.ObtenerSolicitudPorId(solicitud.IdSolicitud);
-            if (actual == null)
+            if(actual == null)
             {
                 throw new Exception("La solicitud no existe");
             }
-            if (actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
+            if(actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
             {
                 throw new Exception("No se puede modificar una solicitud rechazada o cancelada");
             }
             ValidarSolicitud(solicitud, false);
 
-            if (solicitud.Estado != actual.Estado)
+            if(solicitud.Estado != actual.Estado)
             {
                 EstadoSolicitud desde = actual.Estado;
                 EstadoSolicitud hasta = solicitud.Estado;
-                bool transicionValida =
-                    (desde == EstadoSolicitud.Pendiente && hasta != EstadoSolicitud.Pendiente) ||
+
+                bool transicionValida = (desde == EstadoSolicitud.Pendiente && hasta != EstadoSolicitud.Pendiente) ||
                     (desde == EstadoSolicitud.Modificada && (hasta == EstadoSolicitud.Aceptada || hasta == EstadoSolicitud.Rechazada || hasta == EstadoSolicitud.Cancelada)) ||
                     (desde == EstadoSolicitud.Aceptada && hasta == EstadoSolicitud.Cancelada);
                 if (!transicionValida)
                 {
                     throw new Exception($"No se puede pasar de {desde} a {hasta}");
                 }
-                bool tieneContratacion = dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == solicitud.IdSolicitud);
-                if (hasta == EstadoSolicitud.Cancelada && tieneContratacion)
+                bool tieneContratacion = dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == actual.IdSolicitud);
+                if(hasta == EstadoSolicitud.Cancelada && tieneContratacion)
                 {
                     throw new Exception("No se puede cancelar una solicitud que ya tiene una contratación");
                 }
@@ -62,7 +58,7 @@ namespace AlquilerAudiovisual.Dominio
 
         public Solicitud? ObtenerSolicitudPorId(int idSolicitud)
         {
-            return dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
+           return dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
         }
 
         public List<Solicitud> LeerSolicitudes()
@@ -76,7 +72,8 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("El nombre del tipo de evento es obligatorio");
             }
-            if (dalSolicitud.LeerTiposEventos().Any(t => t.Nombre.Equals(tipo.Nombre, StringComparison.OrdinalIgnoreCase)))
+
+            if(dalSolicitud.LeerTiposEventos().Any(t => t.Nombre.Equals(tipo.Nombre, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new Exception("Ya existe un tipo de evento con ese nombre");
             }

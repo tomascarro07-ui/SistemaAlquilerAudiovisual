@@ -28,7 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dvgClientes = new DataGridView();
+            dgvClientes = new DataGridView();
+            btnDesactivarUsuario = new Button();
+            btnActivarUsuario = new Button();
+            btnEditarDatos = new Button();
+            btnAgregarUsuario = new Button();
+            btnVolver = new Button();
             ColIdCliente = new DataGridViewTextBoxColumn();
             ColDocumento = new DataGridViewTextBoxColumn();
             ColNombre = new DataGridViewTextBoxColumn();
@@ -37,27 +42,73 @@
             ColDireccion = new DataGridViewTextBoxColumn();
             ColActivo = new DataGridViewTextBoxColumn();
             ColTipoCliente = new DataGridViewTextBoxColumn();
-            btnDesactivarUsuario = new Button();
-            btnActivarUsuario = new Button();
-            btnEditarDatos = new Button();
-            btnAgregarUsuario = new Button();
-            btnVolver = new Button();
-            ((System.ComponentModel.ISupportInitialize)dvgClientes).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
             SuspendLayout();
             // 
-            // dvgClientes
+            // dgvClientes
             // 
-            dvgClientes.AllowUserToAddRows = false;
-            dvgClientes.BackgroundColor = SystemColors.Window;
-            dvgClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dvgClientes.Columns.AddRange(new DataGridViewColumn[] { ColIdCliente, ColDocumento, ColNombre, ColTelefono, ColCorreo, ColDireccion, ColActivo, ColTipoCliente });
-            dvgClientes.Location = new Point(12, 12);
-            dvgClientes.MultiSelect = false;
-            dvgClientes.Name = "dvgClientes";
-            dvgClientes.ReadOnly = true;
-            dvgClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dvgClientes.Size = new Size(776, 377);
-            dvgClientes.TabIndex = 0;
+            dgvClientes.AllowUserToAddRows = false;
+            dgvClientes.BackgroundColor = SystemColors.Window;
+            dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvClientes.Columns.AddRange(new DataGridViewColumn[] { ColIdCliente, ColDocumento, ColNombre, ColTelefono, ColCorreo, ColDireccion, ColActivo, ColTipoCliente });
+            dgvClientes.Location = new Point(12, 12);
+            dgvClientes.MultiSelect = false;
+            dgvClientes.Name = "dgvClientes";
+            dgvClientes.ReadOnly = true;
+            dgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvClientes.Size = new Size(776, 377);
+            dgvClientes.TabIndex = 0;
+            // 
+            // btnDesactivarUsuario
+            // 
+            btnDesactivarUsuario.Location = new Point(662, 395);
+            btnDesactivarUsuario.Name = "btnDesactivarUsuario";
+            btnDesactivarUsuario.Size = new Size(126, 23);
+            btnDesactivarUsuario.TabIndex = 2;
+            btnDesactivarUsuario.Text = "&Desactivar usuario";
+            btnDesactivarUsuario.UseVisualStyleBackColor = true;
+            btnDesactivarUsuario.Click += btnDesactivarUsuario_Click;
+            // 
+            // btnActivarUsuario
+            // 
+            btnActivarUsuario.Location = new Point(530, 395);
+            btnActivarUsuario.Name = "btnActivarUsuario";
+            btnActivarUsuario.Size = new Size(126, 23);
+            btnActivarUsuario.TabIndex = 3;
+            btnActivarUsuario.Text = "&Activar usuario";
+            btnActivarUsuario.UseVisualStyleBackColor = true;
+            btnActivarUsuario.Click += btnActivarUsuario_Click;
+            // 
+            // btnEditarDatos
+            // 
+            btnEditarDatos.Location = new Point(12, 395);
+            btnEditarDatos.Name = "btnEditarDatos";
+            btnEditarDatos.Size = new Size(139, 23);
+            btnEditarDatos.TabIndex = 4;
+            btnEditarDatos.Text = "&Editar datos de usuario";
+            btnEditarDatos.UseVisualStyleBackColor = true;
+            btnEditarDatos.Click += btnEditarDatos_Click;
+            // 
+            // btnAgregarUsuario
+            // 
+            btnAgregarUsuario.Location = new Point(157, 395);
+            btnAgregarUsuario.Name = "btnAgregarUsuario";
+            btnAgregarUsuario.Size = new Size(101, 23);
+            btnAgregarUsuario.TabIndex = 5;
+            btnAgregarUsuario.Text = "&Agregar usuario";
+            btnAgregarUsuario.UseVisualStyleBackColor = true;
+            btnAgregarUsuario.Click += btnAgregarUsuario_Click;
+            // 
+            // btnVolver
+            // 
+            btnVolver.BackColor = SystemColors.MenuBar;
+            btnVolver.Location = new Point(12, 451);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(92, 28);
+            btnVolver.TabIndex = 6;
+            btnVolver.Text = "&Volver";
+            btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += button1_Click;
             // 
             // ColIdCliente
             // 
@@ -115,57 +166,6 @@
             ColTipoCliente.Name = "ColTipoCliente";
             ColTipoCliente.ReadOnly = true;
             // 
-            // btnDesactivarUsuario
-            // 
-            btnDesactivarUsuario.Location = new Point(662, 395);
-            btnDesactivarUsuario.Name = "btnDesactivarUsuario";
-            btnDesactivarUsuario.Size = new Size(126, 23);
-            btnDesactivarUsuario.TabIndex = 2;
-            btnDesactivarUsuario.Text = "&Desactivar usuario";
-            btnDesactivarUsuario.UseVisualStyleBackColor = true;
-            btnDesactivarUsuario.Click += btnDesactivarUsuario_Click;
-            // 
-            // btnActivarUsuario
-            // 
-            btnActivarUsuario.Location = new Point(530, 395);
-            btnActivarUsuario.Name = "btnActivarUsuario";
-            btnActivarUsuario.Size = new Size(126, 23);
-            btnActivarUsuario.TabIndex = 3;
-            btnActivarUsuario.Text = "&Activar usuario";
-            btnActivarUsuario.UseVisualStyleBackColor = true;
-            btnActivarUsuario.Click += btnActivarUsuario_Click;
-            // 
-            // btnEditarDatos
-            // 
-            btnEditarDatos.Location = new Point(12, 395);
-            btnEditarDatos.Name = "btnEditarDatos";
-            btnEditarDatos.Size = new Size(139, 23);
-            btnEditarDatos.TabIndex = 4;
-            btnEditarDatos.Text = "&Editar datos de usuario";
-            btnEditarDatos.UseVisualStyleBackColor = true;
-            btnEditarDatos.Click += btnEditarDatos_Click;
-            // 
-            // btnAgregarUsuario
-            // 
-            btnAgregarUsuario.Location = new Point(157, 395);
-            btnAgregarUsuario.Name = "btnAgregarUsuario";
-            btnAgregarUsuario.Size = new Size(101, 23);
-            btnAgregarUsuario.TabIndex = 5;
-            btnAgregarUsuario.Text = "&Agregar usuario";
-            btnAgregarUsuario.UseVisualStyleBackColor = true;
-            btnAgregarUsuario.Click += btnAgregarUsuario_Click;
-            // 
-            // btnVolver
-            // 
-            btnVolver.BackColor = SystemColors.MenuBar;
-            btnVolver.Location = new Point(12, 451);
-            btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(92, 28);
-            btnVolver.TabIndex = 6;
-            btnVolver.Text = "&Volver";
-            btnVolver.UseVisualStyleBackColor = false;
-            btnVolver.Click += button1_Click;
-            // 
             // FrmListadoClientes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -177,10 +177,10 @@
             Controls.Add(btnEditarDatos);
             Controls.Add(btnActivarUsuario);
             Controls.Add(btnDesactivarUsuario);
-            Controls.Add(dvgClientes);
+            Controls.Add(dgvClientes);
             Name = "FrmListadoClientes";
             Text = "FrmListadoClientes";
-            ((System.ComponentModel.ISupportInitialize)dvgClientes).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
             ResumeLayout(false);
         }
 
@@ -188,6 +188,10 @@
 
         private DataGridView dgvClientes;
         private Button btnDesactivarUsuario;
+        private Button btnActivarUsuario;
+        private Button btnEditarDatos;
+        private Button btnAgregarUsuario;
+        private Button btnVolver;
         private DataGridViewTextBoxColumn ColIdCliente;
         private DataGridViewTextBoxColumn ColDocumento;
         private DataGridViewTextBoxColumn ColNombre;
@@ -196,11 +200,5 @@
         private DataGridViewTextBoxColumn ColDireccion;
         private DataGridViewTextBoxColumn ColActivo;
         private DataGridViewTextBoxColumn ColTipoCliente;
-        private Button btnActivarUsuario;
-        private Button btnEditarDatos;
-        private Button btnAgregarUsuario;
-        private Button btnVolver;
-        private DataGridView dgvSolicitudes;
-        private DataGridView dvgClientes;
     }
 }

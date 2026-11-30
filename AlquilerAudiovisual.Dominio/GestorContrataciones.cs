@@ -11,29 +11,27 @@ namespace AlquilerAudiovisual.Dominio
         private readonly IDalContratacion dalContratacion = new ContratacionDb();
         private readonly IDalSolicitud dalSolicitud = new SolicitudDb();
         private readonly IDalDevolucion dalDevolucion = new DevolucionDb();
-
         public int AgregarContratacion(Contratacion contratacion)
         {
-            if (contratacion.FechaFinAlquiler < contratacion.FechaInicioAlquiler)
+            if(contratacion.FechaFinAlquiler < contratacion.FechaInicioAlquiler)
             {
                 throw new Exception("La fecha de fin del alquiler no puede ser anterior a la de inicio");
             }
+            
             Solicitud? solicitud = dalSolicitud.ObtenerSolicitudPorId(contratacion.IdSolicitud);
-            if (solicitud == null)
+            if(solicitud == null)
             {
                 throw new Exception("La solicitud no existe");
             }
-            if (solicitud.Estado != EstadoSolicitud.Aceptada)
+
+            if(solicitud.Estado != EstadoSolicitud.Aceptada)
             {
                 throw new Exception("Solo se puede contratar una solicitud aceptada");
             }
-            if (dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == contratacion.IdSolicitud))
+
+            if(dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == contratacion.IdSolicitud))
             {
                 throw new Exception("La solicitud ya tiene una contratación");
-            }
-            if (contratacion.Estado != EstadoContratacion.PendientePreparacion)
-            {
-                throw new Exception("Una contratación nueva debe estar pendiente de preparación");
             }
             return dalContratacion.AgregarContratacion(contratacion);
         }
@@ -44,42 +42,89 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("La fecha de fin del alquiler no puede ser anterior a la de inicio");
             }
+
             Contratacion? actual = dalContratacion.ObtenerContratacionPorId(contratacion.IdContratacion);
             if (actual == null)
             {
-                throw new Exception("La contratación no existe");
+                throw new Exception("La contratacion no existe");
             }
+
             if (contratacion.IdSolicitud != actual.IdSolicitud)
             {
-                throw new Exception("No se puede cambiar la solicitud de una contratación");
+                throw new Exception("No se puede cambiar la solicitud de una contratacion");
             }
-            bool cambioFechas = contratacion.FechaInicioAlquiler != actual.FechaInicioAlquiler || contratacion.FechaFinAlquiler != actual.FechaFinAlquiler;
-            if (cambioFechas && actual.Estado != EstadoContratacion.PendientePreparacion)
+
+            if (contratacion.FechaInicioAlquiler != actual.FechaInicioAlquiler || contratacion.FechaFinAlquiler != actual.FechaFinAlquiler)
             {
-                throw new Exception("Solo se pueden modificar las fechas de una contratación pendiente de preparación");
+                if (actual.Estado != EstadoContratacion.PendientePreparacion)
+                {
+                    throw new Exception("Solo se puede modificar las fechas de una contratacion pendiente de preparación");
+                }
             }
 
             if (contratacion.Estado != actual.Estado)
             {
                 EstadoContratacion desde = actual.Estado;
                 EstadoContratacion hasta = contratacion.Estado;
-                bool transicionValida =
-                    (desde == EstadoContratacion.PendientePreparacion && hasta == EstadoContratacion.EnPreparacion) ||
-                    (desde == EstadoContratacion.EnPreparacion && (hasta == EstadoContratacion.Entregada || hasta == EstadoContratacion.PendientePreparacion)) ||
-                    (desde == EstadoContratacion.Entregada && hasta == EstadoContratacion.Finalizada);
+
+                bool transicionValida = false;
+
+                if (desde == EstadoContratacion.PendientePreparacion && hasta == EstadoContratacion.EnPreparacion)
+                {
+                    transicionValida = true;
+                }
+
+                if (desde == EstadoContratacion.EnPreparacion && hasta == EstadoContratacion.Entregada)
+                {
+                    transicionValida = true;
+                }
+
+                if (desde == EstadoContratacion.EnPreparacion && hasta == EstadoContratacion.PendientePreparacion)
+                {
+                    transicionValida = true;
+                }
+
+                if (desde == EstadoContratacion.Entregada && hasta == EstadoContratacion.Finalizada)
+                {
+                    transicionValida = true;
+                }
+
                 if (!transicionValida)
                 {
                     throw new Exception($"No se puede pasar de {desde} a {hasta}");
                 }
-                bool preparacionCompletada = dalContratacion.LeerPreparaciones()
-                    .Any(p => p.Contratacion.IdContratacion == contratacion.IdContratacion && p.Estado == EstadoPreparacion.Completada);
-                if (hasta == EstadoContratacion.Entregada && !preparacionCompletada)
+
+                if(contratacion.Estado == EstadoContratacion.Entregada)
                 {
-                    throw new Exception("La preparación del equipamiento todavía no está completada");
+                    bool totalEquipamientoEntregado = false;
+                    foreach(var preparacion in dalContratacion.LeerPreparaciones())
+                    {
+                        if(preparacion.Contratacion.IdContratacion == contratacion.IdContratacion && preparacion.Estado == EstadoPreparacion.Completada)
+                        {
+                            totalEquipamientoEntregado = true;
+                        }
+                    }
+                    if (!totalEquipamientoEntregado)
+                    {
+                        throw new Exception("La preparación del equipamiento todavía no está completa");
+                    }
                 }
-                if (hasta == EstadoContratacion.Finalizada && !dalDevolucion.LeerDevoluciones().Any(d => d.Contratacion.IdContratacion == contratacion.IdContratacion))
+
+                if(contratacion.Estado == EstadoContratacion.Finalizada)
                 {
-                    throw new Exception("No se puede finalizar una contratación sin registrar su devolución");
+                    bool tieneRegistradaDevolucion = false;
+                    foreach(var devolucion in dalDevolucion.LeerDevoluciones())
+                    {
+                        if(devolucion.Contratacion.IdContratacion == contratacion.IdContratacion)
+                        {
+                            tieneRegistradaDevolucion = true;
+                        }
+                    }
+
+                    if (!tieneRegistradaDevolucion)
+                    {
+                        throw new Exception("No se puede finalizar una contratación sin registrar su devolución");
+                    }
                 }
             }
             return dalContratacion.ActualizarContratacion(contratacion);
@@ -98,20 +143,22 @@ namespace AlquilerAudiovisual.Dominio
         public int AgregarPreparacion(Preparacion preparacion)
         {
             Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(preparacion.Contratacion.IdContratacion);
-            if (contratacion == null)
+            if(contratacion == null)
             {
                 throw new Exception("La contratación no existe");
             }
-            if (contratacion.Estado != EstadoContratacion.PendientePreparacion)
+
+            if(contratacion.Estado != EstadoContratacion.PendientePreparacion)
             {
                 throw new Exception("Solo se puede preparar una contratación pendiente de preparación");
             }
-            if (preparacion.Estado != EstadoPreparacion.EnCurso)
+            if(preparacion.Estado != EstadoPreparacion.EnCurso)
             {
                 throw new Exception("Una preparación nueva debe estar en curso");
             }
+
             int idPreparacion = dalContratacion.AgregarPreparacion(preparacion);
-            contratacion.CambiarEstado(EstadoContratacion.EnPreparacion, "Preparación iniciada");
+            contratacion.CambiarEstado(EstadoContratacion.EnPreparacion, "Preparacion iniciada");
             dalContratacion.ActualizarContratacion(contratacion);
             return idPreparacion;
         }
@@ -119,26 +166,29 @@ namespace AlquilerAudiovisual.Dominio
         public bool ActualizarPreparacion(Preparacion preparacion)
         {
             Preparacion? actual = dalContratacion.LeerPreparaciones().FirstOrDefault(p => p.IdPreparacion == preparacion.IdPreparacion);
-            if (actual == null)
+            if(actual == null)
             {
                 throw new Exception("La preparación no existe");
             }
-            if (preparacion.Contratacion.IdContratacion != actual.Contratacion.IdContratacion)
+
+            if(preparacion.Contratacion.IdContratacion != actual.Contratacion.IdContratacion)
             {
-                throw new Exception("No se puede cambiar la contratación de una preparación");
+                throw new Exception("No se puede cambiar la contratacion de una preparación");
             }
-            if (actual.Estado != EstadoPreparacion.EnCurso)
+
+            if(actual.Estado != EstadoPreparacion.EnCurso)
             {
                 throw new Exception("Solo se puede modificar una preparación en curso");
             }
+
             bool actualizada = dalContratacion.ActualizarPreparacion(preparacion);
 
-            if (preparacion.Estado == EstadoPreparacion.Cancelada)
+            if(preparacion.Estado == EstadoPreparacion.Cancelada)
             {
                 Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(actual.Contratacion.IdContratacion);
-                if (contratacion != null && contratacion.Estado == EstadoContratacion.EnPreparacion)
+                if(contratacion != null && contratacion.Estado == EstadoContratacion.EnPreparacion)
                 {
-                    contratacion.CambiarEstado(EstadoContratacion.PendientePreparacion, "Preparación cancelada");
+                    contratacion.CambiarEstado(EstadoContratacion.PendientePreparacion, "Preparacion cancelada");
                     dalContratacion.ActualizarContratacion(contratacion);
                 }
             }
@@ -152,28 +202,35 @@ namespace AlquilerAudiovisual.Dominio
 
         public int AgregarTarifa(Tarifa tarifa)
         {
-            if (tarifa.DiasContrato <= 0 || tarifa.PrecioVigente <= 0)
+            if(tarifa.DiasContrato <= 0 || tarifa.PrecioVigente <= 0)
             {
-                throw new Exception("Los días de contrato y el precio deben ser mayores a 0");
+                throw new Exception("Los dias de contrato y el precio deben ser mayores a 0");
             }
-            if (tarifa.FechaFin < tarifa.FechaInicio)
+
+            if(tarifa.FechaFin < tarifa.FechaInicio)
             {
                 throw new Exception("La fecha de fin no puede ser anterior a la de inicio");
             }
-            if (tarifa.TipoEvento.IdTipoEvento <= 0 || tarifa.TipoCliente.IdTipoCliente <= 0 || tarifa.TipoEquipamiento.IdTipoEquipamiento <= 0)
+
+            if(tarifa.TipoEvento.IdTipoEvento <= 0 || tarifa.TipoCliente.IdTipoCliente <= 0 || tarifa.TipoEquipamiento.IdTipoEquipamiento <= 0)
             {
                 throw new Exception("Debe seleccionar el tipo de evento, de cliente y de equipamiento");
             }
-            bool seSuperpone = dalContratacion.LeerTarifas().Any(t =>
-                t.TipoEvento.IdTipoEvento == tarifa.TipoEvento.IdTipoEvento &&
-                t.TipoCliente.IdTipoCliente == tarifa.TipoCliente.IdTipoCliente &&
-                t.TipoEquipamiento.IdTipoEquipamiento == tarifa.TipoEquipamiento.IdTipoEquipamiento &&
-                t.DiasContrato == tarifa.DiasContrato &&
-                t.FechaInicio <= tarifa.FechaFin &&
-                tarifa.FechaInicio <= t.FechaFin);
-            if (seSuperpone)
+
+            foreach(Tarifa existente in dalContratacion.LeerTarifas())
             {
-                throw new Exception("Ya existe una tarifa para ese evento, cliente, equipamiento y días en ese período");
+                bool esMismaTarifa = existente.TipoEvento.IdTipoEvento == tarifa.TipoEvento.IdTipoEvento
+                    && existente.TipoCliente.IdTipoCliente == tarifa.TipoCliente.IdTipoCliente
+                    && existente.TipoEquipamiento.IdTipoEquipamiento == tarifa.TipoEquipamiento.IdTipoEquipamiento
+                    && existente.DiasContrato == tarifa.DiasContrato;
+
+                bool fechasSePisan = existente.FechaInicio <= tarifa.FechaFin
+                    && tarifa.FechaInicio <= existente.FechaFin;
+
+                if (esMismaTarifa && fechasSePisan)
+                {
+                    throw new Exception("Ya existe una tarifa para ese evento, cliente, equipamiento y días en ese periodo");
+                }
             }
             return dalContratacion.AgregarTarifa(tarifa);
         }

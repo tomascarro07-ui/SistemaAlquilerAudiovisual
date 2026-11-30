@@ -44,7 +44,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             {
                 return;
             }
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmActualizarSolicitudes(solicitud));
             }
@@ -53,6 +53,14 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
         private bool IsSelectedRowValid()
         {
             return dgvSolicitudes.SelectedRows.Count > 0;
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.MostrarInicio();
+            }
         }
     }
 }

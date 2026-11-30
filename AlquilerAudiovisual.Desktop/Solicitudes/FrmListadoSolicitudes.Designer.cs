@@ -56,6 +56,7 @@
             btnVolver.TabIndex = 12;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
             // 
             // btnAgregarUsuario
             // 

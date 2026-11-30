@@ -10,7 +10,7 @@ namespace AlquilerAudiovisual.Dominio
         public int AgregarCliente(Cliente cliente)
         {
             ValidarCliente(cliente);
-            if (dalCliente.ObtenerPorDocumento(cliente.Documento) != null)
+            if(dalCliente.ObtenerPorDocumento(cliente.Documento) != null)
             {
                 throw new Exception("Ya existe un cliente con ese documento");
             }
@@ -21,7 +21,7 @@ namespace AlquilerAudiovisual.Dominio
         {
             ValidarCliente(cliente);
             Cliente? existente = dalCliente.ObtenerPorDocumento(cliente.Documento);
-            if (existente != null && existente.IdCliente != cliente.IdCliente)
+            if(existente != null && cliente.IdCliente != existente.IdCliente)
             {
                 throw new Exception("Ya existe otro cliente con ese documento");
             }
@@ -31,7 +31,7 @@ namespace AlquilerAudiovisual.Dominio
         public bool DesactivarCliente(int idCliente)
         {
             Cliente? cliente = dalCliente.ObtenerClientePorId(idCliente);
-            if (cliente == null)
+            if(cliente == null)
             {
                 return false;
             }
@@ -49,11 +49,6 @@ namespace AlquilerAudiovisual.Dominio
             return dalCliente.ObtenerClientePorId(idCliente);
         }
 
-        public Cliente? ObtenerPorDocumento(string documento) 
-        {
-            return dalCliente.ObtenerPorDocumento(documento);
-        }
-
         public int AgregarTipoCliente(TipoCliente tipo)
         {
             if (string.IsNullOrWhiteSpace(tipo.Nombre))
@@ -67,24 +62,29 @@ namespace AlquilerAudiovisual.Dominio
         {
             return dalCliente.LeerTipoClientes();
         }
+
         private void ValidarCliente(Cliente cliente)
         {
             if (string.IsNullOrWhiteSpace(cliente.Documento))
             {
                 throw new Exception("El documento es obligatorio");
             }
+
             if (string.IsNullOrWhiteSpace(cliente.Nombre))
             {
                 throw new Exception("El nombre es obligatorio");
             }
+
             if (string.IsNullOrWhiteSpace(cliente.Telefono))
             {
-                throw new Exception("El teléfono es obligatorio");
+                throw new Exception("El telefono es obligatorio");
             }
+
             if (string.IsNullOrWhiteSpace(cliente.Direccion))
             {
-                throw new Exception("La dirección es obligatoria");
+                throw new Exception("La direccion es obligatoria");
             }
+
             if (cliente.TipoCliente == null)
             {
                 throw new Exception("Debe seleccionar un tipo de cliente");

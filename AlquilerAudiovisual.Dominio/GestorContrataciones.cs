@@ -339,5 +339,58 @@ namespace AlquilerAudiovisual.Dominio
         {
             return dalEquipamiento.LeerSeleccionesEquipos(idPreparacion);
         }
+
+        public void AgregarCobroTarifa(int idContratacion, CobroTarifa cobro)
+        {
+            if (cobro.PrecioAplicado <= 0)
+            {
+                throw new Exception("El precio debe ser mayor a 0");
+            }
+
+            if(cobro.CantidadUnidades <= 0)
+            {
+                throw new Exception("La cantidad debe ser mayor a 0");
+            }
+
+            bool tarifaExiste = false;
+            foreach(Tarifa tarifa in dalContratacion.LeerTarifas())
+            {
+                if(tarifa.IdTarifa == cobro.Tarifa.IdTarifa)
+                {
+                    tarifaExiste = true;
+                }
+            }
+
+            if (!tarifaExiste)
+            {
+                throw new Exception("La tarifa no existe");
+            }
+
+            Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(idContratacion);
+
+            if(contratacion == null)
+            {
+                throw new Exception("La contratacion no existe");
+            }
+
+            if(contratacion.Estado != EstadoContratacion.PendientePreparacion)
+            {
+                throw new Exception("Solo se puede agregar cobros a una contratación pendiente de preparación");
+            }
+
+            foreach (CobroTarifa existente in dalContratacion.LeerCobrosTarifas(idContratacion))
+            {
+                if(existente.Tarifa.IdTarifa == cobro.Tarifa.IdTarifa)
+                {
+                    throw new Exception("La tarifa ya fue agregada a la contratación");
+                }
+            }
+            dalContratacion.AgregarCobroTarifa(idContratacion, cobro);
+        }
+
+        public List<CobroTarifa> LeerCobrosTarifas(int idContratacion)
+        {
+            return dalContratacion.LeerCobrosTarifas(idContratacion);
+        }
     }
 }

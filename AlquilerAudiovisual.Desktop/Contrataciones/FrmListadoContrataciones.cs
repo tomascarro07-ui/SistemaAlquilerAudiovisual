@@ -67,7 +67,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 Preparacion? enCurso = null;
                 foreach (var p in gestorContratacion.LeerPreparaciones())
                 {
-                    if (p.Contratacion.IdContratacion == contratacion.IdContratacion && enCurso.Estado == EstadoPreparacion.EnCurso)
+                    if (p.Contratacion.IdContratacion == contratacion.IdContratacion && p.Estado == EstadoPreparacion.EnCurso)
                     {
                         enCurso = p;
                     }

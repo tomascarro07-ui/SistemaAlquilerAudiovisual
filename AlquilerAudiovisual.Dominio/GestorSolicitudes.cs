@@ -20,7 +20,15 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("La fecha de inicio no puede ser anterior a la fecha de la solicitud");
             }
-            return dalSolicitud.AgregarSolicitud(solicitud);
+
+            int idSolicitud = dalSolicitud.AgregarSolicitud(solicitud);
+
+            foreach(DetalleSolicitud detalle in solicitud.Detalles)
+            {
+                AgregarDetalleSolicitud(idSolicitud, detalle);
+            }
+
+            return idSolicitud;
         }
 
         public bool ActualizarSolicitud(Solicitud solicitud)

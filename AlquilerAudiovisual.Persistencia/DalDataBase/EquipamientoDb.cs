@@ -1,4 +1,5 @@
 ﻿using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Persistencia.Interfaces;
@@ -616,6 +617,142 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                         );
                 }
                 return null;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public void AgregarEquipoContratado(int idContratacion, EquipoContratado equipoContratado)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("INSERT INTO EquipoContratado(Cantidad, TipoEquipamiento, IdContratacion) " +
+                    "VALUES(@Cantidad, @IdTipoEquipamiento, @IdContratacion)", connection);
+                command.Parameters.AddWithValue("@Cantidad", equipoContratado.Cantidad);
+                command.Parameters.AddWithValue("@IdTipoEquipamiento", equipoContratado.TipoEquipamiento.IdTipoEquipamiento);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public List<EquipoContratado> LeerEquiposContratados(int idContratacion)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            List<EquipoContratado> equipos = [];
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT ec.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion" +
+                    "FROM EquipoContratado ec" +
+                    "INNER JOIN TipoEquipamiento te ON ec.IdTipoEquipamiento = te.IdTipoEquipamiento" +
+                    "WHERE ec.IdContratacion = @IdContratacion", connection);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    TipoEquipamiento tipoEquipamiento = new TipoEquipamiento
+                    {
+                        IdTipoEquipamiento = reader.GetInt32(reader.GetOrdinal("IdTipoEquipamiento")),
+                        Nombre = reader.GetString(reader.GetOrdinal("Nombre")),
+                        Descripcion = reader.IsDBNull(reader.GetOrdinal("Descripcion")) ? null : reader.GetString(reader.GetOrdinal("Descripcion"))
+                    };
+
+                    EquipoContratado equipoContratado = new EquipoContratado
+                    {
+                        Cantidad = reader.GetInt32(reader.GetOrdinal("Cantidad")),
+                        TipoEquipamiento = tipoEquipamiento
+                    };
+                    equipos.Add(equipoContratado);
+                }
+                return equipos;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public void AgregarSeleccionEquipo(int idPreparacion, SeleccionEquipo seleccion)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("INSERT INTO SeleccionEquipo(Cantidad, IdEquipo, IdPreparacion) " +
+                    "VALUES(@Cantidad, @IdEquipo, @IdPreparacion) " +
+                    "WHERE IdPreparacion = @IdPreparacion", connection);
+                command.Parameters.AddWithValue("@IdPreparacion", idPreparacion);
+                command.Parameters.AddWithValue("@Cantidad", seleccion.Cantidad);
+                command.Parameters.AddWithValue("@IdEquipo", seleccion.Equipo.IdEquipo);
+                command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public List<SeleccionEquipo> LeerSeleccionesEquipos(int idPreparacion)
+        {
+            List<SeleccionEquipo> selecciones = [];
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                SqlCommand command = new SqlCommand("SELECT s.Cantidad, s.IdEquipo " +
+                    "FROM SeleccionEquipo " +
+                    "WHERE s.IdPreparacion = @IdPreparacion", connection);
+                command.Parameters.AddWithValue("@IdPreparacion", idPreparacion);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    Equipo? equipo = ObtenerEquipoPorId(reader.GetInt32(reader.GetOrdinal("IdEquipo")));
+                    if(equipo != null)
+                    {
+                        SeleccionEquipo seleccion = new SeleccionEquipo
+                        {
+                            Cantidad = reader.GetInt32(reader.GetOrdinal("Cantidad")),
+                            Equipo = equipo
+                        };
+                        selecciones.Add(seleccion);
+                    }
+                }
+                return selecciones;
             }
             catch (Exception ex)
             {

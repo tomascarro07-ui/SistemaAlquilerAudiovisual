@@ -403,7 +403,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                             CobroTarifa cobro = new CobroTarifa
                             {
                                 CantidadUnidades = reader.GetInt32(reader.GetOrdinal("CantidadUnidades")),
-                                PrecioAplicado = reader.GetInt32(reader.GetOrdinal("PrecioAplicado")),
+                                PrecioAplicado = reader.GetDecimal(reader.GetOrdinal("PrecioAplicado")),
                                 Tarifa = tarifa
                             };
                             cobros.Add(cobro);

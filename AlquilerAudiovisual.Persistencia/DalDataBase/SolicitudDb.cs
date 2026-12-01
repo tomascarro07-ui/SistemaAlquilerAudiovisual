@@ -315,7 +315,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
 
         public List<DetalleSolicitud> LeerDetallesSolicitudes(int idSolicitud)
         {
-            List < DetalleSolicitud > detalles = [];
+            List <DetalleSolicitud> detalles = [];
             SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
             try
             {

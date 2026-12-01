@@ -287,17 +287,17 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             return null;
         }
 
-        public void AgregarDetallesSolicitud(int idSolicitud, DetalleSolicitud detalle)
+        public void AgregarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalle)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("INSERT INTO DetalleSolicitud(IdSolicitud, Cantidad, TipoEquipamiento) " +
-                    "VALUES(@IdSolicitud, @Cantidad, @TipoEquipamiento)", connection);
+                SqlCommand command = new SqlCommand("INSERT INTO DetalleSolicitud(IdSolicitud, Cantidad, IdTipoEquipamiento) " +
+                    "VALUES(@IdSolicitud, @Cantidad, @IdTipoEquipamiento)", connection);
                 command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
                 command.Parameters.AddWithValue("@Cantidad", detalle.Cantidad);
-                command.Parameters.AddWithValue("@TipoEquipamiento", detalle.TipoEquipamiento.IdTipoEquipamiento);
+                command.Parameters.AddWithValue("@IdTipoEquipamiento", detalle.TipoEquipamiento.IdTipoEquipamiento);
                 command.ExecuteNonQuery();
             }
             catch (Exception ex)
@@ -313,16 +313,43 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             }
         }
 
-        public List<DetalleSolicitud> LeerDetallesSolicitudes(int idSolicitud)
+        public bool ActualizarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalle)
         {
-            List <DetalleSolicitud> detalles = [];
             SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("SELECT c.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion " +
+                SqlCommand command = new SqlCommand("UPDATE DetalleSolicitud SET Cantidad = @Cantidad " +
+                    "WHERE IdSolicitud = @IdSolicitud AND IdTipoEquipamiento = @IdTipoEquipamiento", connection);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+                command.Parameters.AddWithValue("@Cantidad", detalle.Cantidad);
+                command.Parameters.AddWithValue("@IdTipoEquipamiento", detalle.TipoEquipamiento.IdTipoEquipamiento);
+                int filasAfectadas = command.ExecuteNonQuery();
+                return filasAfectadas > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public List<DetalleSolicitud> LeerDetallesSolicitud(int idSolicitud)
+        {
+            List<DetalleSolicitud> detalles = [];
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT d.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion " +
                     "FROM DetalleSolicitud d " +
-                    "INNER JOIN TipoEquipamiento ON c.IdTipoEquipamiento = te.IdTipoEquipamiento" +
+                    "INNER JOIN TipoEquipamiento te ON d.IdTipoEquipamiento = te.IdTipoEquipamiento " +
                     "WHERE d.IdSolicitud = @IdSolicitud", connection);
                 command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
                 SqlDataReader reader = command.ExecuteReader();

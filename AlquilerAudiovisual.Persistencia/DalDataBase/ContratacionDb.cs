@@ -388,7 +388,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("SELECT c.CantidadUnidades, c.PrecioAplicado, c.IdTarifa, " +
+                SqlCommand command = new SqlCommand("SELECT c.CantidadUnidades, c.PrecioAplicado, c.IdTarifa " +
                     "FROM CobroTarifa c " +
                     "WHERE IdContratacion = @IdContratacion", connection);
                 command.Parameters.AddWithValue("@IdContratacion", idContratacion);

@@ -637,7 +637,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("INSERT INTO EquipoContratado(Cantidad, TipoEquipamiento, IdContratacion) " +
+                SqlCommand command = new SqlCommand("INSERT INTO EquipoContratado(Cantidad, IdTipoEquipamiento, IdContratacion) " +
                     "VALUES(@Cantidad, @IdTipoEquipamiento, @IdContratacion)", connection);
                 command.Parameters.AddWithValue("@Cantidad", equipoContratado.Cantidad);
                 command.Parameters.AddWithValue("@IdTipoEquipamiento", equipoContratado.TipoEquipamiento.IdTipoEquipamiento);
@@ -664,9 +664,9 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("SELECT ec.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion" +
-                    "FROM EquipoContratado ec" +
-                    "INNER JOIN TipoEquipamiento te ON ec.IdTipoEquipamiento = te.IdTipoEquipamiento" +
+                SqlCommand command = new SqlCommand("SELECT ec.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion " +
+                    "FROM EquipoContratado ec " +
+                    "INNER JOIN TipoEquipamiento te ON ec.IdTipoEquipamiento = te.IdTipoEquipamiento " +
                     "WHERE ec.IdContratacion = @IdContratacion", connection);
                 command.Parameters.AddWithValue("@IdContratacion", idContratacion);
                 SqlDataReader reader = command.ExecuteReader();
@@ -708,8 +708,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("INSERT INTO SeleccionEquipo(Cantidad, IdEquipo, IdPreparacion) " +
-                    "VALUES(@Cantidad, @IdEquipo, @IdPreparacion) " +
-                    "WHERE IdPreparacion = @IdPreparacion", connection);
+                    "VALUES(@Cantidad, @IdEquipo, @IdPreparacion)", connection);
                 command.Parameters.AddWithValue("@IdPreparacion", idPreparacion);
                 command.Parameters.AddWithValue("@Cantidad", seleccion.Cantidad);
                 command.Parameters.AddWithValue("@IdEquipo", seleccion.Equipo.IdEquipo);
@@ -734,8 +733,9 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
             try
             {
+                connection.Open();
                 SqlCommand command = new SqlCommand("SELECT s.Cantidad, s.IdEquipo " +
-                    "FROM SeleccionEquipo " +
+                    "FROM SeleccionEquipo s " +
                     "WHERE s.IdPreparacion = @IdPreparacion", connection);
                 command.Parameters.AddWithValue("@IdPreparacion", idPreparacion);
                 SqlDataReader reader = command.ExecuteReader();

@@ -1,5 +1,7 @@
 ﻿using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
@@ -11,6 +13,7 @@ namespace AlquilerAudiovisual.Dominio
         private readonly IDalContratacion dalContratacion = new ContratacionDb();
         private readonly IDalSolicitud dalSolicitud = new SolicitudDb();
         private readonly IDalDevolucion dalDevolucion = new DevolucionDb();
+        private readonly IDalEquipamiento dalEquipamiento = new EquipamientoDb();
         public int AgregarContratacion(Contratacion contratacion)
         {
             if(contratacion.FechaFinAlquiler < contratacion.FechaInicioAlquiler)
@@ -234,10 +237,107 @@ namespace AlquilerAudiovisual.Dominio
             }
             return dalContratacion.AgregarTarifa(tarifa);
         }
-
         public List<Tarifa> LeerTarifas()
         {
             return dalContratacion.LeerTarifas();
+        }
+
+        public void AgregarEquipoContratado(int idContratacion, EquipoContratado equipoContratado)
+        {
+            if(equipoContratado.Cantidad <= 0)
+            {
+                throw new Exception("La cantidad debe ser mayor a 0");
+            }
+
+            Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(idContratacion);
+            if(contratacion == null)
+            {
+                throw new Exception("La contratación no existe");
+            }
+
+            if(contratacion.Estado != EstadoContratacion.PendientePreparacion)
+            {
+                throw new Exception("No se puede agregar equipos a una contratación en preparación, entregada o finalizada");
+            }
+
+            bool tipoEquipamientoExiste = false;
+            foreach(TipoEquipamiento tipo in dalEquipamiento.LeerTiposEquipamientos())
+            {
+                if(tipo.IdTipoEquipamiento == equipoContratado.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    tipoEquipamientoExiste = true;
+                }
+            }
+
+            if (!tipoEquipamientoExiste)
+            {
+                throw new Exception("El tipo de equipamiento no existe");
+            }
+
+            foreach(EquipoContratado existente in dalEquipamiento.LeerEquiposContratados(idContratacion))
+            {
+                if(existente.TipoEquipamiento.IdTipoEquipamiento == equipoContratado.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    throw new Exception("El tipo de equipamiento ya fue previamente agregado a la contratación");
+                }
+            }
+
+            dalEquipamiento.AgregarEquipoContratado(idContratacion, equipoContratado);
+        }
+
+        public List<EquipoContratado> LeerEquiposContratados(int idContratacion)
+        {
+            return dalEquipamiento.LeerEquiposContratados(idContratacion);
+        }
+        public void AgregarSeleccionEquipo(int idPreparacion, SeleccionEquipo seleccion)
+        {
+            if(seleccion.Cantidad <= 0)
+            {
+                throw new Exception("La cantidad debe ser mayor a 0");
+            }
+
+            Preparacion? preparacion = null;
+            foreach(Preparacion existente in dalContratacion.LeerPreparaciones())
+            {
+                if(existente.IdPreparacion == idPreparacion)
+                {
+                    preparacion = existente;
+                }
+            }
+
+            if(preparacion == null)
+            {
+                throw new Exception("La preparación no existe");
+            }
+            
+            if(preparacion.Estado != EstadoPreparacion.EnCurso)
+            {
+                throw new Exception("Solo se puede asignar equipos a una preparación en curso");
+            }
+
+            Equipo? equipo = dalEquipamiento.ObtenerEquipoPorId(seleccion.Equipo.IdEquipo);
+            if(equipo == null)
+            {
+                throw new Exception("El equipo no existe");
+            }
+
+            if(equipo.Estado != EstadoEquipo.Disponible)
+            {
+                throw new Exception("El equipo no se encuentra disponible");
+            }
+
+            foreach (SeleccionEquipo existente in dalEquipamiento.LeerSeleccionesEquipos(idPreparacion))
+            {
+                if (existente.Equipo.IdEquipo == seleccion.Equipo.IdEquipo)
+                {
+                    throw new Exception("El equipo ya fue asignado a esta preparación");
+                }
+            }
+            dalEquipamiento.AgregarSeleccionEquipo(idPreparacion, seleccion);
+        }
+        public List<SeleccionEquipo> LeerSeleccionesEquipos(int idPreparacion)
+        {
+            return dalEquipamiento.LeerSeleccionesEquipos(idPreparacion);
         }
     }
 }

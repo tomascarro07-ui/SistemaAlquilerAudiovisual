@@ -1,9 +1,9 @@
 ﻿using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
-using System.Reflection.Metadata;
 
 namespace AlquilerAudiovisual.Dominio
 {
@@ -12,6 +12,7 @@ namespace AlquilerAudiovisual.Dominio
         private readonly IDalSolicitud dalSolicitud = new SolicitudDb();
         private readonly IDalCliente dalCliente = new ClienteDb();
         private readonly IDalContratacion dalContratacion = new ContratacionDb();
+        private readonly IDalEquipamiento dalEquipamiento = new EquipamientoDb();
         public int AgregarSolicitud(Solicitud solicitud)
         {
             ValidarSolicitud(solicitud, true);
@@ -83,6 +84,89 @@ namespace AlquilerAudiovisual.Dominio
         public List<TipoEvento> LeerTiposEventos()
         {
             return dalSolicitud.LeerTiposEventos();
+        }
+
+        public void AgregarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalleSolicitud)
+        {
+            if(detalleSolicitud.Cantidad <= 0)
+            {
+                throw new Exception("La cantidad debe ser mayor a 0");
+            }
+
+            Solicitud? solicitud = dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
+
+            if(solicitud == null)
+            {
+                throw new Exception("La solicitud no existe");
+            }
+
+            if(solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada || solicitud.Estado == EstadoSolicitud.Aceptada)
+            {
+                throw new Exception("No se puede agregar detalles a una solicitud aceptada, cancelada o rechazada");
+            }
+
+            bool tipoEquipamientoExiste = false;
+            foreach(TipoEquipamiento tipo in dalEquipamiento.LeerTiposEquipamientos())
+            {
+                if(tipo.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    tipoEquipamientoExiste = true;
+                }
+            }
+            if (!tipoEquipamientoExiste)
+            {
+                throw new Exception("El tipo de equipamiento no existe");
+            }
+
+            foreach(DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
+            {
+                if(existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    throw new Exception("La solicitud ya tiene un detalle de ese tipo de equipamiento");
+                }
+            }
+
+            dalSolicitud.AgregarDetalleSolicitud(idSolicitud, detalleSolicitud);
+        }
+
+        public bool ActualizarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalleSolicitud)
+        {
+            if (detalleSolicitud.Cantidad <= 0)
+            {
+                throw new Exception("La cantidad debe ser mayor a 0");
+            }
+            
+            Solicitud? solicitud = dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
+            if (solicitud == null)
+            {
+                throw new Exception("La solicitud no existe");
+            }
+
+            if (solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada || solicitud.Estado == EstadoSolicitud.Aceptada)
+            {
+                throw new Exception("No se puede modificar los detalles de una solicitud aceptada, cancelada o rechazada");
+            }
+
+            bool encontrado = false;
+            foreach(DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
+            {
+                if(existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    encontrado = true;
+                }
+            }
+
+            if (!encontrado)
+            {
+                throw new Exception("La solicitud no tiene un detalle de ese tipo de equipamiento");
+            }
+
+            return dalSolicitud.ActualizarDetalleSolicitud(idSolicitud, detalleSolicitud);
+        }
+
+        public List<DetalleSolicitud> LeerDetallesSolicitud(int idSolicitud)
+        {
+            return dalSolicitud.LeerDetallesSolicitud(idSolicitud);
         }
 
         private void ValidarSolicitud(Solicitud solicitud, bool esNueva)

@@ -75,7 +75,8 @@ namespace AlquilerAudiovisual.Desktop
         #region Equipamiento
         private void TSMI_EquiposList_Click(object sender, EventArgs e)
         {
-            
+            FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
+            frmListadoEquipos.Show();
         }
 
         private void TSMI_RegistroEquipo_Click(object sender, EventArgs e)

@@ -175,13 +175,21 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             Txt_Marca.Clear();
             Txt_Modelo.Clear();
             Txt_Descripcion.Clear();
+            Txt_NumeroSerie.Clear();
+            NUD_Stock.Value = 0;
+            DGV_Caracteristicas.Rows.Clear();
 
-           
-            CMB_Deposito.SelectedIndex = 0;
-            CMB_Estado.SelectedIndex = 0;
-            CMB_TipoEquipamiento.SelectedIndex = 0;
+            SeleccionarPrimero(CMB_Deposito);
+            SeleccionarPrimero(CMB_Estado);
+            SeleccionarPrimero(CMB_TipoEquipamiento);
 
             Txt_Marca.Focus();
+        }
+
+        private static void SeleccionarPrimero(ComboBox combo)
+        {
+            if (combo.Items.Count > 0)
+                combo.SelectedIndex = 0;
         }
 
         private void RB_Identificable_CheckedChanged(object sender, EventArgs e)

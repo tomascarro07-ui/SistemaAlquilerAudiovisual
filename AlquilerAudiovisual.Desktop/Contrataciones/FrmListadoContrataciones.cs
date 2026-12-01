@@ -1,4 +1,6 @@
 ﻿using AlquilerAudiovisual.Dominio;
+using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Enumerados;
 
 namespace AlquilerAudiovisual.Desktop.Contrataciones
 {
@@ -16,6 +18,107 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             dgvContrataciones.DataSource = null;
             dgvContrataciones.DataSource = gestorContratacion.LeerContrataciones();
+        }
+
+        private void btnIniciarPreparacion_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para desactivar");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            Preparacion preparacion = new Preparacion
+            {
+                Contratacion = contratacion,
+                Estado = EstadoPreparacion.EnCurso
+            };
+
+            gestorContratacion.AgregarPreparacion(preparacion);
+            CargarSolicitudes();
+            MessageBox.Show("Preparación iniciada");
+        }
+
+        private bool IsSelectedRowValid()
+        {
+            return dgvContrataciones.SelectedRows.Count > 0;
+        }
+
+        private void btnCompletarPreparacion_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para completar");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            try
+            {
+                Preparacion? enCurso = null;
+                foreach (var p in gestorContratacion.LeerPreparaciones())
+                {
+                    if (p.Contratacion.IdContratacion == contratacion.IdContratacion && enCurso.Estado == EstadoPreparacion.EnCurso)
+                    {
+                        enCurso = p;
+                    }
+                }
+
+                if (enCurso == null)
+                {
+                    MessageBox.Show("Esta contratación no tiene una preparación en curso");
+                    return;
+                }
+                enCurso.Estado = EstadoPreparacion.Completada;
+                gestorContratacion.ActualizarPreparacion(enCurso);
+                CargarSolicitudes();
+                MessageBox.Show("Preparación completada");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnEntregar_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para completar");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            try
+            {
+                contratacion.CambiarEstado(EstadoContratacion.Entregada, "Contratación entregada");
+                gestorContratacion.ActualizarContratacion(contratacion);
+                CargarSolicitudes();
+                MessageBox.Show("Contratación entregada");
+            }
+            catch (Exception ex)
+            {
+                CargarSolicitudes();
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
+        {
+            //Hacer luego
         }
     }
 }

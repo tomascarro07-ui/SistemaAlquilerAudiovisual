@@ -10,5 +10,7 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         List<Solicitud> LeerSolicitudes();
         int AgregarTipoEvento(TipoEvento tipo);
         List<TipoEvento> LeerTiposEventos();
+        void AgregarDetalleSlicitud(int idSolicitud, DetalleSolicitud detalle);
+        List<DetalleSolicitud> LeerDetallesSolicitud(int idSolicitud);
     }
 }

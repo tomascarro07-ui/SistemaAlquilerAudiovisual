@@ -352,5 +352,77 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
             }
         }
+
+        public void AgregarCobroTarifa(int idContratacion, CobroTarifa cobro)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("INSERT INTO CobroTarifa(CantidadUnidades, PrecioAplicado, IdTarifa, IdContratacion) " +
+                    "VALUES(@CantidadUnidades, @PrecioAplicado, @IdTarifa, @IdContratacion)", connection);
+                command.Parameters.AddWithValue("@CantidadUnidades", cobro.CantidadUnidades);
+                command.Parameters.AddWithValue("@PrecioAplicado", cobro.PrecioAplicado);
+                command.Parameters.AddWithValue("@IdTarifa", cobro.Tarifa.IdTarifa);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public List<CobroTarifa> LeerCobrosTarifas(int idContratacion)
+        {
+            List<CobroTarifa> cobros = [];
+            List<Tarifa> tarifas = LeerTarifas();
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT c.CantidadUnidades, c.PrecioAplicado, c.IdTarifa, " +
+                    "FROM CobroTarifa c " +
+                    "WHERE IdContratacion = @IdContratacion", connection);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    int idTarifa = reader.GetInt32(reader.GetOrdinal("IdTarifa"));
+                    foreach(Tarifa tarifa in tarifas)
+                    {
+                        if(tarifa.IdTarifa == idTarifa)
+                        {
+                            CobroTarifa cobro = new CobroTarifa
+                            {
+                                CantidadUnidades = reader.GetInt32(reader.GetOrdinal("CantidadUnidades")),
+                                PrecioAplicado = reader.GetInt32(reader.GetOrdinal("PrecioAplicado")),
+                                Tarifa = tarifa
+                            };
+                            cobros.Add(cobro);
+                        }
+                    }
+                }
+                return cobros;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
     }
 }

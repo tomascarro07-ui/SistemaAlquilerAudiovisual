@@ -53,11 +53,6 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             }
         }
 
-        private bool IsSelectedRowValid()
-        {
-            return dgvSolicitudes.SelectedRows.Count > 0;
-        }
-
         private void btnVolver_Click(object sender, EventArgs e)
         {
             if (ParentForm is FrmPrincipal principal)
@@ -163,6 +158,11 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             {
                 principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
             }
+        }
+
+        private bool IsSelectedRowValid()
+        {
+            return dgvSolicitudes.SelectedRows.Count > 0;
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.Interfaces;
 using Microsoft.Data.SqlClient;
@@ -284,6 +285,76 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
             }
             return null;
+        }
+
+        public void AgregarDetallesSolicitud(int idSolicitud, DetalleSolicitud detalle)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("INSERT INTO DetalleSolicitud(IdSolicitud, Cantidad, TipoEquipamiento) " +
+                    "VALUES(@IdSolicitud, @Cantidad, @TipoEquipamiento)", connection);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+                command.Parameters.AddWithValue("@Cantidad", detalle.Cantidad);
+                command.Parameters.AddWithValue("@TipoEquipamiento", detalle.TipoEquipamiento.IdTipoEquipamiento);
+                command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
+
+        public List<DetalleSolicitud> LeerDetallesSolicitudes(int idSolicitud)
+        {
+            List < DetalleSolicitud > detalles = [];
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT c.Cantidad, te.IdTipoEquipamiento, te.Nombre, te.Descripcion " +
+                    "FROM DetalleSolicitud d " +
+                    "INNER JOIN TipoEquipamiento ON c.IdTipoEquipamiento = te.IdTipoEquipamiento" +
+                    "WHERE d.IdSolicitud = @IdSolicitud", connection);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    TipoEquipamiento tipoEquipamiento = new TipoEquipamiento
+                    {
+                        IdTipoEquipamiento = reader.GetInt32(reader.GetOrdinal("IdTipoEquipamiento")),
+                        Nombre = reader.GetString(reader.GetOrdinal("Nombre")),
+                        Descripcion = reader.IsDBNull(reader.GetOrdinal("Descripcion")) ? null : reader.GetString(reader.GetOrdinal("Descripcion"))
+                    };
+
+                    DetalleSolicitud detalle = new DetalleSolicitud
+                    {
+                        Cantidad = reader.GetInt32(reader.GetOrdinal("Cantidad")),
+                        TipoEquipamiento = tipoEquipamiento
+                    };
+                    detalles.Add(detalle);
+                }
+                return detalles;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
         }
     }
 }

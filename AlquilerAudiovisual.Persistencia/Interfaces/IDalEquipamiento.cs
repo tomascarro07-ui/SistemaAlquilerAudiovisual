@@ -1,4 +1,5 @@
-﻿using AlquilerAudiovisual.Entities.Equipamientos;
+﻿using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using Microsoft.Data.SqlClient;
 
 namespace AlquilerAudiovisual.Persistencia.Interfaces
@@ -17,5 +18,9 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         List<Mantenimiento> LeerMantenimientos();
         int AgregarEquipoIdentificable(EquipoIdentificable equipo);
         int AgregarEquipoPorCantidad(EquipoPorCantidad equipo);
+        void AgregarEquipoContratado(int idContratacion, EquipoContratado equipoContratado);
+        List<EquipoContratado> LeerEquiposContratados(int idContratacion);
+        void AgregarSeleccionEquipo(int idPreparacion, SeleccionEquipo seleccion);
+        List<SeleccionEquipo> LeerSeleccionesEquipos(int idPreparacion);
     }
 }

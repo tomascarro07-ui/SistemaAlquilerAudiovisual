@@ -10,6 +10,7 @@ namespace AlquilerAudiovisual.Entities.Equipamientos
         public int IdEquipo { get; set; }
         public string Marca { get; set; }
         public string Modelo { get; set; }
+        public override string ToString() => $"{TipoEquipamiento} {Marca} {Modelo}";
         public string? Descripcion { get; set; }
         public EstadoEquipo Estado { get; set; } = EstadoEquipo.Disponible;
         public List<CambioEstadoEquipo> Historial { get; set; } = new();

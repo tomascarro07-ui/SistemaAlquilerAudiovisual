@@ -64,7 +64,7 @@
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(0, 24);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(800, 489);
+            pnlContenido.Size = new Size(1008, 622);
             pnlContenido.TabIndex = 0;
             // 
             // menuStrip1
@@ -72,7 +72,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { clientesToolStripMenuItem, solicitudesToolStripMenuItem, contratacionesToolStripMenuItem, equipamientoToolStripMenuItem, devolucionesToolStripMenuItem, reportesToolStripMenuItem, salirToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.Size = new Size(1008, 24);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -227,7 +227,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 513);
+            ClientSize = new Size(1008, 646);
             Controls.Add(pnlContenido);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;

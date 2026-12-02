@@ -1,5 +1,7 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Equipamientos;
+using AlquilerAudiovisual.Entities.Enumerados;
 
 namespace AlquilerAudiovisual.Desktop.Contrataciones
 {
@@ -8,10 +10,21 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         private readonly GestorEquipamiento gestorEquipamiento = new GestorEquipamiento();
         private readonly GestorContrataciones gestorContrataciones = new GestorContrataciones();
         private readonly Contratacion contratacion;
+        private Preparacion? preparacion;
         public FrmPreparacionEquipamiento(Contratacion contratacion)
         {
+            this.contratacion = contratacion;
             InitializeComponent();
             CargarDisponibles();
+            CargarContratados();
+            foreach (Preparacion p in gestorContrataciones.LeerPreparaciones())
+            {
+                if(p.Contratacion.IdContratacion == contratacion.IdContratacion && p.Estado == EstadoPreparacion.EnCurso)
+                {
+                    preparacion = p;
+                }
+            }
+            CargarAsignados();
         }
 
         private void dgvDisponibles_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -28,7 +41,63 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         public void CargarContratados()
         {
             dgvContratados.DataSource = null;
-            dgvContratados.DataSource = gestorContrataciones.LeerEquiposContratados();
+            dgvContratados.DataSource = gestorContrataciones.LeerEquiposContratados(contratacion.IdContratacion);
+        }
+
+        public void CargarAsignados()
+        {
+            if(preparacion == null)
+            {
+                MessageBox.Show("La preparación no existe");
+                return;
+            }
+
+            dgvAsignados.DataSource = null;
+            dgvAsignados.DataSource = gestorContrataciones.LeerSeleccionesEquipos(preparacion.IdPreparacion);
+        }
+
+        private void btnAsignar_Click(object sender, EventArgs e)
+        {
+            if(preparacion == null)
+            {
+                MessageBox.Show("La preparación no existe");
+                return;
+            }
+
+            if(nudCantidad.Value <= 0)
+            {
+                MessageBox.Show("Ingrese una cantidad mayor que 0");
+                return;
+            }
+
+            if(dgvDisponibles.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione un equipo");
+                return;
+            }
+
+            if (dgvDisponibles.SelectedRows[0].DataBoundItem is not Equipo equipo)
+            {
+                return;
+            }
+
+            try
+            {
+                SeleccionEquipo seleccion = new SeleccionEquipo
+                {
+                    Cantidad = (int)nudCantidad.Value,
+                    Equipo = equipo
+                };
+                gestorContrataciones.AgregarSeleccionEquipo(preparacion.IdPreparacion, seleccion);
+                MessageBox.Show("Equipo asignado correctamente");
+                CargarDisponibles();
+                CargarContratados();
+                CargarAsignados();
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

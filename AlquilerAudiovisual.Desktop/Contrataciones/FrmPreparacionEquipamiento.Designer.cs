@@ -36,12 +36,23 @@
             lblEquiposDisponibles = new Label();
             dgvContratados = new DataGridView();
             dgvDisponibles = new DataGridView();
+            IdEquipo = new DataGridViewTextBoxColumn();
+            Marca = new DataGridViewTextBoxColumn();
+            Modelo = new DataGridViewTextBoxColumn();
+            Descripcion = new DataGridViewTextBoxColumn();
+            Estado = new DataGridViewTextBoxColumn();
+            TipoEquipamiento = new DataGridViewTextBoxColumn();
+            Deposito = new DataGridViewTextBoxColumn();
             labelEquiposAsignados = new Label();
             dgvAsignados = new DataGridView();
             btnVolver = new Button();
+            nudCantidad = new NumericUpDown();
+            lblCantidad = new Label();
+            btnAsignar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvContratados).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDisponibles).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAsignados).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             SuspendLayout();
             // 
             // lblContratacion
@@ -105,6 +116,7 @@
             // dgvContratados
             // 
             dgvContratados.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            dgvContratados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvContratados.BackgroundColor = SystemColors.ButtonFace;
             dgvContratados.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvContratados.Location = new Point(23, 67);
@@ -118,18 +130,61 @@
             dgvDisponibles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDisponibles.BackgroundColor = SystemColors.ButtonFace;
             dgvDisponibles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDisponibles.Columns.AddRange(new DataGridViewColumn[] { IdEquipo, Marca, Modelo, Descripcion, Estado, TipoEquipamiento, Deposito });
             dgvDisponibles.Location = new Point(382, 67);
             dgvDisponibles.Name = "dgvDisponibles";
             dgvDisponibles.Size = new Size(390, 150);
             dgvDisponibles.TabIndex = 7;
             dgvDisponibles.CellContentClick += dgvDisponibles_CellContentClick;
             // 
+            // IdEquipo
+            // 
+            IdEquipo.DataPropertyName = "IdEquipo";
+            IdEquipo.HeaderText = "IdEquipo";
+            IdEquipo.Name = "IdEquipo";
+            // 
+            // Marca
+            // 
+            Marca.DataPropertyName = "Marca";
+            Marca.HeaderText = "Marca";
+            Marca.Name = "Marca";
+            // 
+            // Modelo
+            // 
+            Modelo.DataPropertyName = "Modelo";
+            Modelo.HeaderText = "Modelo";
+            Modelo.Name = "Modelo";
+            // 
+            // Descripcion
+            // 
+            Descripcion.DataPropertyName = "Descripcion";
+            Descripcion.HeaderText = "Descripcion";
+            Descripcion.Name = "Descripcion";
+            // 
+            // Estado
+            // 
+            Estado.DataPropertyName = "Estado";
+            Estado.HeaderText = "Estado";
+            Estado.Name = "Estado";
+            // 
+            // TipoEquipamiento
+            // 
+            TipoEquipamiento.DataPropertyName = "TipoEquipamiento";
+            TipoEquipamiento.HeaderText = "Tipo de equipamiento";
+            TipoEquipamiento.Name = "TipoEquipamiento";
+            // 
+            // Deposito
+            // 
+            Deposito.DataPropertyName = "Deposito";
+            Deposito.HeaderText = "Deposito";
+            Deposito.Name = "Deposito";
+            // 
             // labelEquiposAsignados
             // 
             labelEquiposAsignados.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             labelEquiposAsignados.AutoSize = true;
             labelEquiposAsignados.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            labelEquiposAsignados.Location = new Point(23, 239);
+            labelEquiposAsignados.Location = new Point(23, 265);
             labelEquiposAsignados.Name = "labelEquiposAsignados";
             labelEquiposAsignados.Size = new Size(212, 15);
             labelEquiposAsignados.TabIndex = 8;
@@ -138,11 +193,12 @@
             // dgvAsignados
             // 
             dgvAsignados.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAsignados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAsignados.BackgroundColor = SystemColors.ButtonFace;
             dgvAsignados.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAsignados.Location = new Point(23, 266);
+            dgvAsignados.Location = new Point(23, 283);
             dgvAsignados.Name = "dgvAsignados";
-            dgvAsignados.Size = new Size(750, 123);
+            dgvAsignados.Size = new Size(750, 106);
             dgvAsignados.TabIndex = 9;
             // 
             // btnVolver
@@ -156,12 +212,42 @@
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
             // 
+            // nudCantidad
+            // 
+            nudCantidad.Location = new Point(587, 238);
+            nudCantidad.Name = "nudCantidad";
+            nudCantidad.Size = new Size(76, 23);
+            nudCantidad.TabIndex = 11;
+            nudCantidad.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblCantidad
+            // 
+            lblCantidad.AutoSize = true;
+            lblCantidad.Location = new Point(527, 242);
+            lblCantidad.Name = "lblCantidad";
+            lblCantidad.Size = new Size(55, 15);
+            lblCantidad.TabIndex = 12;
+            lblCantidad.Text = "Cantidad";
+            // 
+            // btnAsignar
+            // 
+            btnAsignar.Location = new Point(697, 238);
+            btnAsignar.Name = "btnAsignar";
+            btnAsignar.Size = new Size(75, 23);
+            btnAsignar.TabIndex = 13;
+            btnAsignar.Text = "&Asignar";
+            btnAsignar.UseVisualStyleBackColor = true;
+            btnAsignar.Click += btnAsignar_Click;
+            // 
             // FrmPreparacionEquipamiento
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnAsignar);
+            Controls.Add(lblCantidad);
+            Controls.Add(nudCantidad);
             Controls.Add(btnVolver);
             Controls.Add(dgvAsignados);
             Controls.Add(labelEquiposAsignados);
@@ -178,6 +264,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvContratados).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvDisponibles).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAsignados).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -195,5 +282,15 @@
         private Label labelEquiposAsignados;
         private DataGridView dgvAsignados;
         private Button btnVolver;
+        private NumericUpDown nudCantidad;
+        private Label lblCantidad;
+        private Button btnAsignar;
+        private DataGridViewTextBoxColumn IdEquipo;
+        private DataGridViewTextBoxColumn Marca;
+        private DataGridViewTextBoxColumn Modelo;
+        private DataGridViewTextBoxColumn Descripcion;
+        private DataGridViewTextBoxColumn Estado;
+        private DataGridViewTextBoxColumn TipoEquipamiento;
+        private DataGridViewTextBoxColumn Deposito;
     }
 }

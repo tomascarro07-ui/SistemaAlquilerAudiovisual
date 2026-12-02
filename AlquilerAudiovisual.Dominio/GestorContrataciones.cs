@@ -1,5 +1,4 @@
 ﻿using AlquilerAudiovisual.Entities.Contrataciones;
-using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
@@ -36,7 +35,29 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("La solicitud ya tiene una contratación");
             }
-            return dalContratacion.AgregarContratacion(contratacion);
+
+            foreach (DetalleSolicitud detalleSolicitud in dalSolicitud.LeerDetallesSolicitud(contratacion.IdSolicitud))
+            {
+                EquipoContratado equipo = new EquipoContratado
+                {
+                    Cantidad = detalleSolicitud.Cantidad,
+                    TipoEquipamiento = detalleSolicitud.TipoEquipamiento
+                };
+                contratacion.EquiposContratados.Add(equipo);
+            }
+
+            int idContratacion = dalContratacion.AgregarContratacion(contratacion);
+            foreach(EquipoContratado equipo in contratacion.EquiposContratados)
+            {
+                AgregarEquipoContratado(idContratacion, equipo);
+            }
+
+            foreach(CobroTarifa cobro in contratacion.CobrosTarifas)
+            {
+                AgregarCobroTarifa(idContratacion, cobro);
+            }
+
+            return idContratacion;
         }
 
         public bool ActualizarContratacion(Contratacion contratacion)

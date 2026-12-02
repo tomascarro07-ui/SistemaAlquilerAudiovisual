@@ -44,6 +44,7 @@
             // 
             // btnCancelar
             // 
+            btnCancelar.Anchor = AnchorStyles.None; // CAMBIO
             btnCancelar.Location = new Point(459, 398);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(117, 23);
@@ -54,6 +55,7 @@
             // 
             // btnGuardar
             // 
+            btnGuardar.Anchor = AnchorStyles.None; // CAMBIO
             btnGuardar.Location = new Point(595, 398);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(117, 23);
@@ -64,6 +66,7 @@
             // 
             // txtDireccion
             // 
+            txtDireccion.Anchor = AnchorStyles.None; // CAMBIO
             txtDireccion.Location = new Point(191, 257);
             txtDireccion.Name = "txtDireccion";
             txtDireccion.Size = new Size(410, 23);
@@ -71,6 +74,7 @@
             // 
             // lblDireccion
             // 
+            lblDireccion.Anchor = AnchorStyles.None; // CAMBIO
             lblDireccion.AutoSize = true;
             lblDireccion.Location = new Point(189, 239);
             lblDireccion.Name = "lblDireccion";
@@ -80,6 +84,7 @@
             // 
             // txtCorreo
             // 
+            txtCorreo.Anchor = AnchorStyles.None; // CAMBIO
             txtCorreo.Location = new Point(191, 192);
             txtCorreo.Name = "txtCorreo";
             txtCorreo.Size = new Size(410, 23);
@@ -87,6 +92,7 @@
             // 
             // lblCorreo
             // 
+            lblCorreo.Anchor = AnchorStyles.None; // CAMBIO
             lblCorreo.AutoSize = true;
             lblCorreo.Location = new Point(189, 174);
             lblCorreo.Name = "lblCorreo";
@@ -96,6 +102,7 @@
             // 
             // txtTelefono
             // 
+            txtTelefono.Anchor = AnchorStyles.None; // CAMBIO
             txtTelefono.Location = new Point(191, 134);
             txtTelefono.Name = "txtTelefono";
             txtTelefono.Size = new Size(410, 23);
@@ -103,6 +110,7 @@
             // 
             // lblTelefono
             // 
+            lblTelefono.Anchor = AnchorStyles.None; // CAMBIO
             lblTelefono.AutoSize = true;
             lblTelefono.Location = new Point(189, 116);
             lblTelefono.Name = "lblTelefono";
@@ -112,6 +120,7 @@
             // 
             // txtNombre
             // 
+            txtNombre.Anchor = AnchorStyles.None; // CAMBIO
             txtNombre.Location = new Point(191, 79);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(410, 23);
@@ -119,6 +128,7 @@
             // 
             // lblNombre
             // 
+            lblNombre.Anchor = AnchorStyles.None; // CAMBIO
             lblNombre.AutoSize = true;
             lblNombre.Location = new Point(191, 61);
             lblNombre.Name = "lblNombre";
@@ -128,6 +138,7 @@
             // 
             // cbTipoCliente
             // 
+            cbTipoCliente.Anchor = AnchorStyles.None; // CAMBIO
             cbTipoCliente.FormattingEnabled = true;
             cbTipoCliente.Location = new Point(191, 318);
             cbTipoCliente.Name = "cbTipoCliente";
@@ -136,6 +147,7 @@
             // 
             // lblTipoCliente
             // 
+            lblTipoCliente.Anchor = AnchorStyles.None; // CAMBIO
             lblTipoCliente.AutoSize = true;
             lblTipoCliente.Location = new Point(191, 300);
             lblTipoCliente.Name = "lblTipoCliente";

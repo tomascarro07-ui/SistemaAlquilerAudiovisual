@@ -51,6 +51,7 @@
             // 
             // lblUbicacion
             // 
+            lblUbicacion.Anchor = AnchorStyles.None; // CAMBIO
             lblUbicacion.AutoSize = true;
             lblUbicacion.Location = new Point(426, 228);
             lblUbicacion.Name = "lblUbicacion";
@@ -60,6 +61,7 @@
             // 
             // lblFechaInicio
             // 
+            lblFechaInicio.Anchor = AnchorStyles.None; // CAMBIO
             lblFechaInicio.AutoSize = true;
             lblFechaInicio.Location = new Point(109, 95);
             lblFechaInicio.Name = "lblFechaInicio";
@@ -69,6 +71,7 @@
             // 
             // lblFechaFin
             // 
+            lblFechaFin.Anchor = AnchorStyles.None; // CAMBIO
             lblFechaFin.AutoSize = true;
             lblFechaFin.Location = new Point(426, 95);
             lblFechaFin.Name = "lblFechaFin";
@@ -78,6 +81,7 @@
             // 
             // lblHoraInicio
             // 
+            lblHoraInicio.Anchor = AnchorStyles.None; // CAMBIO
             lblHoraInicio.AutoSize = true;
             lblHoraInicio.Location = new Point(108, 163);
             lblHoraInicio.Name = "lblHoraInicio";
@@ -87,6 +91,7 @@
             // 
             // lblHoraFinalizacion
             // 
+            lblHoraFinalizacion.Anchor = AnchorStyles.None; // CAMBIO
             lblHoraFinalizacion.AutoSize = true;
             lblHoraFinalizacion.Location = new Point(427, 163);
             lblHoraFinalizacion.Name = "lblHoraFinalizacion";
@@ -96,6 +101,7 @@
             // 
             // lblCantidadAsistentes
             // 
+            lblCantidadAsistentes.Anchor = AnchorStyles.None; // CAMBIO
             lblCantidadAsistentes.AutoSize = true;
             lblCantidadAsistentes.Location = new Point(111, 32);
             lblCantidadAsistentes.Name = "lblCantidadAsistentes";
@@ -105,6 +111,7 @@
             // 
             // lblTipoEvento
             // 
+            lblTipoEvento.Anchor = AnchorStyles.None; // CAMBIO
             lblTipoEvento.AutoSize = true;
             lblTipoEvento.Location = new Point(428, 32);
             lblTipoEvento.Name = "lblTipoEvento";
@@ -114,6 +121,7 @@
             // 
             // txtUbicacion
             // 
+            txtUbicacion.Anchor = AnchorStyles.None; // CAMBIO
             txtUbicacion.Location = new Point(426, 246);
             txtUbicacion.Multiline = true;
             txtUbicacion.Name = "txtUbicacion";
@@ -122,6 +130,7 @@
             // 
             // dtpFechaInicio
             // 
+            dtpFechaInicio.Anchor = AnchorStyles.None; // CAMBIO
             dtpFechaInicio.Format = DateTimePickerFormat.Short;
             dtpFechaInicio.Location = new Point(110, 113);
             dtpFechaInicio.Name = "dtpFechaInicio";
@@ -130,6 +139,7 @@
             // 
             // dtpFechaFin
             // 
+            dtpFechaFin.Anchor = AnchorStyles.None; // CAMBIO
             dtpFechaFin.Format = DateTimePickerFormat.Short;
             dtpFechaFin.Location = new Point(427, 113);
             dtpFechaFin.Name = "dtpFechaFin";
@@ -138,6 +148,7 @@
             // 
             // dtpHoraInicio
             // 
+            dtpHoraInicio.Anchor = AnchorStyles.None; // CAMBIO
             dtpHoraInicio.CustomFormat = "HH:mm";
             dtpHoraInicio.Format = DateTimePickerFormat.Custom;
             dtpHoraInicio.Location = new Point(111, 181);
@@ -148,6 +159,7 @@
             // 
             // dtpHoraFin
             // 
+            dtpHoraFin.Anchor = AnchorStyles.None; // CAMBIO
             dtpHoraFin.CustomFormat = "HH:mm";
             dtpHoraFin.Format = DateTimePickerFormat.Custom;
             dtpHoraFin.Location = new Point(426, 181);
@@ -158,6 +170,7 @@
             // 
             // cbTipoEvento
             // 
+            cbTipoEvento.Anchor = AnchorStyles.None; // CAMBIO
             cbTipoEvento.FormattingEnabled = true;
             cbTipoEvento.Location = new Point(428, 50);
             cbTipoEvento.Name = "cbTipoEvento";
@@ -166,6 +179,7 @@
             // 
             // nudAsistentes
             // 
+            nudAsistentes.Anchor = AnchorStyles.None; // CAMBIO
             nudAsistentes.Location = new Point(111, 50);
             nudAsistentes.Name = "nudAsistentes";
             nudAsistentes.Size = new Size(200, 23);
@@ -174,6 +188,7 @@
             // 
             // btnGuardar
             // 
+            btnGuardar.Anchor = AnchorStyles.None; // CAMBIO
             btnGuardar.Location = new Point(385, 394);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(102, 23);
@@ -184,6 +199,7 @@
             // 
             // btnCancelar
             // 
+            btnCancelar.Anchor = AnchorStyles.None; // CAMBIO
             btnCancelar.Location = new Point(234, 394);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(102, 23);
@@ -194,6 +210,7 @@
             // 
             // cbClientes
             // 
+            cbClientes.Anchor = AnchorStyles.None; // CAMBIO
             cbClientes.FormattingEnabled = true;
             cbClientes.Location = new Point(111, 247);
             cbClientes.Name = "cbClientes";
@@ -202,6 +219,7 @@
             // 
             // lblCliente
             // 
+            lblCliente.Anchor = AnchorStyles.None; // CAMBIO
             lblCliente.AutoSize = true;
             lblCliente.Location = new Point(108, 228);
             lblCliente.Name = "lblCliente";

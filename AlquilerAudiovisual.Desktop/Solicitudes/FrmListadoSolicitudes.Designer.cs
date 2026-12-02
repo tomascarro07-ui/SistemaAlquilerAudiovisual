@@ -51,6 +51,7 @@
             // 
             // btnVolver
             // 
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnVolver.BackColor = SystemColors.MenuBar;
             btnVolver.Location = new Point(12, 451);
             btnVolver.Name = "btnVolver";
@@ -62,6 +63,7 @@
             // 
             // btnAgregarUsuario
             // 
+            btnAgregarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnAgregarUsuario.Location = new Point(173, 395);
             btnAgregarUsuario.Name = "btnAgregarUsuario";
             btnAgregarUsuario.Size = new Size(115, 23);
@@ -72,6 +74,7 @@
             // 
             // btnEditarDatos
             // 
+            btnEditarDatos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnEditarDatos.Location = new Point(12, 395);
             btnEditarDatos.Name = "btnEditarDatos";
             btnEditarDatos.Size = new Size(155, 23);
@@ -82,6 +85,7 @@
             // 
             // btnAceptarSolicitud
             // 
+            btnAceptarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnAceptarSolicitud.Location = new Point(567, 395);
             btnAceptarSolicitud.Name = "btnAceptarSolicitud";
             btnAceptarSolicitud.Size = new Size(105, 23);
@@ -92,6 +96,7 @@
             // 
             // btnRechazarSolicitud
             // 
+            btnRechazarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnRechazarSolicitud.Location = new Point(678, 395);
             btnRechazarSolicitud.Name = "btnRechazarSolicitud";
             btnRechazarSolicitud.Size = new Size(110, 23);
@@ -101,6 +106,8 @@
             // 
             // dgvSolicitudes
             // 
+            dgvSolicitudes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; // CAMBIO
+            dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; // CAMBIO
             dgvSolicitudes.AllowUserToAddRows = false;
             dgvSolicitudes.BackgroundColor = SystemColors.Window;
             dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -185,6 +192,7 @@
             // 
             // btnCancelarSolicitud
             // 
+            btnCancelarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnCancelarSolicitud.Location = new Point(450, 395);
             btnCancelarSolicitud.Name = "btnCancelarSolicitud";
             btnCancelarSolicitud.Size = new Size(111, 23);
@@ -195,6 +203,7 @@
             // 
             // btnGenerarContratacion
             // 
+            btnGenerarContratacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnGenerarContratacion.Location = new Point(654, 451);
             btnGenerarContratacion.Name = "btnGenerarContratacion";
             btnGenerarContratacion.Size = new Size(134, 23);

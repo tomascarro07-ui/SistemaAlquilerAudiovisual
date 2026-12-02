@@ -3,7 +3,6 @@ using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
-using System.Diagnostics.Contracts;
 
 namespace AlquilerAudiovisual.Dominio
 {

@@ -33,6 +33,12 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 return;
             }
 
+            if (contratacion.Estado != EstadoContratacion.PendientePreparacion)
+            {
+                MessageBox.Show("Solo se puede preparar una contratación pendiente de preparación");
+                return;
+            }
+
             Preparacion preparacion = new Preparacion
             {
                 Contratacion = contratacion,
@@ -119,6 +125,31 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
         {
             //Hacer luego
+        }
+
+        private void btnAsignarEquipos_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una contratación para asignar los equipos");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            if (contratacion.Estado != EstadoContratacion.EnPreparacion)
+            {
+                MessageBox.Show("No se puede realizar una preparación de un pedido que no haya sido aceptado aún");
+                return;
+            }
+
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmPreparacionEquipamiento(contratacion));
+            }
         }
     }
 }

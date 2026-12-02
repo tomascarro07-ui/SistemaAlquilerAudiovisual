@@ -47,6 +47,8 @@
             // 
             // dgvClientes
             // 
+            dgvClientes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; // CAMBIO
+            dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; // CAMBIO
             dgvClientes.AllowUserToAddRows = false;
             dgvClientes.BackgroundColor = SystemColors.Window;
             dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -61,6 +63,7 @@
             // 
             // btnDesactivarUsuario
             // 
+            btnDesactivarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnDesactivarUsuario.Location = new Point(662, 395);
             btnDesactivarUsuario.Name = "btnDesactivarUsuario";
             btnDesactivarUsuario.Size = new Size(126, 23);
@@ -71,6 +74,7 @@
             // 
             // btnActivarUsuario
             // 
+            btnActivarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnActivarUsuario.Location = new Point(530, 395);
             btnActivarUsuario.Name = "btnActivarUsuario";
             btnActivarUsuario.Size = new Size(126, 23);
@@ -81,6 +85,7 @@
             // 
             // btnEditarDatos
             // 
+            btnEditarDatos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnEditarDatos.Location = new Point(12, 395);
             btnEditarDatos.Name = "btnEditarDatos";
             btnEditarDatos.Size = new Size(139, 23);
@@ -91,6 +96,7 @@
             // 
             // btnAgregarUsuario
             // 
+            btnAgregarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnAgregarUsuario.Location = new Point(157, 395);
             btnAgregarUsuario.Name = "btnAgregarUsuario";
             btnAgregarUsuario.Size = new Size(101, 23);
@@ -101,6 +107,7 @@
             // 
             // btnVolver
             // 
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnVolver.BackColor = SystemColors.MenuBar;
             btnVolver.Location = new Point(12, 451);
             btnVolver.Name = "btnVolver";

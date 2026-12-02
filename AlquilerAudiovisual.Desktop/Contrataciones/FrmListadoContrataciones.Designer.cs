@@ -40,11 +40,13 @@
             FechaInicioAlquiler = new DataGridViewTextBoxColumn();
             FechaFinAlquiler = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
+            btnAsignarEquipos = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvContrataciones).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnVolver.BackColor = SystemColors.MenuBar;
             btnVolver.Location = new Point(12, 451);
             btnVolver.Name = "btnVolver";
@@ -55,7 +57,8 @@
             // 
             // btnCompletarPreparacion
             // 
-            btnCompletarPreparacion.Location = new Point(136, 395);
+            btnCompletarPreparacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
+            btnCompletarPreparacion.Location = new Point(424, 395);
             btnCompletarPreparacion.Name = "btnCompletarPreparacion";
             btnCompletarPreparacion.Size = new Size(141, 23);
             btnCompletarPreparacion.TabIndex = 19;
@@ -65,6 +68,7 @@
             // 
             // btnIniciarPreparacion
             // 
+            btnIniciarPreparacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
             btnIniciarPreparacion.Location = new Point(12, 395);
             btnIniciarPreparacion.Name = "btnIniciarPreparacion";
             btnIniciarPreparacion.Size = new Size(118, 23);
@@ -75,16 +79,18 @@
             // 
             // btnEntregar
             // 
-            btnEntregar.Location = new Point(518, 395);
+            btnEntregar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
+            btnEntregar.Location = new Point(571, 395);
             btnEntregar.Name = "btnEntregar";
-            btnEntregar.Size = new Size(130, 23);
+            btnEntregar.Size = new Size(77, 23);
             btnEntregar.TabIndex = 17;
-            btnEntregar.Text = "&Entregar contratación";
+            btnEntregar.Text = "&Entregar";
             btnEntregar.UseVisualStyleBackColor = true;
             btnEntregar.Click += btnEntregar_Click;
             // 
             // btnRegistrarDevolucion
             // 
+            btnRegistrarDevolucion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
             btnRegistrarDevolucion.Location = new Point(654, 395);
             btnRegistrarDevolucion.Name = "btnRegistrarDevolucion";
             btnRegistrarDevolucion.Size = new Size(134, 23);
@@ -95,6 +101,7 @@
             // 
             // dgvContrataciones
             // 
+            dgvContrataciones.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; // CAMBIO
             dgvContrataciones.AllowUserToAddRows = false;
             dgvContrataciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvContrataciones.BackgroundColor = SystemColors.Window;
@@ -150,6 +157,17 @@
             Estado.Name = "Estado";
             Estado.ReadOnly = true;
             // 
+            // btnAsignarEquipos
+            // 
+            btnAsignarEquipos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
+            btnAsignarEquipos.Location = new Point(136, 395);
+            btnAsignarEquipos.Name = "btnAsignarEquipos";
+            btnAsignarEquipos.Size = new Size(103, 23);
+            btnAsignarEquipos.TabIndex = 21;
+            btnAsignarEquipos.Text = "&Asignar equipos";
+            btnAsignarEquipos.UseVisualStyleBackColor = true;
+            btnAsignarEquipos.Click += btnAsignarEquipos_Click;
+            // 
             // FrmListadoContrataciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -157,6 +175,7 @@
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(800, 493);
+            Controls.Add(btnAsignarEquipos);
             Controls.Add(btnVolver);
             Controls.Add(btnCompletarPreparacion);
             Controls.Add(btnIniciarPreparacion);
@@ -183,5 +202,6 @@
         private DataGridViewTextBoxColumn FechaInicioAlquiler;
         private DataGridViewTextBoxColumn FechaFinAlquiler;
         private DataGridViewTextBoxColumn Estado;
+        private Button btnAsignarEquipos;
     }
 }

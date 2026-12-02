@@ -57,7 +57,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                     CodigoInterno = (eq as EquipoIdentificable)?.CodigoInterno,
                     Stock = (eq as EquipoPorCantidad)?.Stock
                 }).ToList();
-                
+
                 DGV_ListadoEquipos.Columns["Descripcion"]!.HeaderText = "Descripción";
                 DGV_ListadoEquipos.Columns["Deposito"]!.HeaderText = "Depósito";
                 DGV_ListadoEquipos.Columns["NumeroSerie"]!.HeaderText = "N.º de serie";
@@ -69,22 +69,16 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             }
         }
 
-
-        #region Botones
-        private void BTN_Modificar_Click(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void BTN_Eliminar_Click(object sender, EventArgs e)
-        {
-
-        }
-        #endregion
-
         #region MenuStrip
         private void TSMI_Atras_Click(object sender, EventArgs e)
         {
+            this.Close();
+        }
+
+        private void TSMI_AgregarEquipo_Click(object sender, EventArgs e)
+        {
+            FrmRegistroEquipos frmRegistroEquipos = new FrmRegistroEquipos();
+            frmRegistroEquipos.Show();
             this.Close();
         } 
         #endregion

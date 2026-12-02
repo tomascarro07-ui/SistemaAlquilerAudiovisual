@@ -139,6 +139,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
             frmListadoEquipos.Show();
+            this.Close();
         }
         #endregion
 

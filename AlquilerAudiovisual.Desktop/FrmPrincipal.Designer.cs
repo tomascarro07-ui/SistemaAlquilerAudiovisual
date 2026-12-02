@@ -226,7 +226,7 @@
             // TSMI_ConsultaReportes
             // 
             TSMI_ConsultaReportes.Name = "TSMI_ConsultaReportes";
-            TSMI_ConsultaReportes.Size = new Size(224, 26);
+            TSMI_ConsultaReportes.Size = new Size(213, 26);
             TSMI_ConsultaReportes.Text = "&Consultar reportes";
             TSMI_ConsultaReportes.Click += TSMI_ConsultaReportes_Click;
             // 
@@ -247,7 +247,9 @@
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmPrincipal";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmPrincipal";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)pnlContenido).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

@@ -81,7 +81,6 @@
             MainMenuStrip = menuStrip1;
             Name = "FrmListadoEquipos";
             Text = "Listado de Equipos";
-            WindowState = FormWindowState.Minimized;
             Load += FrmListadoEquipos_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

@@ -127,6 +127,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         #region MenuStripAction
         private void TSMI_Atras_Click(object sender, EventArgs e)
         {
+            Application.OpenForms.OfType<FrmPrincipal>().First().WindowState = FormWindowState.Maximized;
             this.Close();
         }
 
@@ -139,6 +140,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
             frmListadoEquipos.Show();
+            Application.OpenForms.OfType<FrmPrincipal>().First().WindowState = FormWindowState.Maximized;
             this.Close();
         }
         #endregion

@@ -48,6 +48,7 @@
             TSMI_TipoEquip = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
             TSMI_CambioEstado = new ToolStripMenuItem();
+            equipamientoToolStripMenuItem = new ToolStripMenuItem();
             TSMI_Devoluciones = new ToolStripMenuItem();
             TSMI_RegistroDevoluciones = new ToolStripMenuItem();
             reportesToolStripMenuItem = new ToolStripMenuItem();
@@ -152,7 +153,7 @@
             // 
             // TSMI_Equipamiento
             // 
-            TSMI_Equipamiento.DropDownItems.AddRange(new ToolStripItem[] { TSMI_EquiposList, TSMI_RegistroEquipo, toolStripMenuItem1, TSMI_Deposito, TSMI_TipoEquip, toolStripMenuItem2, TSMI_CambioEstado });
+            TSMI_Equipamiento.DropDownItems.AddRange(new ToolStripItem[] { TSMI_EquiposList, TSMI_RegistroEquipo, toolStripMenuItem1, TSMI_Deposito, TSMI_TipoEquip, toolStripMenuItem2, TSMI_CambioEstado, equipamientoToolStripMenuItem });
             TSMI_Equipamiento.Name = "TSMI_Equipamiento";
             TSMI_Equipamiento.Size = new Size(116, 24);
             TSMI_Equipamiento.Text = "&Equipamiento";
@@ -202,6 +203,12 @@
             TSMI_CambioEstado.Text = "&Cambio de estado";
             TSMI_CambioEstado.Click += TSMI_CambioEstado_Click;
             // 
+            // equipamientoToolStripMenuItem
+            // 
+            equipamientoToolStripMenuItem.Name = "equipamientoToolStripMenuItem";
+            equipamientoToolStripMenuItem.Size = new Size(246, 26);
+            equipamientoToolStripMenuItem.Text = "&Equipamiento";
+            // 
             // TSMI_Devoluciones
             // 
             TSMI_Devoluciones.DropDownItems.AddRange(new ToolStripItem[] { TSMI_RegistroDevoluciones });
@@ -249,7 +256,6 @@
             Name = "FrmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmPrincipal";
-            WindowState = FormWindowState.Minimized;
             ((System.ComponentModel.ISupportInitialize)pnlContenido).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -286,5 +292,6 @@
         private ToolStripMenuItem reportesToolStripMenuItem;
         private ToolStripMenuItem TSMI_ConsultaReportes;
         private ToolStripMenuItem TSMI_Salir;
+        private ToolStripMenuItem equipamientoToolStripMenuItem;
     }
 }

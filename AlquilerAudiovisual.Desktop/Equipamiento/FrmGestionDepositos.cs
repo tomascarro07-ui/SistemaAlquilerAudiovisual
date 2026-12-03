@@ -67,6 +67,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         #region MenusStripButtons
         private void TSMI_Atras_Click(object sender, EventArgs e)
         {
+            Application.OpenForms.OfType<FrmPrincipal>().First().WindowState = FormWindowState.Maximized;
             this.Close();
         }
         #endregion
@@ -119,7 +120,6 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             BTN_EliminarDireccion.Enabled = e.RowIndex >= 0;
         }
-
 
         public void LimipiarCampos()
         {

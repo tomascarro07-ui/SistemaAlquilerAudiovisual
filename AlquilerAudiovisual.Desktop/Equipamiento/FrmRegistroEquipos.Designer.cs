@@ -363,7 +363,6 @@
             MainMenuStrip = menuStrip1;
             Name = "FrmRegistroEquipos";
             Text = "Registro de Equipos";
-            WindowState = FormWindowState.Minimized;
             Load += FrmRegistroEquipos_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

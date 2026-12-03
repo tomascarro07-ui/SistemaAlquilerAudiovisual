@@ -35,7 +35,8 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         #region MenuStrip
         private void TSMI_Atras_Click(object sender, EventArgs e)
         {
-
+            Application.OpenForms.OfType<FrmPrincipal>().First().WindowState = FormWindowState.Maximized;
+            this.Close();
         }
 
         private void TSMI_ListarTipoEq_Click(object sender, EventArgs e)

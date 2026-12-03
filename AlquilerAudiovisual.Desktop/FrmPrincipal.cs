@@ -77,23 +77,28 @@ namespace AlquilerAudiovisual.Desktop
         {
             FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
             frmListadoEquipos.Show();
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_RegistroEquipo_Click(object sender, EventArgs e)
         {
             FrmRegistroEquipos frmRegistroEquipos = new FrmRegistroEquipos();
             frmRegistroEquipos.Show();
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_Deposito_Click(object sender, EventArgs e)
         {
             FrmGestionDepositos frmGestionDepositos = new FrmGestionDepositos();
             frmGestionDepositos.Show();
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_TipoEquip_Click(object sender, EventArgs e)
         {
-
+            FrmGestionTiposEquipamiento frmGestionTiposEquipamiento = new FrmGestionTiposEquipamiento();
+            frmGestionTiposEquipamiento.Show();
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_CambioEstado_Click(object sender, EventArgs e)

@@ -127,8 +127,6 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             TXT_DireccionDeposito.Clear();
             TXT_NombreDeposito.Focus();
         }
-
-        
         #endregion
     }
 }

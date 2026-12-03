@@ -14,5 +14,34 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             InitializeComponent();
         }
+
+        private void FrmGestionTiposEquipamiento_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        #region Botones
+        private void BTN_Agreagar_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BTN_Cancelar_Click(object sender, EventArgs e)
+        {
+
+        } 
+        #endregion
+
+        #region MenuStrip
+        private void TSMI_Atras_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void TSMI_ListarTipoEq_Click(object sender, EventArgs e)
+        {
+
+        } 
+        #endregion
     }
 }

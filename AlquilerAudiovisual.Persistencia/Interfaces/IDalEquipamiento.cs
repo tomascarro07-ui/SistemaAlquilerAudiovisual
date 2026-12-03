@@ -17,5 +17,6 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         List<Mantenimiento> LeerMantenimientos();
         int AgregarEquipoIdentificable(EquipoIdentificable equipo);
         int AgregarEquipoPorCantidad(EquipoPorCantidad equipo);
+        bool EliminarDeposito(int idDeposito);
     }
 }

@@ -169,5 +169,10 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El stock no puede ser negativo");
             }
         }
+
+        public bool EliminarDeposito(int idDeposito)
+        {
+            return dalEquipamiento.EliminarDeposito(idDeposito);
+        }
     }
 }

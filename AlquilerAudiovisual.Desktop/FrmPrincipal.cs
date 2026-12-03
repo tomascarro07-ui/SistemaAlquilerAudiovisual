@@ -87,7 +87,8 @@ namespace AlquilerAudiovisual.Desktop
 
         private void TSMI_Deposito_Click(object sender, EventArgs e)
         {
-
+            FrmGestionDepositos frmGestionDepositos = new FrmGestionDepositos();
+            frmGestionDepositos.Show();
         }
 
         private void TSMI_TipoEquip_Click(object sender, EventArgs e)
@@ -118,8 +119,10 @@ namespace AlquilerAudiovisual.Desktop
         #region Salir
         private void TSMI_Salir_Click(object sender, EventArgs e)
         {
-            this.Close();
-            Application.Exit();
+            if(MessageBox.Show("¿Está seguro que desea salir del sistema?", "Salir", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
         } 
         #endregion
     }

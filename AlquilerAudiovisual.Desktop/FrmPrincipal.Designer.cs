@@ -249,7 +249,7 @@
             Name = "FrmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmPrincipal";
-            WindowState = FormWindowState.Maximized;
+            WindowState = FormWindowState.Minimized;
             ((System.ComponentModel.ISupportInitialize)pnlContenido).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

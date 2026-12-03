@@ -36,7 +36,6 @@
             Lbl_Descripcion = new Label();
             Lbl_Estado = new Label();
             Lbl_Caracteristicas = new Label();
-            Lbl_TipoEquipamiento = new Label();
             Lbl_Deposito = new Label();
             Lbl_Titulo = new Label();
             Btn_AgregarEquipo = new Button();
@@ -47,19 +46,18 @@
             TSMI_ListarEquipos = new ToolStripMenuItem();
             CMB_Estado = new ComboBox();
             CMB_Deposito = new ComboBox();
-            CMB_TipoEquipamiento = new ComboBox();
             DGV_Caracteristicas = new DataGridView();
             Lbl_Stock = new Label();
             NUD_Stock = new NumericUpDown();
             RB_Identificable = new RadioButton();
-            Lbl_TipoEquipo = new Label();
-            comboBox1 = new ComboBox();
             RD_PorCantidad = new RadioButton();
             Txt_IdEquipo = new TextBox();
             Lbl_IdEquipo = new Label();
             Lbl_NSerie = new Label();
             Txt_NumeroSerie = new TextBox();
             LBL_Text = new Label();
+            CMB_TipoEquipamiento = new ComboBox();
+            Lbl_TipoEquipamiento = new Label();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DGV_Caracteristicas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NUD_Stock).BeginInit();
@@ -67,21 +65,21 @@
             // 
             // Txt_Marca
             // 
-            Txt_Marca.Location = new Point(136, 122);
+            Txt_Marca.Location = new Point(165, 125);
             Txt_Marca.Name = "Txt_Marca";
             Txt_Marca.Size = new Size(198, 27);
             Txt_Marca.TabIndex = 1;
             // 
             // Txt_Modelo
             // 
-            Txt_Modelo.Location = new Point(136, 189);
+            Txt_Modelo.Location = new Point(165, 182);
             Txt_Modelo.Name = "Txt_Modelo";
             Txt_Modelo.Size = new Size(198, 27);
             Txt_Modelo.TabIndex = 2;
             // 
             // Txt_Descripcion
             // 
-            Txt_Descripcion.Location = new Point(136, 263);
+            Txt_Descripcion.Location = new Point(165, 240);
             Txt_Descripcion.Name = "Txt_Descripcion";
             Txt_Descripcion.Size = new Size(198, 27);
             Txt_Descripcion.TabIndex = 3;
@@ -98,7 +96,7 @@
             // Lbl_Modelo
             // 
             Lbl_Modelo.AutoSize = true;
-            Lbl_Modelo.Location = new Point(49, 192);
+            Lbl_Modelo.Location = new Point(49, 182);
             Lbl_Modelo.Name = "Lbl_Modelo";
             Lbl_Modelo.Size = new Size(61, 20);
             Lbl_Modelo.TabIndex = 10;
@@ -107,7 +105,7 @@
             // Lbl_Descripcion
             // 
             Lbl_Descripcion.AutoSize = true;
-            Lbl_Descripcion.Location = new Point(23, 266);
+            Lbl_Descripcion.Location = new Point(23, 240);
             Lbl_Descripcion.Name = "Lbl_Descripcion";
             Lbl_Descripcion.Size = new Size(87, 20);
             Lbl_Descripcion.TabIndex = 11;
@@ -116,7 +114,7 @@
             // Lbl_Estado
             // 
             Lbl_Estado.AutoSize = true;
-            Lbl_Estado.Location = new Point(56, 335);
+            Lbl_Estado.Location = new Point(56, 306);
             Lbl_Estado.Name = "Lbl_Estado";
             Lbl_Estado.Size = new Size(54, 20);
             Lbl_Estado.TabIndex = 12;
@@ -125,20 +123,11 @@
             // Lbl_Caracteristicas
             // 
             Lbl_Caracteristicas.AutoSize = true;
-            Lbl_Caracteristicas.Location = new Point(49, 458);
+            Lbl_Caracteristicas.Location = new Point(49, 450);
             Lbl_Caracteristicas.Name = "Lbl_Caracteristicas";
             Lbl_Caracteristicas.Size = new Size(104, 20);
             Lbl_Caracteristicas.TabIndex = 13;
             Lbl_Caracteristicas.Text = "Caracteristicas";
-            // 
-            // Lbl_TipoEquipamiento
-            // 
-            Lbl_TipoEquipamiento.AutoSize = true;
-            Lbl_TipoEquipamiento.Location = new Point(71, 409);
-            Lbl_TipoEquipamiento.Name = "Lbl_TipoEquipamiento";
-            Lbl_TipoEquipamiento.Size = new Size(39, 20);
-            Lbl_TipoEquipamiento.TabIndex = 14;
-            Lbl_TipoEquipamiento.Text = "Tipo";
             // 
             // Lbl_Deposito
             // 
@@ -153,7 +142,7 @@
             // 
             Lbl_Titulo.AutoSize = true;
             Lbl_Titulo.Font = new Font("Segoe UI", 15F);
-            Lbl_Titulo.Location = new Point(235, 60);
+            Lbl_Titulo.Location = new Point(334, 51);
             Lbl_Titulo.Name = "Lbl_Titulo";
             Lbl_Titulo.Size = new Size(198, 35);
             Lbl_Titulo.TabIndex = 16;
@@ -162,7 +151,7 @@
             // Btn_AgregarEquipo
             // 
             Btn_AgregarEquipo.BackColor = SystemColors.ActiveCaption;
-            Btn_AgregarEquipo.Location = new Point(462, 686);
+            Btn_AgregarEquipo.Location = new Point(462, 666);
             Btn_AgregarEquipo.Name = "Btn_AgregarEquipo";
             Btn_AgregarEquipo.Size = new Size(109, 44);
             Btn_AgregarEquipo.TabIndex = 17;
@@ -173,7 +162,7 @@
             // Btn_Cancelar
             // 
             Btn_Cancelar.BackColor = Color.IndianRed;
-            Btn_Cancelar.Location = new Point(254, 686);
+            Btn_Cancelar.Location = new Point(254, 666);
             Btn_Cancelar.Name = "Btn_Cancelar";
             Btn_Cancelar.Size = new Size(109, 44);
             Btn_Cancelar.TabIndex = 18;
@@ -215,7 +204,7 @@
             // CMB_Estado
             // 
             CMB_Estado.FormattingEnabled = true;
-            CMB_Estado.Location = new Point(136, 332);
+            CMB_Estado.Location = new Point(165, 306);
             CMB_Estado.Name = "CMB_Estado";
             CMB_Estado.Size = new Size(198, 28);
             CMB_Estado.TabIndex = 20;
@@ -225,30 +214,22 @@
             CMB_Deposito.FormattingEnabled = true;
             CMB_Deposito.Location = new Point(564, 125);
             CMB_Deposito.Name = "CMB_Deposito";
-            CMB_Deposito.Size = new Size(198, 28);
+            CMB_Deposito.Size = new Size(218, 28);
             CMB_Deposito.TabIndex = 21;
-            // 
-            // CMB_TipoEquipamiento
-            // 
-            CMB_TipoEquipamiento.FormattingEnabled = true;
-            CMB_TipoEquipamiento.Location = new Point(136, 406);
-            CMB_TipoEquipamiento.Name = "CMB_TipoEquipamiento";
-            CMB_TipoEquipamiento.Size = new Size(198, 28);
-            CMB_TipoEquipamiento.TabIndex = 23;
             // 
             // DGV_Caracteristicas
             // 
             DGV_Caracteristicas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGV_Caracteristicas.Location = new Point(49, 493);
+            DGV_Caracteristicas.Location = new Point(49, 473);
             DGV_Caracteristicas.Name = "DGV_Caracteristicas";
             DGV_Caracteristicas.RowHeadersWidth = 51;
-            DGV_Caracteristicas.Size = new Size(713, 173);
+            DGV_Caracteristicas.Size = new Size(733, 173);
             DGV_Caracteristicas.TabIndex = 24;
             // 
             // Lbl_Stock
             // 
             Lbl_Stock.AutoSize = true;
-            Lbl_Stock.Location = new Point(481, 414);
+            Lbl_Stock.Location = new Point(487, 374);
             Lbl_Stock.Name = "Lbl_Stock";
             Lbl_Stock.Size = new Size(45, 20);
             Lbl_Stock.TabIndex = 25;
@@ -256,7 +237,7 @@
             // 
             // NUD_Stock
             // 
-            NUD_Stock.Location = new Point(564, 412);
+            NUD_Stock.Location = new Point(564, 374);
             NUD_Stock.Name = "NUD_Stock";
             NUD_Stock.RightToLeft = RightToLeft.No;
             NUD_Stock.Size = new Size(110, 27);
@@ -266,7 +247,7 @@
             // RB_Identificable
             // 
             RB_Identificable.AutoSize = true;
-            RB_Identificable.Location = new Point(458, 266);
+            RB_Identificable.Location = new Point(441, 203);
             RB_Identificable.Name = "RB_Identificable";
             RB_Identificable.Size = new Size(113, 24);
             RB_Identificable.TabIndex = 27;
@@ -275,27 +256,10 @@
             RB_Identificable.UseVisualStyleBackColor = true;
             RB_Identificable.CheckedChanged += RB_Identificable_CheckedChanged;
             // 
-            // Lbl_TipoEquipo
-            // 
-            Lbl_TipoEquipo.AutoSize = true;
-            Lbl_TipoEquipo.Location = new Point(415, 189);
-            Lbl_TipoEquipo.Name = "Lbl_TipoEquipo";
-            Lbl_TipoEquipo.Size = new Size(111, 20);
-            Lbl_TipoEquipo.TabIndex = 28;
-            Lbl_TipoEquipo.Text = "Tipo de Equipo";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(564, 181);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(198, 28);
-            comboBox1.TabIndex = 34;
-            // 
             // RD_PorCantidad
             // 
             RD_PorCantidad.AutoSize = true;
-            RD_PorCantidad.Location = new Point(613, 266);
+            RD_PorCantidad.Location = new Point(654, 203);
             RD_PorCantidad.Name = "RD_PorCantidad";
             RD_PorCantidad.Size = new Size(115, 24);
             RD_PorCantidad.TabIndex = 33;
@@ -305,16 +269,16 @@
             // 
             // Txt_IdEquipo
             // 
-            Txt_IdEquipo.Location = new Point(564, 360);
+            Txt_IdEquipo.Location = new Point(564, 307);
             Txt_IdEquipo.Name = "Txt_IdEquipo";
             Txt_IdEquipo.ReadOnly = true;
-            Txt_IdEquipo.Size = new Size(198, 27);
+            Txt_IdEquipo.Size = new Size(218, 27);
             Txt_IdEquipo.TabIndex = 32;
             // 
             // Lbl_IdEquipo
             // 
             Lbl_IdEquipo.AutoSize = true;
-            Lbl_IdEquipo.Location = new Point(440, 363);
+            Lbl_IdEquipo.Location = new Point(434, 314);
             Lbl_IdEquipo.Name = "Lbl_IdEquipo";
             Lbl_IdEquipo.Size = new Size(98, 20);
             Lbl_IdEquipo.TabIndex = 31;
@@ -323,7 +287,7 @@
             // Lbl_NSerie
             // 
             Lbl_NSerie.AutoSize = true;
-            Lbl_NSerie.Location = new Point(417, 312);
+            Lbl_NSerie.Location = new Point(420, 261);
             Lbl_NSerie.Name = "Lbl_NSerie";
             Lbl_NSerie.Size = new Size(121, 20);
             Lbl_NSerie.TabIndex = 30;
@@ -331,20 +295,37 @@
             // 
             // Txt_NumeroSerie
             // 
-            Txt_NumeroSerie.Location = new Point(564, 309);
+            Txt_NumeroSerie.Location = new Point(564, 258);
             Txt_NumeroSerie.Name = "Txt_NumeroSerie";
             Txt_NumeroSerie.PlaceholderText = "SN-123456";
-            Txt_NumeroSerie.Size = new Size(198, 27);
+            Txt_NumeroSerie.Size = new Size(218, 27);
             Txt_NumeroSerie.TabIndex = 29;
             // 
             // LBL_Text
             // 
             LBL_Text.AutoSize = true;
-            LBL_Text.Location = new Point(501, 238);
+            LBL_Text.Location = new Point(520, 180);
             LBL_Text.Name = "LBL_Text";
             LBL_Text.Size = new Size(161, 20);
             LBL_Text.TabIndex = 35;
             LBL_Text.Text = "Seleccione una opción:";
+            // 
+            // CMB_TipoEquipamiento
+            // 
+            CMB_TipoEquipamiento.FormattingEnabled = true;
+            CMB_TipoEquipamiento.Location = new Point(165, 373);
+            CMB_TipoEquipamiento.Name = "CMB_TipoEquipamiento";
+            CMB_TipoEquipamiento.Size = new Size(198, 28);
+            CMB_TipoEquipamiento.TabIndex = 23;
+            // 
+            // Lbl_TipoEquipamiento
+            // 
+            Lbl_TipoEquipamiento.AutoSize = true;
+            Lbl_TipoEquipamiento.Location = new Point(23, 375);
+            Lbl_TipoEquipamiento.Name = "Lbl_TipoEquipamiento";
+            Lbl_TipoEquipamiento.Size = new Size(136, 20);
+            Lbl_TipoEquipamiento.TabIndex = 14;
+            Lbl_TipoEquipamiento.Text = "Tipo Equipamiento";
             // 
             // FrmRegistroEquipos
             // 
@@ -358,7 +339,6 @@
             Controls.Add(menuStrip1);
             Controls.Add(Btn_Cancelar);
             Controls.Add(Txt_NumeroSerie);
-            Controls.Add(comboBox1);
             Controls.Add(CMB_Estado);
             Controls.Add(DGV_Caracteristicas);
             Controls.Add(Lbl_TipoEquipamiento);
@@ -374,7 +354,6 @@
             Controls.Add(Lbl_Modelo);
             Controls.Add(CMB_Deposito);
             Controls.Add(Txt_Descripcion);
-            Controls.Add(Lbl_TipoEquipo);
             Controls.Add(Txt_Modelo);
             Controls.Add(Lbl_Marca);
             Controls.Add(Txt_Marca);
@@ -408,7 +387,6 @@
         private Label Lbl_Descripcion;
         private Label Lbl_Estado;
         private Label Lbl_Caracteristicas;
-        private Label Lbl_TipoEquipamiento;
         private Label Lbl_Deposito;
         private Label Lbl_Titulo;
         private Button Btn_AgregarEquipo;
@@ -419,18 +397,17 @@
         private ToolStripMenuItem TSMI_ListarEquipos;
         private ComboBox CMB_Estado;
         private ComboBox CMB_Deposito;
-        private ComboBox CMB_TipoEquipamiento;
         private DataGridView DGV_Caracteristicas;
         private Label Lbl_Stock;
         private NumericUpDown NUD_Stock;
         private RadioButton RB_Identificable;
-        private Label Lbl_TipoEquipo;
         private Label Lbl_NSerie;
         private TextBox Txt_NumeroSerie;
-        private ComboBox comboBox1;
         private RadioButton RD_PorCantidad;
         private TextBox Txt_IdEquipo;
         private Label Lbl_IdEquipo;
         private Label LBL_Text;
+        private ComboBox CMB_TipoEquipamiento;
+        private Label Lbl_TipoEquipamiento;
     }
 }

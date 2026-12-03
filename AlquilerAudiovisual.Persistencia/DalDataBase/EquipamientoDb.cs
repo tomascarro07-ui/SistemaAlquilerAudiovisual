@@ -629,5 +629,14 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
             }
         }
+
+        public bool EliminarDeposito(int idDeposito)
+        {
+            using SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            connection.Open();
+            SqlCommand command = new SqlCommand("DELETE FROM Deposito WHERE IdDeposito = @IdDeposito", connection);
+            command.Parameters.AddWithValue("@IdDeposito", idDeposito);
+            return command.ExecuteNonQuery() > 0;
+        }
     }
 }

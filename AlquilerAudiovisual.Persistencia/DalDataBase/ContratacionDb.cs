@@ -427,12 +427,69 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
 
         public int AgregarPago(int idContratacion, Pago pago)
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("INSERT INTO Pago(IdContratacion, Fecha, Importe, Metodo) " +
+                    "VALUES(@IdContratacion, @Fecha, @Importe, @Metodo)", connection);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                command.Parameters.AddWithValue("@Fecha", pago.Fecha);
+                command.Parameters.AddWithValue("@Importe", pago.Importe);
+                command.Parameters.AddWithValue("@Metodo", pago.Metodo);
+                command.ExecuteNonQuery();
+                command.CommandText = "SELECT MAX(IdPago) FROM Pago";
+                int idPago = Convert.ToInt32(command.ExecuteScalar());
+                return idPago;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
         }
 
         public List<Pago> LeerPagos(int idContratacion)
         {
-            throw new NotImplementedException();
+            List<Pago> pagos = [];
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                SqlCommand command = new SqlCommand("SELECT p.Fecha, p.Importe, p.Metodo " +
+                    "FROM Pagos p " +
+                    "INNER JOIN Contratacion c ON c.IdContratacion = p.IdContratacion", connection);
+                command.Parameters.AddWithValue("@IdContratacion", idContratacion);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    Pago pago = new Pago
+                    {
+                        IdPago = reader.GetInt32(reader.GetOrdinal("IdPago")),
+                        Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
+                        Importe = reader.GetDecimal(reader.GetOrdinal("Importe")),
+                        Metodo = reader.GetString(reader.GetOrdinal("Metodo"))
+                    };
+                    pagos.Add(pago);
+                }
+                return pagos;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
         }
     }
 }

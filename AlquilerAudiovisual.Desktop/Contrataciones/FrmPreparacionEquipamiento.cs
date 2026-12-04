@@ -1,7 +1,7 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
-using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 
 namespace AlquilerAudiovisual.Desktop.Contrataciones
 {
@@ -17,11 +17,13 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
             InitializeComponent();
             CargarDisponibles();
             CargarContratados();
+            lblNumeroContratacion.Text = contratacion.IdContratacion.ToString();
             foreach (Preparacion p in gestorContrataciones.LeerPreparaciones())
             {
-                if(p.Contratacion.IdContratacion == contratacion.IdContratacion && p.Estado == EstadoPreparacion.EnCurso)
+                if (p.Contratacion.IdContratacion == contratacion.IdContratacion && p.Estado == EstadoPreparacion.EnCurso)
                 {
                     preparacion = p;
+                    lblNumeroPreparacion.Text = preparacion.IdPreparacion.ToString();
                 }
             }
             CargarAsignados();
@@ -46,7 +48,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         public void CargarAsignados()
         {
-            if(preparacion == null)
+            if (preparacion == null)
             {
                 MessageBox.Show("La preparación no existe");
                 return;
@@ -58,19 +60,19 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         private void btnAsignar_Click(object sender, EventArgs e)
         {
-            if(preparacion == null)
+            if (preparacion == null)
             {
                 MessageBox.Show("La preparación no existe");
                 return;
             }
 
-            if(nudCantidad.Value <= 0)
+            if (nudCantidad.Value <= 0)
             {
                 MessageBox.Show("Ingrese una cantidad mayor que 0");
                 return;
             }
 
-            if(dgvDisponibles.SelectedRows.Count == 0)
+            if (dgvDisponibles.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Seleccione un equipo");
                 return;
@@ -94,10 +96,15 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 CargarContratados();
                 CargarAsignados();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void lblNumeroContratacion_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

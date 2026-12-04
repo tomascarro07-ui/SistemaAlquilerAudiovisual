@@ -73,6 +73,7 @@
             lblNumeroContratacion.Size = new Size(131, 15);
             lblNumeroContratacion.TabIndex = 1;
             lblNumeroContratacion.Text = "#NumeroContratacion";
+            lblNumeroContratacion.Click += lblNumeroContratacion_Click;
             // 
             // lblNumeroPreparacion
             // 

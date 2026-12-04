@@ -38,7 +38,6 @@
             registrarSolicitudToolStripMenuItem = new ToolStripMenuItem();
             contratacionesToolStripMenuItem = new ToolStripMenuItem();
             listadoDeContratacionesToolStripMenuItem = new ToolStripMenuItem();
-            preparaciónDeEquipamientoToolStripMenuItem = new ToolStripMenuItem();
             registroDePagosToolStripMenuItem = new ToolStripMenuItem();
             equipamientoToolStripMenuItem = new ToolStripMenuItem();
             listadoDeEquiposToolStripMenuItem = new ToolStripMenuItem();
@@ -86,14 +85,14 @@
             // listadoDeClientesToolStripMenuItem
             // 
             listadoDeClientesToolStripMenuItem.Name = "listadoDeClientesToolStripMenuItem";
-            listadoDeClientesToolStripMenuItem.Size = new Size(171, 22);
+            listadoDeClientesToolStripMenuItem.Size = new Size(180, 22);
             listadoDeClientesToolStripMenuItem.Text = "&Listado de clientes";
             listadoDeClientesToolStripMenuItem.Click += listadoDeClientesToolStripMenuItem_Click;
             // 
             // registrarClienteToolStripMenuItem
             // 
             registrarClienteToolStripMenuItem.Name = "registrarClienteToolStripMenuItem";
-            registrarClienteToolStripMenuItem.Size = new Size(171, 22);
+            registrarClienteToolStripMenuItem.Size = new Size(180, 22);
             registrarClienteToolStripMenuItem.Text = "&Registrar cliente";
             registrarClienteToolStripMenuItem.Click += registrarClienteToolStripMenuItem_Click;
             // 
@@ -120,7 +119,7 @@
             // 
             // contratacionesToolStripMenuItem
             // 
-            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, preparaciónDeEquipamientoToolStripMenuItem, registroDePagosToolStripMenuItem });
+            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, registroDePagosToolStripMenuItem });
             contratacionesToolStripMenuItem.Name = "contratacionesToolStripMenuItem";
             contratacionesToolStripMenuItem.Size = new Size(99, 20);
             contratacionesToolStripMenuItem.Text = "&Contrataciones";
@@ -128,20 +127,14 @@
             // listadoDeContratacionesToolStripMenuItem
             // 
             listadoDeContratacionesToolStripMenuItem.Name = "listadoDeContratacionesToolStripMenuItem";
-            listadoDeContratacionesToolStripMenuItem.Size = new Size(230, 22);
+            listadoDeContratacionesToolStripMenuItem.Size = new Size(209, 22);
             listadoDeContratacionesToolStripMenuItem.Text = "&Listado de contrataciones";
             listadoDeContratacionesToolStripMenuItem.Click += listadoDeContratacionesToolStripMenuItem_Click;
-            // 
-            // preparaciónDeEquipamientoToolStripMenuItem
-            // 
-            preparaciónDeEquipamientoToolStripMenuItem.Name = "preparaciónDeEquipamientoToolStripMenuItem";
-            preparaciónDeEquipamientoToolStripMenuItem.Size = new Size(230, 22);
-            preparaciónDeEquipamientoToolStripMenuItem.Text = "&Preparación de equipamiento";
             // 
             // registroDePagosToolStripMenuItem
             // 
             registroDePagosToolStripMenuItem.Name = "registroDePagosToolStripMenuItem";
-            registroDePagosToolStripMenuItem.Size = new Size(230, 22);
+            registroDePagosToolStripMenuItem.Size = new Size(209, 22);
             registroDePagosToolStripMenuItem.Text = "&Registro de pagos";
             // 
             // equipamientoToolStripMenuItem

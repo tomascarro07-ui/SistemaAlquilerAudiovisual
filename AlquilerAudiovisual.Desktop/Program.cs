@@ -1,10 +1,21 @@
-﻿namespace AlquilerAudiovisual.Desktop
+﻿using AlquilerAudiovisual.Entities.Configuration;
+using Microsoft.Extensions.Configuration;
+
+namespace AlquilerAudiovisual.Desktop
 {
     internal static class Program
     {
         [STAThread]
         static void Main()
         {
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
+            DbConfiguration.CadenaConexion =
+                configuration.GetConnectionString("AlquilerAudiovisualConnection")
+                ?? throw new InvalidOperationException("La cadena de conexión no se encuentra en el archivo de configuración.");
             ApplicationConfiguration.Initialize();
             Application.Run(new FrmPrincipal());
         }

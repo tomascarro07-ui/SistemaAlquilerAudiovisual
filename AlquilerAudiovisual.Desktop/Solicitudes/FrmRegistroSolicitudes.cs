@@ -21,7 +21,15 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             cbTipoEvento.DataSource = _tipoEvento;
             cbTipoEvento.DisplayMember = "Nombre";
 
-            _clientes = gestorCliente.LeerClientes();
+            foreach(Cliente cliente in gestorCliente.LeerClientes())
+            {
+                if (!cliente.Activo)
+                {
+                    continue;
+                }
+                _clientes.Add(cliente);
+            }
+
             cbClientes.DataSource = _clientes;
             cbClientes.DisplayMember = "Nombre";
 

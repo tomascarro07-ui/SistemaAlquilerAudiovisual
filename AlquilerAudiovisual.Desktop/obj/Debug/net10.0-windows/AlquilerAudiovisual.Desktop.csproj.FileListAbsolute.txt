@@ -95,3 +95,15 @@ C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-w
 C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Properties.Resources.resources
 C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmActualizarSolicitudes.resources
 C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroContrataciones.resources
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IO.Pipelines.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Encodings.Web.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Json.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\browser\lib\net10.0\System.Text.Encodings.Web.dll
+C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\appsettings.json

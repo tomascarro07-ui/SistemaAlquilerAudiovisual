@@ -46,14 +46,16 @@
             TipoEvento = new DataGridViewTextBoxColumn();
             btnCancelarSolicitud = new Button();
             btnGenerarContratacion = new Button();
+            lblVerSeparado = new Label();
+            cbVerTipos = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnVolver.BackColor = SystemColors.MenuBar;
-            btnVolver.Location = new Point(12, 451);
+            btnVolver.Location = new Point(12, 507);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(92, 28);
             btnVolver.TabIndex = 12;
@@ -63,8 +65,8 @@
             // 
             // btnAgregarUsuario
             // 
-            btnAgregarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
-            btnAgregarUsuario.Location = new Point(173, 395);
+            btnAgregarUsuario.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAgregarUsuario.Location = new Point(173, 451);
             btnAgregarUsuario.Name = "btnAgregarUsuario";
             btnAgregarUsuario.Size = new Size(115, 23);
             btnAgregarUsuario.TabIndex = 11;
@@ -74,8 +76,8 @@
             // 
             // btnEditarDatos
             // 
-            btnEditarDatos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; // CAMBIO
-            btnEditarDatos.Location = new Point(12, 395);
+            btnEditarDatos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnEditarDatos.Location = new Point(12, 451);
             btnEditarDatos.Name = "btnEditarDatos";
             btnEditarDatos.Size = new Size(155, 23);
             btnEditarDatos.TabIndex = 10;
@@ -85,8 +87,8 @@
             // 
             // btnAceptarSolicitud
             // 
-            btnAceptarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
-            btnAceptarSolicitud.Location = new Point(567, 395);
+            btnAceptarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnAceptarSolicitud.Location = new Point(567, 451);
             btnAceptarSolicitud.Name = "btnAceptarSolicitud";
             btnAceptarSolicitud.Size = new Size(105, 23);
             btnAceptarSolicitud.TabIndex = 9;
@@ -96,8 +98,8 @@
             // 
             // btnRechazarSolicitud
             // 
-            btnRechazarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
-            btnRechazarSolicitud.Location = new Point(678, 395);
+            btnRechazarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnRechazarSolicitud.Location = new Point(678, 451);
             btnRechazarSolicitud.Name = "btnRechazarSolicitud";
             btnRechazarSolicitud.Size = new Size(110, 23);
             btnRechazarSolicitud.TabIndex = 8;
@@ -106,18 +108,18 @@
             // 
             // dgvSolicitudes
             // 
-            dgvSolicitudes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; // CAMBIO
-            dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; // CAMBIO
             dgvSolicitudes.AllowUserToAddRows = false;
+            dgvSolicitudes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSolicitudes.BackgroundColor = SystemColors.Window;
             dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSolicitudes.Columns.AddRange(new DataGridViewColumn[] { IdSolicitud, FechaSolicitud, Ubicacion, FechaInicio, FechaFin, HoraInicio, HoraFin, CantidadAsistentes, Estado, TipoEvento });
-            dgvSolicitudes.Location = new Point(12, 12);
+            dgvSolicitudes.Location = new Point(12, 50);
             dgvSolicitudes.MultiSelect = false;
             dgvSolicitudes.Name = "dgvSolicitudes";
             dgvSolicitudes.ReadOnly = true;
             dgvSolicitudes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSolicitudes.Size = new Size(776, 377);
+            dgvSolicitudes.Size = new Size(776, 395);
             dgvSolicitudes.TabIndex = 7;
             // 
             // IdSolicitud
@@ -192,8 +194,8 @@
             // 
             // btnCancelarSolicitud
             // 
-            btnCancelarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
-            btnCancelarSolicitud.Location = new Point(450, 395);
+            btnCancelarSolicitud.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnCancelarSolicitud.Location = new Point(450, 451);
             btnCancelarSolicitud.Name = "btnCancelarSolicitud";
             btnCancelarSolicitud.Size = new Size(111, 23);
             btnCancelarSolicitud.TabIndex = 13;
@@ -203,8 +205,8 @@
             // 
             // btnGenerarContratacion
             // 
-            btnGenerarContratacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; // CAMBIO
-            btnGenerarContratacion.Location = new Point(654, 451);
+            btnGenerarContratacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnGenerarContratacion.Location = new Point(654, 507);
             btnGenerarContratacion.Name = "btnGenerarContratacion";
             btnGenerarContratacion.Size = new Size(134, 23);
             btnGenerarContratacion.TabIndex = 14;
@@ -212,12 +214,31 @@
             btnGenerarContratacion.UseVisualStyleBackColor = true;
             btnGenerarContratacion.Click += btnGenerarContratacion_Click;
             // 
+            // lblVerSeparado
+            // 
+            lblVerSeparado.AutoSize = true;
+            lblVerSeparado.Location = new Point(586, 15);
+            lblVerSeparado.Name = "lblVerSeparado";
+            lblVerSeparado.Size = new Size(26, 15);
+            lblVerSeparado.TabIndex = 25;
+            lblVerSeparado.Text = "Ver:";
+            // 
+            // cbVerTipos
+            // 
+            cbVerTipos.FormattingEnabled = true;
+            cbVerTipos.Location = new Point(618, 12);
+            cbVerTipos.Name = "cbVerTipos";
+            cbVerTipos.Size = new Size(170, 23);
+            cbVerTipos.TabIndex = 24;
+            // 
             // FrmListadoSolicitudes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 493);
+            ClientSize = new Size(800, 549);
+            Controls.Add(lblVerSeparado);
+            Controls.Add(cbVerTipos);
             Controls.Add(btnGenerarContratacion);
             Controls.Add(btnCancelarSolicitud);
             Controls.Add(btnVolver);
@@ -230,6 +251,7 @@
             Text = "FrmListadoSolicitudes";
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -252,5 +274,7 @@
         private DataGridViewTextBoxColumn TipoEvento;
         private Button btnCancelarSolicitud;
         private Button btnGenerarContratacion;
+        private Label lblVerSeparado;
+        private ComboBox cbVerTipos;
     }
 }

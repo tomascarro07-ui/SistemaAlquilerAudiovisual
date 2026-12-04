@@ -16,5 +16,7 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         List<Tarifa> LeerTarifas();
         void AgregarCobroTarifa(int idContratacion, CobroTarifa cobro);
         List<CobroTarifa> LeerCobrosTarifas(int idContratacion);
+        int AgregarPago(int idContratacion, Pago pago);
+        List<Pago> LeerPagos(int idContratacion);
     }
 }

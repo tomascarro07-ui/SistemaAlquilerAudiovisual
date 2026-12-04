@@ -424,5 +424,15 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
             }
         }
+
+        public int AgregarPago(int idContratacion, Pago pago)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Pago> LeerPagos(int idContratacion)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

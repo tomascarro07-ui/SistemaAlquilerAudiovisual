@@ -37,15 +37,17 @@
             TSMI_Atras = new ToolStripMenuItem();
             BTN_Agreagar = new Button();
             BTN_Cancelar = new Button();
-            TSMI_ListarTipoEq = new ToolStripMenuItem();
+            DGV_TipoEquipamientos = new DataGridView();
+            LBL_TipoEquipamientos = new Label();
             MS_Menu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)DGV_TipoEquipamientos).BeginInit();
             SuspendLayout();
             // 
             // LBL_Title
             // 
             LBL_Title.AutoSize = true;
             LBL_Title.Font = new Font("Segoe UI", 15F);
-            LBL_Title.Location = new Point(105, 66);
+            LBL_Title.Location = new Point(108, 49);
             LBL_Title.Name = "LBL_Title";
             LBL_Title.Size = new Size(357, 35);
             LBL_Title.TabIndex = 0;
@@ -54,7 +56,7 @@
             // LBL_Nombre
             // 
             LBL_Nombre.AutoSize = true;
-            LBL_Nombre.Location = new Point(97, 171);
+            LBL_Nombre.Location = new Point(67, 139);
             LBL_Nombre.Name = "LBL_Nombre";
             LBL_Nombre.Size = new Size(64, 20);
             LBL_Nombre.TabIndex = 1;
@@ -63,7 +65,7 @@
             // LBL_Descripcion
             // 
             LBL_Descripcion.AutoSize = true;
-            LBL_Descripcion.Location = new Point(74, 244);
+            LBL_Descripcion.Location = new Point(44, 212);
             LBL_Descripcion.Name = "LBL_Descripcion";
             LBL_Descripcion.Size = new Size(87, 20);
             LBL_Descripcion.TabIndex = 2;
@@ -71,26 +73,26 @@
             // 
             // TXT_Nombre
             // 
-            TXT_Nombre.Location = new Point(211, 164);
+            TXT_Nombre.Location = new Point(181, 139);
             TXT_Nombre.Name = "TXT_Nombre";
             TXT_Nombre.Size = new Size(251, 27);
             TXT_Nombre.TabIndex = 3;
             // 
             // TXT_Descripcion
             // 
-            TXT_Descripcion.Location = new Point(211, 244);
+            TXT_Descripcion.Location = new Point(181, 212);
             TXT_Descripcion.Multiline = true;
             TXT_Descripcion.Name = "TXT_Descripcion";
-            TXT_Descripcion.Size = new Size(251, 145);
+            TXT_Descripcion.Size = new Size(251, 141);
             TXT_Descripcion.TabIndex = 4;
             // 
             // MS_Menu
             // 
             MS_Menu.ImageScalingSize = new Size(20, 20);
-            MS_Menu.Items.AddRange(new ToolStripItem[] { TSMI_Atras, TSMI_ListarTipoEq });
+            MS_Menu.Items.AddRange(new ToolStripItem[] { TSMI_Atras });
             MS_Menu.Location = new Point(0, 0);
             MS_Menu.Name = "MS_Menu";
-            MS_Menu.Size = new Size(603, 28);
+            MS_Menu.Size = new Size(1176, 28);
             MS_Menu.TabIndex = 5;
             MS_Menu.Text = "menuStrip1";
             // 
@@ -104,9 +106,9 @@
             // BTN_Agreagar
             // 
             BTN_Agreagar.BackColor = SystemColors.ActiveCaption;
-            BTN_Agreagar.Location = new Point(362, 460);
+            BTN_Agreagar.Location = new Point(330, 393);
             BTN_Agreagar.Name = "BTN_Agreagar";
-            BTN_Agreagar.Size = new Size(100, 36);
+            BTN_Agreagar.Size = new Size(102, 35);
             BTN_Agreagar.TabIndex = 6;
             BTN_Agreagar.Text = "&Agregar";
             BTN_Agreagar.UseVisualStyleBackColor = false;
@@ -115,27 +117,40 @@
             // BTN_Cancelar
             // 
             BTN_Cancelar.BackColor = Color.IndianRed;
-            BTN_Cancelar.Location = new Point(105, 460);
+            BTN_Cancelar.Location = new Point(108, 393);
             BTN_Cancelar.Name = "BTN_Cancelar";
-            BTN_Cancelar.Size = new Size(100, 36);
+            BTN_Cancelar.Size = new Size(102, 35);
             BTN_Cancelar.TabIndex = 7;
             BTN_Cancelar.Text = "&Cancelar";
             BTN_Cancelar.UseVisualStyleBackColor = false;
             BTN_Cancelar.Click += BTN_Cancelar_Click;
             // 
-            // TSMI_ListarTipoEq
+            // DGV_TipoEquipamientos
             // 
-            TSMI_ListarTipoEq.Name = "TSMI_ListarTipoEq";
-            TSMI_ListarTipoEq.Size = new Size(216, 24);
-            TSMI_ListarTipoEq.Text = "&Listar Tipo de Equipamientos";
-            TSMI_ListarTipoEq.Click += TSMI_ListarTipoEq_Click;
+            DGV_TipoEquipamientos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DGV_TipoEquipamientos.Location = new Point(549, 139);
+            DGV_TipoEquipamientos.Name = "DGV_TipoEquipamientos";
+            DGV_TipoEquipamientos.RowHeadersWidth = 51;
+            DGV_TipoEquipamientos.Size = new Size(550, 214);
+            DGV_TipoEquipamientos.TabIndex = 8;
+            // 
+            // LBL_TipoEquipamientos
+            // 
+            LBL_TipoEquipamientos.AutoSize = true;
+            LBL_TipoEquipamientos.Location = new Point(549, 116);
+            LBL_TipoEquipamientos.Name = "LBL_TipoEquipamientos";
+            LBL_TipoEquipamientos.Size = new Size(218, 20);
+            LBL_TipoEquipamientos.TabIndex = 9;
+            LBL_TipoEquipamientos.Text = "Lista de Tipo de Equipamientos";
             // 
             // FrmGestionTiposEquipamiento
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLight;
-            ClientSize = new Size(603, 541);
+            ClientSize = new Size(1176, 496);
+            Controls.Add(LBL_TipoEquipamientos);
+            Controls.Add(DGV_TipoEquipamientos);
             Controls.Add(BTN_Cancelar);
             Controls.Add(BTN_Agreagar);
             Controls.Add(TXT_Descripcion);
@@ -150,6 +165,7 @@
             Load += FrmGestionTiposEquipamiento_Load;
             MS_Menu.ResumeLayout(false);
             MS_Menu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)DGV_TipoEquipamientos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -163,8 +179,9 @@
         private TextBox TXT_Descripcion;
         private MenuStrip MS_Menu;
         private ToolStripMenuItem TSMI_Atras;
-        private ToolStripMenuItem TSMI_ListarTipoEq;
         private Button BTN_Agreagar;
         private Button BTN_Cancelar;
+        private DataGridView DGV_TipoEquipamientos;
+        private Label LBL_TipoEquipamientos;
     }
 }

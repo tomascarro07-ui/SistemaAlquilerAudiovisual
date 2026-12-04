@@ -434,7 +434,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 SqlCommand command = new SqlCommand("INSERT INTO Pago(IdContratacion, Fecha, Importe, Metodo) " +
                     "VALUES(@IdContratacion, @Fecha, @Importe, @Metodo)", connection);
                 command.Parameters.AddWithValue("@IdContratacion", idContratacion);
-                command.Parameters.AddWithValue("@Fecha", pago.Fecha);
+                command.Parameters.AddWithValue("@Fecha", pago.Fecha.ToDateTime(TimeOnly.MinValue));
                 command.Parameters.AddWithValue("@Importe", pago.Importe);
                 command.Parameters.AddWithValue("@Metodo", pago.Metodo);
                 command.ExecuteNonQuery();
@@ -461,9 +461,10 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
             try
             {
-                SqlCommand command = new SqlCommand("SELECT p.Fecha, p.Importe, p.Metodo " +
-                    "FROM Pagos p " +
-                    "INNER JOIN Contratacion c ON c.IdContratacion = p.IdContratacion", connection);
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT p.IdPago, p.Fecha, p.Importe, p.Metodo " +
+                    "FROM Pago p " +
+                    "WHERE p.IdContratacion = @IdContratacion", connection);
                 command.Parameters.AddWithValue("@IdContratacion", idContratacion);
                 SqlDataReader reader = command.ExecuteReader();
                 while (reader.Read())

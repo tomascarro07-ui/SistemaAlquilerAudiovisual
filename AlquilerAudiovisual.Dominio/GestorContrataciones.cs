@@ -413,5 +413,36 @@ namespace AlquilerAudiovisual.Dominio
         {
             return dalContratacion.LeerCobrosTarifas(idContratacion);
         }
+
+        public int AgregarPago(int idContratacion, Pago pago)
+        {
+            if(pago.Importe <= 0)
+            {
+                throw new Exception("El pago debe ser mayor a 0");
+            }
+
+            if (string.IsNullOrWhiteSpace(pago.Metodo))
+            {
+                throw new Exception("El metodo de pago es obligatorio");
+            }
+
+            Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(idContratacion);
+            if (contratacion == null)
+            {
+                throw new Exception("La contratacion no existe");
+            }
+            
+            if(contratacion.Estado != EstadoContratacion.Entregada || contratacion.Estado != EstadoContratacion.Finalizada)
+            {
+                throw new Exception("Únicamente se podra realizar el pago a la hora de retirar el equipamiento");
+            }
+
+            return dalContratacion.AgregarPago(idContratacion, pago);
+        }
+
+        public List<Pago> LeerPagos(int idContratacion)
+        {
+            return dalContratacion.LeerPagos(idContratacion);
+        }
     }
 }

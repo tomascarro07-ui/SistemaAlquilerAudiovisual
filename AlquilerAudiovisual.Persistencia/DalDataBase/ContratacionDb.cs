@@ -294,7 +294,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                         DiasContrato = reader.GetInt32(reader.GetOrdinal("DiasContrato")),
                         FechaInicio = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("FechaInicio"))),
                         FechaFin = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("FechaFin"))),
-                        PrecioVigente = reader.GetDecimal(reader.GetOrdinal("PrecioVigente")),
+                        PrecioVigente = (int)reader.GetDecimal(reader.GetOrdinal("PrecioVigente")),
                         TipoEvento = tipoEvento,
                         TipoCliente = tipoCliente,
                         TipoEquipamiento = tipoEquipamiento
@@ -403,7 +403,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                             CobroTarifa cobro = new CobroTarifa
                             {
                                 CantidadUnidades = reader.GetInt32(reader.GetOrdinal("CantidadUnidades")),
-                                PrecioAplicado = reader.GetDecimal(reader.GetOrdinal("PrecioAplicado")),
+                                PrecioAplicado = (int)reader.GetDecimal(reader.GetOrdinal("PrecioAplicado")),
                                 Tarifa = tarifa
                             };
                             cobros.Add(cobro);
@@ -473,7 +473,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                     {
                         IdPago = reader.GetInt32(reader.GetOrdinal("IdPago")),
                         Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
-                        Importe = reader.GetDecimal(reader.GetOrdinal("Importe")),
+                        Importe = (int)reader.GetDecimal(reader.GetOrdinal("Importe")),
                         Metodo = reader.GetString(reader.GetOrdinal("Metodo"))
                     };
                     pagos.Add(pago);

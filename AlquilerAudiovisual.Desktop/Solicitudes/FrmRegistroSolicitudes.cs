@@ -75,7 +75,6 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 Solicitud solicitud = new Solicitud(0, DateOnly.FromDateTime(DateTime.Today), ubicacion, DateOnly.FromDateTime(fechaInicio), DateOnly.FromDateTime(fechaFin), TimeOnly.FromDateTime(horaInicio), TimeOnly.FromDateTime(horaFin), (int)cantidadAsistentes, EstadoSolicitud.Pendiente, cliente, tipoEvento);
                 solicitud.Detalles = detalles;
                 gestorSolicitud.AgregarSolicitud(solicitud);
-                gestorSolicitud.AgregarSolicitud(solicitud);
                 if (ParentForm is FrmPrincipal principal)
                 {
                     MessageBox.Show("Solicitud registrada correctamente.");

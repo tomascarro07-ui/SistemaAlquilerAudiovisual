@@ -43,6 +43,7 @@
             btnAsignarEquipos = new Button();
             cbVerTipos = new ComboBox();
             lblVerSeparado = new Label();
+            btnRegistrarPago = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvContrataciones).BeginInit();
             SuspendLayout();
             // 
@@ -187,6 +188,16 @@
             lblVerSeparado.TabIndex = 23;
             lblVerSeparado.Text = "Ver:";
             // 
+            // btnRegistrarPago
+            // 
+            btnRegistrarPago.Location = new Point(245, 447);
+            btnRegistrarPago.Name = "btnRegistrarPago";
+            btnRegistrarPago.Size = new Size(94, 23);
+            btnRegistrarPago.TabIndex = 24;
+            btnRegistrarPago.Text = "&Registrar pago";
+            btnRegistrarPago.UseVisualStyleBackColor = true;
+            btnRegistrarPago.Click += btnRegistrarPago_Click;
+            // 
             // FrmListadoContrataciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -194,6 +205,7 @@
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(800, 525);
+            Controls.Add(btnRegistrarPago);
             Controls.Add(lblVerSeparado);
             Controls.Add(cbVerTipos);
             Controls.Add(btnAsignarEquipos);
@@ -227,5 +239,6 @@
         private Button btnAsignarEquipos;
         private ComboBox cbVerTipos;
         private Label lblVerSeparado;
+        private Button btnRegistrarPago;
     }
 }

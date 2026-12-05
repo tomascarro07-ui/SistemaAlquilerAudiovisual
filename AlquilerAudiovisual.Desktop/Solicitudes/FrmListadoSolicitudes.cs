@@ -10,8 +10,8 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
         public FrmListadoSolicitudes()
         {
             InitializeComponent();
-            dgvSolicitudes.AutoGenerateColumns = false;
             CargarSolicitudes();
+            dgvSolicitudes.AutoGenerateColumns = false;
         }
 
         private void CargarSolicitudes()

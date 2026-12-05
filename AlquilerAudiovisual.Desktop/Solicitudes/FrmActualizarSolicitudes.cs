@@ -1,14 +1,6 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Solicitudes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Net.Sockets;
-using System.Text;
-using System.Windows.Forms;
 
 namespace AlquilerAudiovisual.Desktop.Solicitudes
 {
@@ -62,6 +54,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 solicitud.FechaFin = DateOnly.FromDateTime(dtpFechaFin.Value);
                 solicitud.HoraInicio = TimeOnly.FromDateTime(dtpHoraInicio.Value);
                 solicitud.HoraFin = TimeOnly.FromDateTime(dtpHoraFin.Value);
+                solicitud.Cliente = cliente;
                 solicitud.TipoEvento = tipoEvento;
 
                 gestorSolicitud.ActualizarSolicitud(solicitud);

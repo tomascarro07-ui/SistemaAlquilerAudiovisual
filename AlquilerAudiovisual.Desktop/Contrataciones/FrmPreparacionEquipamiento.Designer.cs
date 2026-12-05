@@ -212,6 +212,7 @@
             btnVolver.TabIndex = 10;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
             // 
             // nudCantidad
             // 

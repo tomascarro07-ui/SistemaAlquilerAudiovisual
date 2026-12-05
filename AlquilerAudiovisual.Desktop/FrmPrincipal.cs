@@ -53,5 +53,10 @@ namespace AlquilerAudiovisual.Desktop
         {
             AbrirEnPanel(new FrmListadoContrataciones());
         }
+
+        private void registroDeTarifasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirEnPanel(new FrmRegistroTarifas());
+        }
     }
 }

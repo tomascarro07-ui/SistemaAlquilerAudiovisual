@@ -4,7 +4,7 @@
     {
         public int IdPago { get; set; }
         public DateOnly Fecha { get; set; } = DateOnly.FromDateTime(DateTime.Today);
-        public required decimal Importe { get; set; }
+        public required int Importe { get; set; }
         public required string Metodo { get; set; }
     }
 }

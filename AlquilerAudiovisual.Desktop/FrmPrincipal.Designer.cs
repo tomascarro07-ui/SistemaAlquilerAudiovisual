@@ -52,6 +52,7 @@
             reportesToolStripMenuItem = new ToolStripMenuItem();
             consultarReportesToolStripMenuItem = new ToolStripMenuItem();
             salirToolStripMenuItem = new ToolStripMenuItem();
+            registroDeTarifasToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pnlContenido).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -85,14 +86,14 @@
             // listadoDeClientesToolStripMenuItem
             // 
             listadoDeClientesToolStripMenuItem.Name = "listadoDeClientesToolStripMenuItem";
-            listadoDeClientesToolStripMenuItem.Size = new Size(180, 22);
+            listadoDeClientesToolStripMenuItem.Size = new Size(171, 22);
             listadoDeClientesToolStripMenuItem.Text = "&Listado de clientes";
             listadoDeClientesToolStripMenuItem.Click += listadoDeClientesToolStripMenuItem_Click;
             // 
             // registrarClienteToolStripMenuItem
             // 
             registrarClienteToolStripMenuItem.Name = "registrarClienteToolStripMenuItem";
-            registrarClienteToolStripMenuItem.Size = new Size(180, 22);
+            registrarClienteToolStripMenuItem.Size = new Size(171, 22);
             registrarClienteToolStripMenuItem.Text = "&Registrar cliente";
             registrarClienteToolStripMenuItem.Click += registrarClienteToolStripMenuItem_Click;
             // 
@@ -119,7 +120,7 @@
             // 
             // contratacionesToolStripMenuItem
             // 
-            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, registroDePagosToolStripMenuItem });
+            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, registroDePagosToolStripMenuItem, registroDeTarifasToolStripMenuItem });
             contratacionesToolStripMenuItem.Name = "contratacionesToolStripMenuItem";
             contratacionesToolStripMenuItem.Size = new Size(99, 20);
             contratacionesToolStripMenuItem.Text = "&Contrataciones";
@@ -216,6 +217,13 @@
             salirToolStripMenuItem.Size = new Size(41, 20);
             salirToolStripMenuItem.Text = "&Salir";
             // 
+            // registroDeTarifasToolStripMenuItem
+            // 
+            registroDeTarifasToolStripMenuItem.Name = "registroDeTarifasToolStripMenuItem";
+            registroDeTarifasToolStripMenuItem.Size = new Size(209, 22);
+            registroDeTarifasToolStripMenuItem.Text = "&Registro de tarifas";
+            registroDeTarifasToolStripMenuItem.Click += registroDeTarifasToolStripMenuItem_Click;
+            // 
             // FrmPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -260,5 +268,6 @@
         private ToolStripMenuItem reportesToolStripMenuItem;
         private ToolStripMenuItem consultarReportesToolStripMenuItem;
         private ToolStripMenuItem salirToolStripMenuItem;
+        private ToolStripMenuItem registroDeTarifasToolStripMenuItem;
     }
 }

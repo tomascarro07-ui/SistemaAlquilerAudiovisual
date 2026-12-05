@@ -104,7 +104,15 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         private void lblNumeroContratacion_Click(object sender, EventArgs e)
         {
-            
+
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoContrataciones());
+            }
         }
     }
 }

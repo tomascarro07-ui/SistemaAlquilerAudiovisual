@@ -38,16 +38,22 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 MessageBox.Show("Solo se puede preparar una contratación pendiente de preparación");
                 return;
             }
-
-            Preparacion preparacion = new Preparacion
+            try
             {
-                Contratacion = contratacion,
-                Estado = EstadoPreparacion.EnCurso
-            };
+                Preparacion preparacion = new Preparacion
+                {
+                    Contratacion = contratacion,
+                    Estado = EstadoPreparacion.EnCurso
+                };
 
-            gestorContratacion.AgregarPreparacion(preparacion);
-            CargarSolicitudes();
-            MessageBox.Show("Preparación iniciada");
+                gestorContratacion.AgregarPreparacion(preparacion);
+                CargarSolicitudes();
+                MessageBox.Show("Preparación iniciada");
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private bool IsSelectedRowValid()
@@ -149,6 +155,25 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
             if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmPreparacionEquipamiento(contratacion));
+            }
+        }
+
+        private void btnRegistrarPago_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para realizar el pago");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmRegistroPagos(contratacion));
             }
         }
     }

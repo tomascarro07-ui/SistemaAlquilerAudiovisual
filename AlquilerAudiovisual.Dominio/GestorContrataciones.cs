@@ -46,6 +46,37 @@ namespace AlquilerAudiovisual.Dominio
                 contratacion.EquiposContratados.Add(equipo);
             }
 
+            int diasAlquiler = contratacion.FechaFinAlquiler.DayNumber - contratacion.FechaInicioAlquiler.DayNumber + 1;
+            List<Tarifa> tarifas = dalContratacion.LeerTarifas();
+            foreach(EquipoContratado equipo in contratacion.EquiposContratados)
+            {
+                Tarifa? tarifaEncontrada = null;
+                foreach(Tarifa tarifa in tarifas)
+                {
+                    if(tarifa.TipoEquipamiento.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento
+                        && tarifa.TipoEvento.IdTipoEvento == solicitud.TipoEvento.IdTipoEvento
+                        && tarifa.TipoCliente.IdTipoCliente == solicitud.Cliente.TipoCliente.IdTipoCliente
+                        && tarifa.FechaInicio <= contratacion.Fecha
+                        && contratacion.Fecha <= tarifa.FechaFin)
+                    {
+                        tarifaEncontrada = tarifa;
+                    }
+                }
+
+                if(tarifaEncontrada == null)
+                {
+                    throw new Exception($"No hay una tarifa vigente para {equipo.TipoEquipamiento.Nombre}");
+                }
+
+                CobroTarifa cobro = new CobroTarifa
+                {
+                    CantidadUnidades = equipo.Cantidad,
+                    PrecioAplicado = (int)tarifaEncontrada.PrecioVigente * diasAlquiler,
+                    Tarifa = tarifaEncontrada
+                };
+                contratacion.CobrosTarifas.Add(cobro);
+            }
+
             int idContratacion = dalContratacion.AgregarContratacion(contratacion);
             foreach(EquipoContratado equipo in contratacion.EquiposContratados)
             {
@@ -203,6 +234,27 @@ namespace AlquilerAudiovisual.Dominio
             if(actual.Estado != EstadoPreparacion.EnCurso)
             {
                 throw new Exception("Solo se puede modificar una preparación en curso");
+            }
+
+            if (preparacion.Estado == EstadoPreparacion.Completada)
+            {
+                List<SeleccionEquipo> selecciones = dalEquipamiento.LeerSeleccionesEquipos(preparacion.IdPreparacion);
+                foreach (EquipoContratado contratado in dalEquipamiento.LeerEquiposContratados(actual.Contratacion.IdContratacion))
+                {
+                    int asignados = 0;
+                    foreach(SeleccionEquipo seleccion in selecciones)
+                    {
+                        if(seleccion.Equipo.TipoEquipamiento.IdTipoEquipamiento == contratado.TipoEquipamiento.IdTipoEquipamiento)
+                        {
+                            asignados += seleccion.Cantidad;
+                        }
+                    }
+
+                    if(asignados < contratado.Cantidad)
+                    {
+                        throw new Exception($"Faltan equipos de {contratado.TipoEquipamiento.Nombre}, se contrataon {contratado.Cantidad} y hay {asignados} asignados");
+                    }
+                }
             }
 
             bool actualizada = dalContratacion.ActualizarPreparacion(preparacion);
@@ -414,6 +466,14 @@ namespace AlquilerAudiovisual.Dominio
             return dalContratacion.LeerCobrosTarifas(idContratacion);
         }
 
+        public List<string> MetodosDePago = new List<string>
+        {
+            "Efectivo",
+            "Transferencia",
+            "Tarjeta de débito",
+            "Tarjeta de crédito"
+        };
+
         public int AgregarPago(int idContratacion, Pago pago)
         {
             if(pago.Importe <= 0)
@@ -426,13 +486,27 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El metodo de pago es obligatorio");
             }
 
+            bool metodoValido = false;
+            foreach(string metodo in MetodosDePago)
+            {
+                if(pago.Metodo == metodo)
+                {
+                    metodoValido = true;
+                }
+            }
+
+            if (!metodoValido)
+            {
+                throw new Exception("El metodo de pago no es valido");
+            }
+
             Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(idContratacion);
             if (contratacion == null)
             {
                 throw new Exception("La contratacion no existe");
             }
             
-            if(contratacion.Estado != EstadoContratacion.Entregada || contratacion.Estado != EstadoContratacion.Finalizada)
+            if(contratacion.Estado != EstadoContratacion.Entregada && contratacion.Estado != EstadoContratacion.Finalizada)
             {
                 throw new Exception("Únicamente se podra realizar el pago a la hora de retirar el equipamiento");
             }

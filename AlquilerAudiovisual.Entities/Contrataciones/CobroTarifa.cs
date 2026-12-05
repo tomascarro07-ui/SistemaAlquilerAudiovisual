@@ -3,9 +3,9 @@
     public class CobroTarifa
     {
         public required int CantidadUnidades { get; set; }
-        public required decimal PrecioAplicado { get; set; }
+        public required int PrecioAplicado { get; set; }
         public required Tarifa Tarifa { get; set; }
-        public decimal CalcularSubtotal()
+        public int CalcularSubtotal()
         {
             return PrecioAplicado * CantidadUnidades;
         }

@@ -31,7 +31,7 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
 
             foreach (Preparacion preparacion in gestorContrataciones.LeerPreparaciones())
             {
-                if (preparacion.Contratacion.IdContratacion == contratacion.IdContratacion 
+                if (preparacion.Contratacion.IdContratacion == contratacion.IdContratacion
                     && preparacion.Estado == EstadoPreparacion.Completada)
                 {
                     foreach (SeleccionEquipo seleccion in gestorContrataciones.LeerSeleccionesEquipos(preparacion.IdPreparacion))
@@ -40,6 +40,15 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                         selecciones.Add(seleccion);
                     }
                 }
+            }
+        }
+
+        private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
+        {
+            int posicion = 0;
+            foreach (DataGridViewRow fila in dgvEquipos.Rows)
+            {
+                string texto = fila.Cells["colEstado"].Value.ToString();
             }
         }
     }

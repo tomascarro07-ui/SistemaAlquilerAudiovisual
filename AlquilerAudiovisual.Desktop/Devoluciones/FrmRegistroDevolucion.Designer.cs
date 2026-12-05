@@ -30,18 +30,18 @@
         {
             lblNumeroContratacion = new Label();
             lblValorNumeroContratacion = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dtpFecha = new DateTimePicker();
             lblFecha = new Label();
             lblLugar = new Label();
-            comboBox1 = new ComboBox();
-            dateTimePicker2 = new DateTimePicker();
+            cbLugar = new ComboBox();
+            dtpHora = new DateTimePicker();
             lblHora = new Label();
             dgvEquipos = new DataGridView();
             btnVolver = new Button();
             btnRegistrarDevolucion = new Button();
             ColEquipo = new DataGridViewTextBoxColumn();
             colCantidad = new DataGridViewTextBoxColumn();
-            Estado = new DataGridViewComboBoxColumn();
+            colEstado = new DataGridViewComboBoxColumn();
             colObservaciones = new DataGridViewTextBoxColumn();
             colMonto = new DataGridViewTextBoxColumn();
             colMotivo = new DataGridViewTextBoxColumn();
@@ -66,12 +66,13 @@
             lblValorNumeroContratacion.TabIndex = 1;
             lblValorNumeroContratacion.Text = "#";
             // 
-            // dateTimePicker1
+            // dtpFecha
             // 
-            dateTimePicker1.Location = new Point(128, 46);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(200, 23);
-            dateTimePicker1.TabIndex = 2;
+            dtpFecha.Format = DateTimePickerFormat.Short;
+            dtpFecha.Location = new Point(128, 46);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(200, 23);
+            dtpFecha.TabIndex = 2;
             // 
             // lblFecha
             // 
@@ -91,20 +92,22 @@
             lblLugar.TabIndex = 4;
             lblLugar.Text = "Lugar:";
             // 
-            // comboBox1
+            // cbLugar
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(614, 20);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(160, 23);
-            comboBox1.TabIndex = 5;
+            cbLugar.FormattingEnabled = true;
+            cbLugar.Location = new Point(614, 20);
+            cbLugar.Name = "cbLugar";
+            cbLugar.Size = new Size(160, 23);
+            cbLugar.TabIndex = 5;
             // 
-            // dateTimePicker2
+            // dtpHora
             // 
-            dateTimePicker2.Location = new Point(574, 52);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(200, 23);
-            dateTimePicker2.TabIndex = 6;
+            dtpHora.CustomFormat = "HH:mm";
+            dtpHora.Format = DateTimePickerFormat.Custom;
+            dtpHora.Location = new Point(574, 52);
+            dtpHora.Name = "dtpHora";
+            dtpHora.Size = new Size(200, 23);
+            dtpHora.TabIndex = 6;
             // 
             // lblHora
             // 
@@ -117,13 +120,13 @@
             // 
             // dgvEquipos
             // 
+            dgvEquipos.AllowUserToAddRows = false;
             dgvEquipos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEquipos.BackgroundColor = SystemColors.ButtonFace;
             dgvEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEquipos.Columns.AddRange(new DataGridViewColumn[] { ColEquipo, colCantidad, Estado, colObservaciones, colMonto, colMotivo });
+            dgvEquipos.Columns.AddRange(new DataGridViewColumn[] { ColEquipo, colCantidad, colEstado, colObservaciones, colMonto, colMotivo });
             dgvEquipos.Location = new Point(26, 117);
             dgvEquipos.Name = "dgvEquipos";
-            dgvEquipos.ReadOnly = true;
             dgvEquipos.Size = new Size(748, 221);
             dgvEquipos.TabIndex = 8;
             // 
@@ -144,6 +147,7 @@
             btnRegistrarDevolucion.TabIndex = 10;
             btnRegistrarDevolucion.Text = "&Registrar devolución";
             btnRegistrarDevolucion.UseVisualStyleBackColor = true;
+            btnRegistrarDevolucion.Click += btnRegistrarDevolucion_Click;
             // 
             // ColEquipo
             // 
@@ -159,33 +163,29 @@
             colCantidad.Name = "colCantidad";
             colCantidad.ReadOnly = true;
             // 
-            // Estado
+            // colEstado
             // 
-            Estado.HeaderText = "Estado";
-            Estado.Items.AddRange(new object[] { "Correcto", "Daño", "Faltante", "Requiere mantenimiento" });
-            Estado.Name = "Estado";
-            Estado.ReadOnly = true;
+            colEstado.HeaderText = "Estado";
+            colEstado.Items.AddRange(new object[] { "Correcto", "Daño", "Faltante", "Requiere mantenimiento" });
+            colEstado.Name = "colEstado";
             // 
             // colObservaciones
             // 
             colObservaciones.DataPropertyName = "Observaciones";
             colObservaciones.HeaderText = "Observaciones";
             colObservaciones.Name = "colObservaciones";
-            colObservaciones.ReadOnly = true;
             // 
             // colMonto
             // 
             colMonto.DataPropertyName = "Monto";
             colMonto.HeaderText = "Monto";
             colMonto.Name = "colMonto";
-            colMonto.ReadOnly = true;
             // 
             // colMotivo
             // 
             colMotivo.DataPropertyName = "Motivo";
             colMotivo.HeaderText = "Motivo";
             colMotivo.Name = "colMotivo";
-            colMotivo.ReadOnly = true;
             // 
             // FrmRegistroDevolucion
             // 
@@ -197,11 +197,11 @@
             Controls.Add(btnVolver);
             Controls.Add(dgvEquipos);
             Controls.Add(lblHora);
-            Controls.Add(dateTimePicker2);
-            Controls.Add(comboBox1);
+            Controls.Add(dtpHora);
+            Controls.Add(cbLugar);
             Controls.Add(lblLugar);
             Controls.Add(lblFecha);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtpFecha);
             Controls.Add(lblValorNumeroContratacion);
             Controls.Add(lblNumeroContratacion);
             Name = "FrmRegistroDevolucion";
@@ -215,18 +215,18 @@
 
         private Label lblNumeroContratacion;
         private Label lblValorNumeroContratacion;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpFecha;
         private Label lblFecha;
         private Label lblLugar;
-        private ComboBox comboBox1;
-        private DateTimePicker dateTimePicker2;
+        private ComboBox cbLugar;
+        private DateTimePicker dtpHora;
         private Label lblHora;
         private DataGridView dgvEquipos;
         private Button btnVolver;
         private Button btnRegistrarDevolucion;
         private DataGridViewTextBoxColumn ColEquipo;
         private DataGridViewTextBoxColumn colCantidad;
-        private DataGridViewComboBoxColumn Estado;
+        private DataGridViewComboBoxColumn colEstado;
         private DataGridViewTextBoxColumn colObservaciones;
         private DataGridViewTextBoxColumn colMonto;
         private DataGridViewTextBoxColumn colMotivo;

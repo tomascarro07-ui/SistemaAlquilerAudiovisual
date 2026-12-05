@@ -638,5 +638,26 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             command.Parameters.AddWithValue("@IdDeposito", idDeposito);
             return command.ExecuteNonQuery() > 0;
         }
+
+        public int CambiarEstadoEquipo(int idEquipo, CambioEstadoEquipo cambio)
+        {
+            using SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            connection.Open();
+
+            SqlCommand command = new SqlCommand(
+                "SET XACT_ABORT ON; BEGIN TRAN; " +
+                "UPDATE Equipo SET Estado = @Estado WHERE IdEquipo = @IdEquipo; " +
+                "INSERT INTO CambioEstadoEquipo(IdEquipo, NuevoEstado, FechaCambio, Observaciones) " +
+                "VALUES(@IdEquipo, @Estado, @Fecha, @Observaciones); " +
+                "SELECT CAST(SCOPE_IDENTITY() AS INT); " +
+                "COMMIT;", connection);
+
+            command.Parameters.AddWithValue("@IdEquipo", idEquipo);
+            command.Parameters.AddWithValue("@Estado", (int)cambio.NuevoEstado);
+            command.Parameters.AddWithValue("@Fecha", cambio.FechaCambio);
+            command.Parameters.AddWithValue("@Observaciones", (object?)cambio.Observaciones ?? DBNull.Value);
+
+            return Convert.ToInt32(command.ExecuteScalar());
+        }
     }
 }

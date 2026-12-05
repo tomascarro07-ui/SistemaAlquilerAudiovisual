@@ -16,12 +16,12 @@ namespace AlquilerAudiovisual.Desktop
 
         private void AbrirEnPanel(Form formulario)
         {
-            formActual?.Close();          // cierra el que estaba abierto
+            formActual?.Close();
             formActual = formulario;
-            formulario.TopLevel = false;  // lo vuelve "hijo" en vez de ventana
+            formulario.TopLevel = false;
             formulario.FormBorderStyle = FormBorderStyle.None;
             formulario.Dock = DockStyle.Fill;
-            pnlContenido.Controls.Add(formulario);
+            PNL_Contenido.Controls.Add(formulario);
             formulario.BringToFront();
             formulario.Show();
         }
@@ -77,33 +77,30 @@ namespace AlquilerAudiovisual.Desktop
         {
             FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
             frmListadoEquipos.Show();
-            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_RegistroEquipo_Click(object sender, EventArgs e)
         {
             FrmRegistroEquipos frmRegistroEquipos = new FrmRegistroEquipos();
             frmRegistroEquipos.Show();
-            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_Deposito_Click(object sender, EventArgs e)
         {
             FrmGestionDepositos frmGestionDepositos = new FrmGestionDepositos();
             frmGestionDepositos.Show();
-            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_TipoEquip_Click(object sender, EventArgs e)
         {
             FrmGestionTiposEquipamiento frmGestionTiposEquipamiento = new FrmGestionTiposEquipamiento();
             frmGestionTiposEquipamiento.Show();
-            this.WindowState = FormWindowState.Minimized;
         }
 
         private void TSMI_CambioEstado_Click(object sender, EventArgs e)
         {
-
+            FrmCambioEstadoEquipo frmCambioEstadoEquipo = new FrmCambioEstadoEquipo();
+            frmCambioEstadoEquipo.Show();
         }
         #endregion
 

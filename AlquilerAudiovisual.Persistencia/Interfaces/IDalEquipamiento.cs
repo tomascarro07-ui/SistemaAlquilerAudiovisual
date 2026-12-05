@@ -18,5 +18,6 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         int AgregarEquipoIdentificable(EquipoIdentificable equipo);
         int AgregarEquipoPorCantidad(EquipoPorCantidad equipo);
         bool EliminarDeposito(int idDeposito);
+        int CambiarEstadoEquipo(int idEquipo, CambioEstadoEquipo cambio);
     }
 }

@@ -1,4 +1,5 @@
-﻿using AlquilerAudiovisual.Entities.Equipamientos;
+﻿using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
 
@@ -173,6 +174,21 @@ namespace AlquilerAudiovisual.Dominio
         public bool EliminarDeposito(int idDeposito)
         {
             return dalEquipamiento.EliminarDeposito(idDeposito);
+        }
+
+        public int CambiarEstadoEquipo(int idEquipo, EstadoEquipo nuevoEstado, DateTime fecha, string? observaciones)
+        {
+            Equipo? equipo = dalEquipamiento.ObtenerEquipoPorId(idEquipo);
+            if (equipo == null) throw new Exception("El equipo no existe");
+            if (equipo.Estado == nuevoEstado) throw new Exception($"El equipo ya está en estado {nuevoEstado}");
+
+            CambioEstadoEquipo cambio = new CambioEstadoEquipo
+            {
+                NuevoEstado = nuevoEstado,
+                FechaCambio = fecha,
+                Observaciones = observaciones
+            };
+            return dalEquipamiento.CambiarEstadoEquipo(idEquipo, cambio);
         }
     }
 }

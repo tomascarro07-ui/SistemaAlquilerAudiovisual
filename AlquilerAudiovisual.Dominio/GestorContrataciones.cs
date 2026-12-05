@@ -129,7 +129,12 @@ namespace AlquilerAudiovisual.Dominio
                     transicionValida = true;
                 }
 
-                if (desde == EstadoContratacion.EnPreparacion && hasta == EstadoContratacion.Entregada)
+                if(desde == EstadoContratacion.EnPreparacion && hasta == EstadoContratacion.PreparacionCompletada)
+                {
+                    transicionValida = true;
+                }
+
+                if(desde == EstadoContratacion.PreparacionCompletada && hasta == EstadoContratacion.Entregada)
                 {
                     transicionValida = true;
                 }
@@ -265,6 +270,16 @@ namespace AlquilerAudiovisual.Dominio
                 if(contratacion != null && contratacion.Estado == EstadoContratacion.EnPreparacion)
                 {
                     contratacion.CambiarEstado(EstadoContratacion.PendientePreparacion, "Preparacion cancelada");
+                    dalContratacion.ActualizarContratacion(contratacion);
+                }
+            }
+
+            if(preparacion.Estado == EstadoPreparacion.Completada)
+            {
+                Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(actual.Contratacion.IdContratacion);
+                if(contratacion != null && contratacion.Estado == EstadoContratacion.EnPreparacion)
+                {
+                    contratacion.CambiarEstado(EstadoContratacion.PreparacionCompletada, "Preparación completada");
                     dalContratacion.ActualizarContratacion(contratacion);
                 }
             }

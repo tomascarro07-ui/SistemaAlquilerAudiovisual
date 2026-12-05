@@ -5,6 +5,7 @@
         PendientePreparacion = 1,
         EnPreparacion,
         Entregada,
-        Finalizada
+        Finalizada,
+        PreparacionCompletada
     }
 }

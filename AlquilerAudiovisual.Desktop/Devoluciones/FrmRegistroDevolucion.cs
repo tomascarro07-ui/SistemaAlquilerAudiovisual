@@ -1,4 +1,7 @@
-﻿using System;
+﻿using AlquilerAudiovisual.Dominio;
+using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Enumerados;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,9 +13,34 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
 {
     public partial class FrmRegistroDevolucion : Form
     {
-        public FrmRegistroDevolucion()
+        private readonly Contratacion contratacion;
+        private readonly List<SeleccionEquipo> selecciones = new List<SeleccionEquipo>();
+        private readonly GestorContrataciones gestorContrataciones = new GestorContrataciones();
+        public FrmRegistroDevolucion(Contratacion contratacion)
         {
+            this.contratacion = contratacion;
             InitializeComponent();
+            CargarEquipos();
+            lblValorNumeroContratacion.Text = contratacion.IdContratacion.ToString();
+        }
+
+        private void CargarEquipos()
+        {
+            dgvEquipos.Rows.Clear();
+            selecciones.Clear();
+
+            foreach (Preparacion preparacion in gestorContrataciones.LeerPreparaciones())
+            {
+                if (preparacion.Contratacion.IdContratacion == contratacion.IdContratacion 
+                    && preparacion.Estado == EstadoPreparacion.Completada)
+                {
+                    foreach (SeleccionEquipo seleccion in gestorContrataciones.LeerSeleccionesEquipos(preparacion.IdPreparacion))
+                    {
+                        dgvEquipos.Rows.Add(seleccion.Equipo.ToString(), seleccion.Cantidad, "Correcto", "Sin novedades");
+                        selecciones.Add(seleccion);
+                    }
+                }
+            }
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Desktop.Devoluciones;
 
 namespace AlquilerAudiovisual.Desktop.Contrataciones
 {
@@ -130,7 +131,21 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
         {
-            //Hacer luego
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una contratación para asignar los equipos");
+                return;
+            }
+
+            if (dgvContrataciones.SelectedRows[0].DataBoundItem is not Contratacion contratacion)
+            {
+                return;
+            }
+
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmRegistroDevolucion(contratacion));
+            }
         }
 
         private void btnAsignarEquipos_Click(object sender, EventArgs e)

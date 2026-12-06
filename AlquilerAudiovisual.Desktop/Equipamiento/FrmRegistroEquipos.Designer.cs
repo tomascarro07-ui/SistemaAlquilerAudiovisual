@@ -61,6 +61,12 @@
             LBL_Text = new Label();
             CMB_TipoEquipamiento = new ComboBox();
             Lbl_TipoEquipamiento = new Label();
+            LBL_NombreCaracteristica = new Label();
+            TXT_NombreCaracteristica = new TextBox();
+            LBL_Valor = new Label();
+            TXT_ValorCaracteristica = new TextBox();
+            BTN_AgregarCaracteristica = new Button();
+            BTN_QuitarCaracteristica = new Button();
             MS_Menu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DGV_Caracteristicas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NUD_Stock).BeginInit();
@@ -129,9 +135,10 @@
             // Lbl_Caracteristicas
             // 
             Lbl_Caracteristicas.AutoSize = true;
-            Lbl_Caracteristicas.Location = new Point(43, 338);
+            Lbl_Caracteristicas.Font = new Font("Segoe UI", 11F);
+            Lbl_Caracteristicas.Location = new Point(20, 342);
             Lbl_Caracteristicas.Name = "Lbl_Caracteristicas";
-            Lbl_Caracteristicas.Size = new Size(83, 15);
+            Lbl_Caracteristicas.Size = new Size(104, 20);
             Lbl_Caracteristicas.TabIndex = 13;
             Lbl_Caracteristicas.Text = "Caracteristicas";
             // 
@@ -157,22 +164,22 @@
             // Btn_AgregarEquipo
             // 
             Btn_AgregarEquipo.BackColor = SystemColors.ActiveCaption;
-            Btn_AgregarEquipo.Location = new Point(404, 500);
+            Btn_AgregarEquipo.Location = new Point(380, 585);
             Btn_AgregarEquipo.Margin = new Padding(3, 2, 3, 2);
             Btn_AgregarEquipo.Name = "Btn_AgregarEquipo";
-            Btn_AgregarEquipo.Size = new Size(95, 33);
+            Btn_AgregarEquipo.Size = new Size(119, 33);
             Btn_AgregarEquipo.TabIndex = 17;
-            Btn_AgregarEquipo.Text = "&Agregar";
+            Btn_AgregarEquipo.Text = "&Agregar Equipo";
             Btn_AgregarEquipo.UseVisualStyleBackColor = false;
             Btn_AgregarEquipo.Click += Btn_AgregarEquipo_Click;
             // 
             // Btn_Cancelar
             // 
             Btn_Cancelar.BackColor = Color.IndianRed;
-            Btn_Cancelar.Location = new Point(222, 500);
+            Btn_Cancelar.Location = new Point(198, 585);
             Btn_Cancelar.Margin = new Padding(3, 2, 3, 2);
             Btn_Cancelar.Name = "Btn_Cancelar";
-            Btn_Cancelar.Size = new Size(95, 33);
+            Btn_Cancelar.Size = new Size(119, 33);
             Btn_Cancelar.TabIndex = 18;
             Btn_Cancelar.Text = "&Cancelar";
             Btn_Cancelar.UseVisualStyleBackColor = false;
@@ -252,11 +259,11 @@
             // DGV_Caracteristicas
             // 
             DGV_Caracteristicas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGV_Caracteristicas.Location = new Point(43, 355);
+            DGV_Caracteristicas.Location = new Point(20, 435);
             DGV_Caracteristicas.Margin = new Padding(3, 2, 3, 2);
             DGV_Caracteristicas.Name = "DGV_Caracteristicas";
             DGV_Caracteristicas.RowHeadersWidth = 51;
-            DGV_Caracteristicas.Size = new Size(641, 130);
+            DGV_Caracteristicas.Size = new Size(665, 130);
             DGV_Caracteristicas.TabIndex = 24;
             // 
             // Lbl_Stock
@@ -366,12 +373,72 @@
             Lbl_TipoEquipamiento.TabIndex = 14;
             Lbl_TipoEquipamiento.Text = "Tipo Equipamiento";
             // 
+            // LBL_NombreCaracteristica
+            // 
+            LBL_NombreCaracteristica.AutoSize = true;
+            LBL_NombreCaracteristica.Location = new Point(20, 373);
+            LBL_NombreCaracteristica.Name = "LBL_NombreCaracteristica";
+            LBL_NombreCaracteristica.Size = new Size(125, 15);
+            LBL_NombreCaracteristica.TabIndex = 36;
+            LBL_NombreCaracteristica.Text = "Nombre Caracteristica";
+            // 
+            // TXT_NombreCaracteristica
+            // 
+            TXT_NombreCaracteristica.Location = new Point(64, 391);
+            TXT_NombreCaracteristica.Name = "TXT_NombreCaracteristica";
+            TXT_NombreCaracteristica.Size = new Size(161, 23);
+            TXT_NombreCaracteristica.TabIndex = 37;
+            // 
+            // LBL_Valor
+            // 
+            LBL_Valor.AutoSize = true;
+            LBL_Valor.Location = new Point(279, 373);
+            LBL_Valor.Name = "LBL_Valor";
+            LBL_Valor.Size = new Size(69, 15);
+            LBL_Valor.TabIndex = 38;
+            LBL_Valor.Text = "Descripción";
+            // 
+            // TXT_ValorCaracteristica
+            // 
+            TXT_ValorCaracteristica.Location = new Point(302, 391);
+            TXT_ValorCaracteristica.Name = "TXT_ValorCaracteristica";
+            TXT_ValorCaracteristica.Size = new Size(161, 23);
+            TXT_ValorCaracteristica.TabIndex = 39;
+            // 
+            // BTN_AgregarCaracteristica
+            // 
+            BTN_AgregarCaracteristica.BackColor = SystemColors.ActiveCaption;
+            BTN_AgregarCaracteristica.Location = new Point(504, 389);
+            BTN_AgregarCaracteristica.Name = "BTN_AgregarCaracteristica";
+            BTN_AgregarCaracteristica.Size = new Size(80, 25);
+            BTN_AgregarCaracteristica.TabIndex = 40;
+            BTN_AgregarCaracteristica.Text = "&Añadir";
+            BTN_AgregarCaracteristica.UseVisualStyleBackColor = false;
+            BTN_AgregarCaracteristica.Click += BTN_AgregarCaracteristica_Click;
+            // 
+            // BTN_QuitarCaracteristica
+            // 
+            BTN_QuitarCaracteristica.BackColor = Color.IndianRed;
+            BTN_QuitarCaracteristica.Location = new Point(605, 389);
+            BTN_QuitarCaracteristica.Name = "BTN_QuitarCaracteristica";
+            BTN_QuitarCaracteristica.Size = new Size(80, 25);
+            BTN_QuitarCaracteristica.TabIndex = 41;
+            BTN_QuitarCaracteristica.Text = "&Quitar";
+            BTN_QuitarCaracteristica.UseVisualStyleBackColor = false;
+            BTN_QuitarCaracteristica.Click += BTN_QuitarCaracteristica_Click;
+            // 
             // FrmRegistroEquipos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLight;
-            ClientSize = new Size(728, 565);
+            ClientSize = new Size(728, 629);
+            Controls.Add(BTN_QuitarCaracteristica);
+            Controls.Add(BTN_AgregarCaracteristica);
+            Controls.Add(TXT_ValorCaracteristica);
+            Controls.Add(LBL_Valor);
+            Controls.Add(TXT_NombreCaracteristica);
+            Controls.Add(LBL_NombreCaracteristica);
             Controls.Add(LBL_Text);
             Controls.Add(Lbl_Caracteristicas);
             Controls.Add(Btn_AgregarEquipo);
@@ -452,5 +519,11 @@
         private ToolStripMenuItem TSMI_Deposito;
         private ToolStripMenuItem TSMI_TipoEquipamiento;
         private ToolStripMenuItem TSMI_CambioEstado;
+        private Label LBL_NombreCaracteristica;
+        private TextBox TXT_NombreCaracteristica;
+        private Label LBL_Valor;
+        private TextBox TXT_ValorCaracteristica;
+        private Button BTN_AgregarCaracteristica;
+        private Button BTN_QuitarCaracteristica;
     }
 }

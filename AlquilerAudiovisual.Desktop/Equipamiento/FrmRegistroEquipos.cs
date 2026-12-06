@@ -15,6 +15,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
     public partial class FrmRegistroEquipos : Form
     {
         private readonly GestorEquipamiento? gestor = new GestorEquipamiento();
+        private readonly List<Caracteristica> caracteristicas = new List<Caracteristica>();
 
         public FrmRegistroEquipos()
         {
@@ -48,7 +49,6 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 var estado = (EstadoEquipo)CMB_Estado.SelectedItem;
                 var tipo = (TipoEquipamiento)CMB_TipoEquipamiento.SelectedItem;
                 var deposito = (Deposito)CMB_Deposito.SelectedItem;
-                var caracteristicas = ObtenerCaracteristicas();
 
                 string mensaje;
 
@@ -81,16 +81,53 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             }
         }
 
+        private void BTN_AgregarCaracteristica_Click(object sender, EventArgs e)
+        {
+            string nombre = TXT_NombreCaracteristica.Text.Trim();
+            string valor = TXT_ValorCaracteristica.Text.Trim();
+
+            if (nombre == "" || valor == "")
+            {
+                MessageBox.Show("Completá el nombre y el valor de la característica");
+                return;
+            }
+
+            caracteristicas.Add(new Caracteristica { Nombre = nombre, Valor = valor });
+            MostrarCaracteristicas();
+
+            TXT_NombreCaracteristica.Clear();
+            TXT_ValorCaracteristica.Clear();
+            TXT_NombreCaracteristica.Focus();
+        }
+
+        private void BTN_QuitarCaracteristica_Click(object sender, EventArgs e)
+        {
+            if (DGV_Caracteristicas.CurrentRow == null) return;
+
+            caracteristicas.RemoveAt(DGV_Caracteristicas.CurrentRow.Index);
+            MostrarCaracteristicas();
+        }
+
+        #endregion
+
         private void ConfigurarGrillaCaracteristicas()
         {
-            DGV_Caracteristicas.Columns.Clear();
-            DGV_Caracteristicas.Columns.Add("Col_Nombre", "Nombre");
-            DGV_Caracteristicas.Columns.Add("Col_Valor", "Valor");
-            DGV_Caracteristicas.AllowUserToAddRows = true;
+            DGV_Caracteristicas.ReadOnly = true;
+            DGV_Caracteristicas.AllowUserToAddRows = false;
+            DGV_Caracteristicas.AllowUserToDeleteRows = false;
+            DGV_Caracteristicas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            DGV_Caracteristicas.MultiSelect = false;
             DGV_Caracteristicas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             DGV_Caracteristicas.RowHeadersVisible = false;
         }
 
+        private void MostrarCaracteristicas()
+        {
+            DGV_Caracteristicas.DataSource = null;
+            DGV_Caracteristicas.DataSource = caracteristicas
+                .Select(c => new { c.Nombre, c.Valor })
+                .ToList();
+        }
 
         private void RB_TipoEquipo_CheckedChanged(object sender, EventArgs e)
         {
@@ -122,7 +159,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             }
             return lista;
         }
-        #endregion
+        
 
         #region MenuStripAction
         private void TSMI_Atras_Click(object sender, EventArgs e)
@@ -201,7 +238,8 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             Txt_Descripcion.Clear();
             Txt_NumeroSerie.Clear();
             NUD_Stock.Value = 0;
-            DGV_Caracteristicas.Rows.Clear();
+            caracteristicas.Clear();
+            MostrarCaracteristicas();
 
             SeleccionarPrimero(CMB_Deposito);
             SeleccionarPrimero(CMB_Estado);

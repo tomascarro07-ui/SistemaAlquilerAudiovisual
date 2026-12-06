@@ -81,8 +81,9 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             FrmRegistroEquipos frmRegistroEquipos = new FrmRegistroEquipos();
             frmRegistroEquipos.Show();
             this.Close();
-            
-        } 
+
+        }
         #endregion
+
     }
 }

@@ -171,6 +171,7 @@ namespace AlquilerAudiovisual.Dominio
             }
         }
 
+        //Mis agregaciones
         public bool EliminarDeposito(int idDeposito)
         {
             return dalEquipamiento.EliminarDeposito(idDeposito);

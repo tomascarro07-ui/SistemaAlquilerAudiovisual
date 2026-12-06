@@ -630,6 +630,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             }
         }
 
+        //Mis agregaciones
         public bool EliminarDeposito(int idDeposito)
         {
             using SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
@@ -659,5 +660,6 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
 
             return Convert.ToInt32(command.ExecuteScalar());
         }
+
     }
 }

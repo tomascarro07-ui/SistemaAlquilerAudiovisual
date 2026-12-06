@@ -91,7 +91,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             DGV_Caracteristicas.RowHeadersVisible = false;
         }
 
-        
+
         private void RB_TipoEquipo_CheckedChanged(object sender, EventArgs e)
         {
             bool identificable = RB_Identificable.Checked;
@@ -104,7 +104,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             else Txt_NumeroSerie.Clear();
         }
 
-        
+
         private List<Caracteristica> ObtenerCaracteristicas()
         {
             var lista = new List<Caracteristica>();
@@ -141,6 +141,27 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             FrmListadoEquipos frmListadoEquipos = new FrmListadoEquipos();
             frmListadoEquipos.Show();
             Application.OpenForms.OfType<FrmPrincipal>().First().WindowState = FormWindowState.Maximized;
+            this.Close();
+        }
+
+        private void TSMI_Deposito_Click(object sender, EventArgs e)
+        {
+            FrmGestionDepositos frmGestionDepositos = new FrmGestionDepositos();
+            frmGestionDepositos.Show();
+            this.Close();
+        }
+
+        private void TSMI_TipoEquipamiento_Click(object sender, EventArgs e)
+        {
+            FrmGestionTiposEquipamiento frmTiposEquipamiento = new FrmGestionTiposEquipamiento();
+            frmTiposEquipamiento.Show();
+            this.Close();
+        }
+
+        private void TSMI_CambioEstado_Click(object sender, EventArgs e)
+        {
+            FrmCambioEstadoEquipo frmCambioEstado = new FrmCambioEstadoEquipo();
+            frmCambioEstado.Show();
             this.Close();
         }
         #endregion
@@ -202,5 +223,6 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             NUD_Stock.Enabled = RD_PorCantidad.Checked;
         }
 
+        
     }
 }

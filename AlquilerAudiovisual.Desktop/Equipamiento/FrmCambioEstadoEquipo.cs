@@ -78,7 +78,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             CMB_Equipo.DropDownStyle = ComboBoxStyle.DropDownList;
             CMB_NuevoEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             CMB_NuevoEstado.DataSource = Enum.GetValues(typeof(EstadoEquipo));
-            
+
             CargarEquipos();
             LimpiarControles();
         }
@@ -97,6 +97,13 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         private void CMB_Equipo_SelectedIndexChanged(object sender, EventArgs e)
         {
             Txt_IdCambioEstado.Text = CMB_Equipo.SelectedValue?.ToString();
+        }
+
+        private void TSMI_ListadoEquipo_Click(object sender, EventArgs e)
+        {
+            FrmListadoEquipos listadoEquipos = new FrmListadoEquipos();
+            listadoEquipos.Show();
+            this.Close();
         }
     }
 }

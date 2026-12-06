@@ -28,62 +28,65 @@
         /// </summary>
         private void InitializeComponent()
         {
-            menuStrip1 = new MenuStrip();
+            MS_Menu = new MenuStrip();
             TSMI_Atras = new ToolStripMenuItem();
             TSMI_AgregarEquipo = new ToolStripMenuItem();
             DGV_ListadoEquipos = new DataGridView();
-            menuStrip1.SuspendLayout();
+            MS_Menu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DGV_ListadoEquipos).BeginInit();
             SuspendLayout();
             // 
-            // menuStrip1
+            // MS_Menu
             // 
-            menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { TSMI_Atras, TSMI_AgregarEquipo });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1019, 28);
-            menuStrip1.TabIndex = 0;
-            menuStrip1.Text = "menuStrip1";
+            MS_Menu.ImageScalingSize = new Size(20, 20);
+            MS_Menu.Items.AddRange(new ToolStripItem[] { TSMI_Atras, TSMI_AgregarEquipo });
+            MS_Menu.Location = new Point(0, 0);
+            MS_Menu.Name = "MS_Menu";
+            MS_Menu.Padding = new Padding(5, 2, 0, 2);
+            MS_Menu.Size = new Size(707, 24);
+            MS_Menu.TabIndex = 0;
+            MS_Menu.Text = "menuStrip1";
             // 
             // TSMI_Atras
             // 
             TSMI_Atras.Name = "TSMI_Atras";
-            TSMI_Atras.Size = new Size(57, 24);
+            TSMI_Atras.Size = new Size(46, 20);
             TSMI_Atras.Text = "&Atras";
             TSMI_Atras.Click += TSMI_Atras_Click;
             // 
             // TSMI_AgregarEquipo
             // 
             TSMI_AgregarEquipo.Name = "TSMI_AgregarEquipo";
-            TSMI_AgregarEquipo.Size = new Size(128, 24);
-            TSMI_AgregarEquipo.Text = "Agregar &Equipo";
+            TSMI_AgregarEquipo.Size = new Size(105, 20);
+            TSMI_AgregarEquipo.Text = "&Registrar Equipo";
             TSMI_AgregarEquipo.Click += TSMI_AgregarEquipo_Click;
             // 
             // DGV_ListadoEquipos
             // 
             DGV_ListadoEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DGV_ListadoEquipos.Dock = DockStyle.Fill;
-            DGV_ListadoEquipos.Location = new Point(0, 28);
+            DGV_ListadoEquipos.Location = new Point(0, 26);
+            DGV_ListadoEquipos.Margin = new Padding(3, 2, 3, 2);
             DGV_ListadoEquipos.Name = "DGV_ListadoEquipos";
             DGV_ListadoEquipos.RowHeadersWidth = 51;
-            DGV_ListadoEquipos.Size = new Size(1019, 567);
+            DGV_ListadoEquipos.Size = new Size(707, 367);
             DGV_ListadoEquipos.TabIndex = 1;
             // 
             // FrmListadoEquipos
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLight;
-            ClientSize = new Size(1019, 595);
+            ClientSize = new Size(707, 489);
             Controls.Add(DGV_ListadoEquipos);
-            Controls.Add(menuStrip1);
-            MainMenuStrip = menuStrip1;
+            Controls.Add(MS_Menu);
+            MainMenuStrip = MS_Menu;
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FrmListadoEquipos";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Listado de Equipos";
             Load += FrmListadoEquipos_Load;
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
+            MS_Menu.ResumeLayout(false);
+            MS_Menu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)DGV_ListadoEquipos).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -91,7 +94,7 @@
 
         #endregion
 
-        private MenuStrip menuStrip1;
+        private MenuStrip MS_Menu;
         private ToolStripMenuItem TSMI_Atras;
         private DataGridView DGV_ListadoEquipos;
         private ToolStripMenuItem TSMI_AgregarEquipo;

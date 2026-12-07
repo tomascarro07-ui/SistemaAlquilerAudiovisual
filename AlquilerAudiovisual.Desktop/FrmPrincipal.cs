@@ -1,6 +1,7 @@
 ﻿using AlquilerAudiovisual.Desktop.Clientes;
 using AlquilerAudiovisual.Desktop.Solicitudes;
 using AlquilerAudiovisual.Desktop.Contrataciones;
+using AlquilerAudiovisual.Desktop.Equipamiento;
 
 namespace AlquilerAudiovisual.Desktop
 {
@@ -57,6 +58,16 @@ namespace AlquilerAudiovisual.Desktop
         private void registroDeTarifasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AbrirEnPanel(new FrmRegistroTarifas());
+        }
+
+        private void listadoDeEquiposToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirEnPanel(new FrmListadoEquipos());
+        }
+
+        private void registrarEquipoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirEnPanel(new FrmRegistroEquipos());
         }
     }
 }

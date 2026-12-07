@@ -39,6 +39,7 @@
             contratacionesToolStripMenuItem = new ToolStripMenuItem();
             listadoDeContratacionesToolStripMenuItem = new ToolStripMenuItem();
             registroDePagosToolStripMenuItem = new ToolStripMenuItem();
+            registroDeTarifasToolStripMenuItem = new ToolStripMenuItem();
             equipamientoToolStripMenuItem = new ToolStripMenuItem();
             listadoDeEquiposToolStripMenuItem = new ToolStripMenuItem();
             registrarEquipoToolStripMenuItem = new ToolStripMenuItem();
@@ -52,7 +53,6 @@
             reportesToolStripMenuItem = new ToolStripMenuItem();
             consultarReportesToolStripMenuItem = new ToolStripMenuItem();
             salirToolStripMenuItem = new ToolStripMenuItem();
-            registroDeTarifasToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pnlContenido).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -138,6 +138,13 @@
             registroDePagosToolStripMenuItem.Size = new Size(209, 22);
             registroDePagosToolStripMenuItem.Text = "&Registro de pagos";
             // 
+            // registroDeTarifasToolStripMenuItem
+            // 
+            registroDeTarifasToolStripMenuItem.Name = "registroDeTarifasToolStripMenuItem";
+            registroDeTarifasToolStripMenuItem.Size = new Size(209, 22);
+            registroDeTarifasToolStripMenuItem.Text = "&Registro de tarifas";
+            registroDeTarifasToolStripMenuItem.Click += registroDeTarifasToolStripMenuItem_Click;
+            // 
             // equipamientoToolStripMenuItem
             // 
             equipamientoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeEquiposToolStripMenuItem, registrarEquipoToolStripMenuItem, toolStripMenuItem1, depósitosToolStripMenuItem, tiposDeEquipamientoToolStripMenuItem, toolStripMenuItem2, cambioDeEstadoToolStripMenuItem });
@@ -150,12 +157,14 @@
             listadoDeEquiposToolStripMenuItem.Name = "listadoDeEquiposToolStripMenuItem";
             listadoDeEquiposToolStripMenuItem.Size = new Size(196, 22);
             listadoDeEquiposToolStripMenuItem.Text = "&Listado de equipos";
+            listadoDeEquiposToolStripMenuItem.Click += listadoDeEquiposToolStripMenuItem_Click;
             // 
             // registrarEquipoToolStripMenuItem
             // 
             registrarEquipoToolStripMenuItem.Name = "registrarEquipoToolStripMenuItem";
             registrarEquipoToolStripMenuItem.Size = new Size(196, 22);
             registrarEquipoToolStripMenuItem.Text = "&Registrar equipo";
+            registrarEquipoToolStripMenuItem.Click += registrarEquipoToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
@@ -216,13 +225,6 @@
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
             salirToolStripMenuItem.Size = new Size(41, 20);
             salirToolStripMenuItem.Text = "&Salir";
-            // 
-            // registroDeTarifasToolStripMenuItem
-            // 
-            registroDeTarifasToolStripMenuItem.Name = "registroDeTarifasToolStripMenuItem";
-            registroDeTarifasToolStripMenuItem.Size = new Size(209, 22);
-            registroDeTarifasToolStripMenuItem.Text = "&Registro de tarifas";
-            registroDeTarifasToolStripMenuItem.Click += registroDeTarifasToolStripMenuItem_Click;
             // 
             // FrmPrincipal
             // 

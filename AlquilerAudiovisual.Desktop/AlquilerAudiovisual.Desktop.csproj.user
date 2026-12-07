@@ -40,7 +40,13 @@
     <Compile Update="Equipamiento\FrmGestionTiposEquipamiento.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Equipamiento\FrmListadoDepositos.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Equipamiento\FrmListadoEquipos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Equipamiento\FrmRegistrarDepositos.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Equipamiento\FrmRegistroEquipos.cs">

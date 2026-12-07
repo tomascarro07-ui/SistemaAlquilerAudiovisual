@@ -69,5 +69,10 @@ namespace AlquilerAudiovisual.Desktop
         {
             AbrirEnPanel(new FrmRegistroEquipos());
         }
+
+        private void depósitosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirEnPanel(new FrmListadoDepositos());
+        }
     }
 }

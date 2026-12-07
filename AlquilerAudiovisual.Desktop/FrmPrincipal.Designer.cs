@@ -176,6 +176,7 @@
             depósitosToolStripMenuItem.Name = "depósitosToolStripMenuItem";
             depósitosToolStripMenuItem.Size = new Size(196, 22);
             depósitosToolStripMenuItem.Text = "&Depósitos";
+            depósitosToolStripMenuItem.Click += depósitosToolStripMenuItem_Click;
             // 
             // tiposDeEquipamientoToolStripMenuItem
             // 

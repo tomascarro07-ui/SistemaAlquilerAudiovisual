@@ -195,6 +195,7 @@
             cambioDeEstadoToolStripMenuItem.Name = "cambioDeEstadoToolStripMenuItem";
             cambioDeEstadoToolStripMenuItem.Size = new Size(196, 22);
             cambioDeEstadoToolStripMenuItem.Text = "&Cambio de estado";
+            cambioDeEstadoToolStripMenuItem.Click += cambioDeEstadoToolStripMenuItem_Click;
             // 
             // devolucionesToolStripMenuItem
             // 

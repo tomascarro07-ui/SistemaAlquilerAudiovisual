@@ -183,6 +183,7 @@
             tiposDeEquipamientoToolStripMenuItem.Name = "tiposDeEquipamientoToolStripMenuItem";
             tiposDeEquipamientoToolStripMenuItem.Size = new Size(196, 22);
             tiposDeEquipamientoToolStripMenuItem.Text = "&Tipos de equipamiento";
+            tiposDeEquipamientoToolStripMenuItem.Click += tiposDeEquipamientoToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 

@@ -19,10 +19,5 @@ namespace AlquilerAudiovisual.Entities.Equipamientos
             Stock += diferencia;
 
         }
-        public override bool EstaDisponible(DateTime desde, DateTime hasta, int cantidad)
-        {
-            //Hacer luego
-            throw new NotImplementedException();
-        }
     }
 }

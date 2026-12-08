@@ -1,4 +1,5 @@
 ﻿using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
@@ -532,6 +533,25 @@ namespace AlquilerAudiovisual.Dominio
         public List<Pago> LeerPagos(int idContratacion)
         {
             return dalContratacion.LeerPagos(idContratacion);
+        }
+
+        public int CalcularImporteAdicional(int idContratacion)
+        {
+            int total = 0;
+            foreach(Devolucion devolucion in dalDevolucion.LeerDevoluciones())
+            {
+                if(devolucion.Contratacion.IdContratacion == idContratacion)
+                {
+                    foreach(VerificacionEquipo verificacion in devolucion.Verificaciones)
+                    {
+                        foreach(ImporteAdicional importe in verificacion.ImportesAdicionales)
+                        {
+                            total += (int)importe.Monto;
+                        }
+                    }
+                }
+            }
+            return total;
         }
     }
 }

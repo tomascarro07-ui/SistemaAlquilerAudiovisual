@@ -12,11 +12,5 @@ namespace AlquilerAudiovisual.Entities.Equipamientos
             NumeroSerie = numeroSerie;
             CodigoInterno = codigoInterno;
         }
-
-        public override bool EstaDisponible(DateTime desde, DateTime hasta, int cantidad)
-        {
-            //Hacer luego
-            throw new NotImplementedException();
-        }
     }
 }

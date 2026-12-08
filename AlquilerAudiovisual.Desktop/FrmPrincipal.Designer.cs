@@ -48,11 +48,9 @@
             tiposDeEquipamientoToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
             cambioDeEstadoToolStripMenuItem = new ToolStripMenuItem();
-            devolucionesToolStripMenuItem = new ToolStripMenuItem();
-            registrarDevoluciónToolStripMenuItem = new ToolStripMenuItem();
+            salirToolStripMenuItem = new ToolStripMenuItem();
             reportesToolStripMenuItem = new ToolStripMenuItem();
             consultarReportesToolStripMenuItem = new ToolStripMenuItem();
-            salirToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pnlContenido).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -69,7 +67,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { clientesToolStripMenuItem, solicitudesToolStripMenuItem, contratacionesToolStripMenuItem, equipamientoToolStripMenuItem, devolucionesToolStripMenuItem, reportesToolStripMenuItem, salirToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { clientesToolStripMenuItem, solicitudesToolStripMenuItem, contratacionesToolStripMenuItem, equipamientoToolStripMenuItem, reportesToolStripMenuItem, salirToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1008, 24);
@@ -197,19 +195,11 @@
             cambioDeEstadoToolStripMenuItem.Text = "&Cambio de estado";
             cambioDeEstadoToolStripMenuItem.Click += cambioDeEstadoToolStripMenuItem_Click;
             // 
-            // devolucionesToolStripMenuItem
+            // salirToolStripMenuItem
             // 
-            devolucionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarDevoluciónToolStripMenuItem });
-            devolucionesToolStripMenuItem.Name = "devolucionesToolStripMenuItem";
-            devolucionesToolStripMenuItem.Size = new Size(90, 20);
-            devolucionesToolStripMenuItem.Text = "&Devoluciones";
-            // 
-            // registrarDevoluciónToolStripMenuItem
-            // 
-            registrarDevoluciónToolStripMenuItem.Name = "registrarDevoluciónToolStripMenuItem";
-            registrarDevoluciónToolStripMenuItem.Size = new Size(182, 22);
-            registrarDevoluciónToolStripMenuItem.Text = "&Registrar devolución";
-            registrarDevoluciónToolStripMenuItem.Click += registrarDevoluciónToolStripMenuItem_Click;
+            salirToolStripMenuItem.Name = "salirToolStripMenuItem";
+            salirToolStripMenuItem.Size = new Size(41, 20);
+            salirToolStripMenuItem.Text = "&Salir";
             // 
             // reportesToolStripMenuItem
             // 
@@ -223,13 +213,7 @@
             consultarReportesToolStripMenuItem.Name = "consultarReportesToolStripMenuItem";
             consultarReportesToolStripMenuItem.Size = new Size(180, 22);
             consultarReportesToolStripMenuItem.Text = "&Consultar reportes";
-            consultarReportesToolStripMenuItem.Click += consultarReportesToolStripMenuItem_Click;
-            // 
-            // salirToolStripMenuItem
-            // 
-            salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(41, 20);
-            salirToolStripMenuItem.Text = "&Salir";
+            consultarReportesToolStripMenuItem.Click += consultarReportesToolStripMenuItem_Click_1;
             // 
             // FrmPrincipal
             // 
@@ -270,11 +254,9 @@
         private ToolStripMenuItem tiposDeEquipamientoToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem2;
         private ToolStripMenuItem cambioDeEstadoToolStripMenuItem;
-        private ToolStripMenuItem devolucionesToolStripMenuItem;
-        private ToolStripMenuItem registrarDevoluciónToolStripMenuItem;
-        private ToolStripMenuItem reportesToolStripMenuItem;
-        private ToolStripMenuItem consultarReportesToolStripMenuItem;
         private ToolStripMenuItem salirToolStripMenuItem;
         private ToolStripMenuItem registroDeTarifasToolStripMenuItem;
+        private ToolStripMenuItem reportesToolStripMenuItem;
+        private ToolStripMenuItem consultarReportesToolStripMenuItem;
     }
 }

@@ -89,10 +89,10 @@ namespace AlquilerAudiovisual.Desktop
 
         private void registrarDevoluciónToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //
+            AbrirEnPanel(new FrmConsultaReportes());
         }
 
-        private void consultarReportesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void consultarReportesToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             AbrirEnPanel(new FrmConsultaReportes());
         }

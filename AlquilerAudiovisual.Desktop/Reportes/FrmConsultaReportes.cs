@@ -110,16 +110,18 @@ namespace AlquilerAudiovisual.Desktop.Reportes
             dgvResultados.Columns.Add("colCantidadComprometida", "Cantidad comprometida");
             dgvResultados.Columns.Add("colCantidadDisponible", "Cantidad disponible");
 
+            DateOnly desde = DateOnly.FromDateTime(dtpDesde.Value);
+            DateOnly hasta = DateOnly.FromDateTime(dtpHasta.Value);
+
             foreach (TipoEquipamiento tipo in gestorEquipamiento.LeerTiposEquipamientos())
             {
                 int total = 0;
-                int comprometida = 0;
                 string deposito = "";
-                foreach (Equipo equipo in gestorEquipamiento.LeerEquipos())
+                foreach(Equipo equipo in gestorEquipamiento.LeerEquipos())
                 {
-                    if(tipo.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
+                    if (tipo.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
                     {
-                        if (equipo is EquipoIdentificable identificable)
+                        if (equipo is EquipoIdentificable)
                         {
                             total++;
                         }
@@ -133,23 +135,8 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                     }
                 }
 
-                foreach (Contratacion contratacion in gestorContrataciones.LeerContrataciones())
-                {
-                    if (contratacion.Estado != EstadoContratacion.Finalizada
-                        && contratacion.FechaInicioAlquiler <= DateOnly.FromDateTime(dtpHasta.Value)
-                        && contratacion.FechaFinAlquiler >= DateOnly.FromDateTime(dtpDesde.Value))
-                    {
-                        foreach (EquipoContratado contratado in gestorContrataciones.LeerEquiposContratados(contratacion.IdContratacion))
-                        {
-                            if (contratado.TipoEquipamiento.IdTipoEquipamiento == tipo.IdTipoEquipamiento)
-                            {
-                                comprometida += contratado.Cantidad;
-                            }
-                        }
-                    }
-                }
-
-                int disponible = total - comprometida;
+                int disponible = gestorSolicitudes.CalcularDisponibilidad(tipo, desde, hasta);
+                int comprometida = total - disponible;
                 if(disponible < 0)
                 {
                     disponible = 0;
@@ -157,7 +144,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
 
                 if(total > 0)
                 {
-                    dgvResultados.Rows.Add(deposito, tipo, total, comprometida, disponible);
+                    dgvResultados.Rows.Add(deposito, tipo, total, disponible);
                 }
             }
         }
@@ -221,7 +208,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                     int importe = 0;
                     foreach (CobroTarifa cobro in gestorContrataciones.LeerCobrosTarifas(contratacion.IdContratacion))
                     {
-                        importe += cobro.CalcularSubtotal();
+                        importe += gestorContrataciones.CalcularImporteAdicional(contratacion.IdContratacion);
                     }
 
                     int pagado = 0;

@@ -25,7 +25,6 @@ namespace AlquilerAudiovisual.Entities.Equipamientos
             TipoEquipamiento = tipoEquipamiento;
             Deposito = deposito;
         }
-        public abstract bool EstaDisponible(DateTime desde, DateTime hasta, int cantidad);
         public virtual void CambiarEstado(EstadoEquipo nuevo, string obs)
         {
             Estado = nuevo;

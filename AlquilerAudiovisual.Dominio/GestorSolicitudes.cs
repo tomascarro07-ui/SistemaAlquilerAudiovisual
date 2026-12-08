@@ -67,9 +67,10 @@ namespace AlquilerAudiovisual.Dominio
                 {
                     foreach(DetalleSolicitud detalle in dalSolicitud.LeerDetallesSolicitud(solicitud.IdSolicitud))
                     {
-                        if(!HayDisponibilidad(detalle.TipoEquipamiento, solicitud.FechaInicio, solicitud.FechaFin, detalle.Cantidad))
+                        int disponible = CalcularDisponibilidad(detalle.TipoEquipamiento, solicitud.FechaInicio, solicitud.FechaFin);
+                        if (disponible < detalle.Cantidad)
                         {
-                            throw new Exception($"No hay disponibilidad de {detalle.TipoEquipamiento.Nombre} para esas fechas");
+                            throw new Exception($"No hay disponibilidad de {detalle.TipoEquipamiento.Nombre}: se piden {detalle.Cantidad} y hay {disponible}");
                         }
                     }
                 }
@@ -211,6 +212,7 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("Debe seleccionar un tipo de evento");
             }
+
             Cliente? cliente = dalCliente.ObtenerClientePorId(solicitud.Cliente.IdCliente);
             if (cliente == null)
             {
@@ -222,14 +224,14 @@ namespace AlquilerAudiovisual.Dominio
             }
         }
 
-        public bool HayDisponibilidad(TipoEquipamiento tipoEquipamiento, DateOnly desde, DateOnly hasta, int cantidad)
+        public int CalcularDisponibilidad(TipoEquipamiento tipoEquipamiento, DateOnly desde, DateOnly hasta)
         {
             int total = 0;
             foreach(Equipo equipo in dalEquipamiento.LeerEquipos())
             {
                 if(tipoEquipamiento.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
                 {
-                    if(equipo is EquipoIdentificable identificable)
+                    if(equipo is EquipoIdentificable)
                     {
                         total++;
                     }
@@ -258,7 +260,8 @@ namespace AlquilerAudiovisual.Dominio
                 }
             }
 
-            return total - comprometida >= cantidad;
+            int cantidadEquipo = total - comprometida;
+            return cantidadEquipo;
         }
     }
 }

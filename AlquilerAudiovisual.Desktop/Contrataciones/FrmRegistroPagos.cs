@@ -1,13 +1,5 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
-using AlquilerAudiovisual.Entities.Solicitudes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace AlquilerAudiovisual.Desktop.Contrataciones
 {
@@ -29,8 +21,8 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
             cbMetodo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbMetodo.SelectedIndex = 0;
 
-            MostrarPagos();
             MostrarCobros();
+            MostrarPagos();
         }
 
         public void MostrarCobros()
@@ -42,6 +34,12 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 int subtotal = cobro.CalcularSubtotal();
                 dgvCobros.Rows.Add(cobro.Tarifa.TipoEquipamiento.Nombre, cobro.CantidadUnidades, cobro.PrecioAplicado, subtotal);
                 totalAPagar += subtotal;
+            }
+            int adicionales = gestorContrataciones.CalcularImporteAdicional(contratacion.IdContratacion);
+            if(adicionales > 0)
+            {
+                dgvCobros.Rows.Add("Cargos adicionales", 1, adicionales, adicionales);
+                totalAPagar += adicionales;
             }
             lblTotalValor.Text = totalAPagar.ToString();
         }

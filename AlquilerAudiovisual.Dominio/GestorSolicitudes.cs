@@ -1,9 +1,11 @@
 ﻿using AlquilerAudiovisual.Entities.Clientes;
+using AlquilerAudiovisual.Entities.Contrataciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
+using System.Security.Cryptography.X509Certificates;
 
 namespace AlquilerAudiovisual.Dominio
 {
@@ -60,6 +62,16 @@ namespace AlquilerAudiovisual.Dominio
                 if(hasta == EstadoSolicitud.Cancelada && tieneContratacion)
                 {
                     throw new Exception("No se puede cancelar una solicitud que ya tiene una contratación");
+                }
+                if(solicitud.Estado == EstadoSolicitud.Aceptada)
+                {
+                    foreach(DetalleSolicitud detalle in dalSolicitud.LeerDetallesSolicitud(solicitud.IdSolicitud))
+                    {
+                        if(!HayDisponibilidad(detalle.TipoEquipamiento, solicitud.FechaInicio, solicitud.FechaFin, detalle.Cantidad))
+                        {
+                            throw new Exception($"No hay disponibilidad de {detalle.TipoEquipamiento.Nombre} para esas fechas");
+                        }
+                    }
                 }
             }
             return dalSolicitud.ActualizarSolicitud(solicitud);
@@ -208,6 +220,45 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("El cliente está desactivado");
             }
+        }
+
+        public bool HayDisponibilidad(TipoEquipamiento tipoEquipamiento, DateOnly desde, DateOnly hasta, int cantidad)
+        {
+            int total = 0;
+            foreach(Equipo equipo in dalEquipamiento.LeerEquipos())
+            {
+                if(tipoEquipamiento.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    if(equipo is EquipoIdentificable identificable)
+                    {
+                        total++;
+                    }
+
+                    if(equipo is EquipoPorCantidad porCantidad)
+                    {
+                        total += porCantidad.Stock;
+                    }
+                }
+            }
+
+            int comprometida = 0;
+            foreach(Contratacion contratacion in dalContratacion.LeerContrataciones())
+            {
+                if(contratacion.Estado != EstadoContratacion.Finalizada
+                    && contratacion.FechaInicioAlquiler <= hasta
+                    && contratacion.FechaFinAlquiler >= desde)
+                {
+                    foreach (EquipoContratado contratado in dalEquipamiento.LeerEquiposContratados(contratacion.IdContratacion))
+                    {
+                        if(contratado.TipoEquipamiento.IdTipoEquipamiento == tipoEquipamiento.IdTipoEquipamiento)
+                        {
+                            comprometida += contratado.Cantidad;
+                        }
+                    }
+                }
+            }
+
+            return total - comprometida >= cantidad;
         }
     }
 }

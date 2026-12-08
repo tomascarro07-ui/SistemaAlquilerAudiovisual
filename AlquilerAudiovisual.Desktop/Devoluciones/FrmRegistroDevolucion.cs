@@ -101,7 +101,7 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                         Observaciones = observaciones
                     };
 
-                    if(monto < 0)
+                    if(monto > 0)
                     {
                         ImporteAdicional adicional = new ImporteAdicional
                         {

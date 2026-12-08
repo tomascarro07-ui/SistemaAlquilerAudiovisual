@@ -22,5 +22,6 @@ namespace AlquilerAudiovisual.Persistencia.Interfaces
         List<EquipoContratado> LeerEquiposContratados(int idContratacion);
         void AgregarSeleccionEquipo(int idPreparacion, SeleccionEquipo seleccion);
         List<SeleccionEquipo> LeerSeleccionesEquipos(int idPreparacion);
+        bool SustituirSeleccionEquipo(int idPreparacion, int idEquipoRetirado, int idEquipoNuevo);
     }
 }

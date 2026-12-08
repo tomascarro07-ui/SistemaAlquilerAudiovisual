@@ -765,5 +765,33 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
             }
         }
+
+
+        public bool SustituirSeleccionEquipo(int idPreparacion, int idEquipoRetirado, int idEquipoNuevo)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONNECTION_BD);
+            try
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("UPDATE SeleccionEquipo SET IdEquipo = @IdEquipoNuevo " +
+                    "WHERE IdPreparacion = @IdPreparacion AND IdEquipo = @IdEquipoRetirado", connection);
+                command.Parameters.AddWithValue("@IdPreparacion", idPreparacion);
+                command.Parameters.AddWithValue("@IdEquipoRetirado", idEquipoRetirado);
+                command.Parameters.AddWithValue("@IdEquipoNuevo", idEquipoNuevo);
+                int filasAfectadas = command.ExecuteNonQuery();
+                return filasAfectadas > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al conectarse con la base de datos: {ex.Message}", ex);
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
+            }
+        }
     }
 }

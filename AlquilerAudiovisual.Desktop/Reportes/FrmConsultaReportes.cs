@@ -1,6 +1,7 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
@@ -15,6 +16,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
         private readonly GestorContrataciones gestorContrataciones = new GestorContrataciones();
         private readonly GestorClientes gestorClientes = new GestorClientes();
         private readonly GestorSolicitudes gestorSolicitudes = new GestorSolicitudes();
+        private readonly GestorDevoluciones gestorDevoluciones = new GestorDevoluciones();
         private const string EQUIPAMIENTO_MAS_ALQUILADO = "Equipamiento más alquilado";
         private const string DISPONIBILIDAD = "Disponibilidad de equipamiento";
         private const string CONTRATACIONES_POR_CLIENTE = "Contrataciones por cliente";
@@ -59,6 +61,11 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                 if(cbReporte.Text == CUENTAS_POR_COBRAR)
                 {
                     MostrarCuentasPorCobrar();
+                }
+
+                if(cbReporte.Text == INCIDENCIAS_DEVOLUCIONES)
+                {
+                    MostrarIncidenciaEnDevoluciones();
                 }
             }
             catch(Exception ex)
@@ -208,8 +215,9 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                     int importe = 0;
                     foreach (CobroTarifa cobro in gestorContrataciones.LeerCobrosTarifas(contratacion.IdContratacion))
                     {
-                        importe += gestorContrataciones.CalcularImporteAdicional(contratacion.IdContratacion);
+                        importe += cobro.CalcularSubtotal();
                     }
+                    importe += gestorContrataciones.CalcularImporteAdicional(contratacion.IdContratacion);
 
                     int pagado = 0;
                     foreach (Pago pago in gestorContrataciones.LeerPagos(contratacion.IdContratacion))
@@ -223,6 +231,61 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                     {
                         dgvResultados.Rows.Add(contratacion.IdContratacion, solicitud.Cliente.Nombre, importe, pagado, saldo);
                     }
+                }
+            }
+        }
+
+        public void MostrarIncidenciaEnDevoluciones()
+        {
+            dgvResultados.Rows.Clear();
+            dgvResultados.Columns.Clear();
+
+            dgvResultados.Columns.Add("colEquipamiento", "Equipamiento");
+            dgvResultados.Columns.Add("colCantidadDevoluciones", "Cantidad de devoluciones");
+            dgvResultados.Columns.Add("colTipoIncidencia", "Tipo de incidencia");
+            dgvResultados.Columns.Add("colCargosAdicionales", "Cargos adicionales");
+            DateOnly desde = DateOnly.FromDateTime(dtpDesde.Value);
+            DateOnly hasta = DateOnly.FromDateTime(dtpHasta.Value);
+            List<Devolucion> devoluciones = gestorDevoluciones.LeerDevoluciones();
+
+            foreach(TipoEquipamiento tipo in gestorEquipamiento.LeerTiposEquipamientos())
+            {
+                int danios = 0;
+                int faltantes = 0;
+                int cargos = 0;
+
+                foreach(Devolucion devolucion in devoluciones)
+                {
+                    if(devolucion.Fecha >= desde && devolucion.Fecha <= hasta)
+                    {
+                        foreach (VerificacionEquipo verificacion in devolucion.Verificaciones)
+                        {
+                            if (verificacion.Equipo.TipoEquipamiento.IdTipoEquipamiento == tipo.IdTipoEquipamiento)
+                            {
+                                if (verificacion.Estado == EstadoDevolucion.Danio)
+                                {
+                                    danios++;
+                                }
+
+                                if (verificacion.Estado == EstadoDevolucion.Faltante)
+                                {
+                                    faltantes++;
+                                }
+
+                                if (verificacion.Estado == EstadoDevolucion.Danio || verificacion.Estado == EstadoDevolucion.Faltante)
+                                {
+                                    foreach (ImporteAdicional importe in verificacion.ImportesAdicionales)
+                                    {
+                                        cargos += (int)importe.Monto;
+                                    }
+                                }
+                            }   
+                        }
+                    }
+                }
+                if (danios > 0 || faltantes > 0)
+                {
+                    dgvResultados.Rows.Add(tipo.Nombre, danios, faltantes, cargos);
                 }
             }
         }

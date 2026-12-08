@@ -2,6 +2,8 @@
 using AlquilerAudiovisual.Desktop.Solicitudes;
 using AlquilerAudiovisual.Desktop.Contrataciones;
 using AlquilerAudiovisual.Desktop.Equipamiento;
+using AlquilerAudiovisual.Desktop.Devoluciones;
+using AlquilerAudiovisual.Desktop.Reportes;
 
 namespace AlquilerAudiovisual.Desktop
 {
@@ -83,6 +85,16 @@ namespace AlquilerAudiovisual.Desktop
         private void cambioDeEstadoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AbrirEnPanel(new FrmCambioEstadoEquipo());
+        }
+
+        private void registrarDevoluciónToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            //
+        }
+
+        private void consultarReportesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirEnPanel(new FrmConsultaReportes());
         }
     }
 }

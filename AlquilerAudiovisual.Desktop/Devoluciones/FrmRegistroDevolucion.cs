@@ -1,6 +1,7 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,10 +46,10 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
 
         private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
         {
-            int posicion = 0;
-            foreach (DataGridViewRow fila in dgvEquipos.Rows)
+            if (dgvEquipos.SelectedRows[0].DataBoundItem is not Equipo equipo)
             {
-                string texto = fila.Cells["colEstado"].Value.ToString();
+                MessageBox.Show("Elige un equipo");
+                return;
             }
         }
     }

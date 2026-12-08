@@ -1,5 +1,6 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Enumerados;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,9 +20,9 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             dgvEquipos.AutoGenerateColumns = false;
             MostrarEquipos();
 
-            foreach(EstadoEquipo estado in Enum.GetValues(typeof(EstadoEquipo)))
+            foreach (EstadoEquipo estado in Enum.GetValues(typeof(EstadoEquipo)))
             {
-                if(estado != EstadoEquipo.Alquilado 
+                if (estado != EstadoEquipo.Alquilado
                     && estado != EstadoEquipo.EnPreparacion
                     && estado != EstadoEquipo.Reservado)
                 {
@@ -34,6 +35,43 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             dgvEquipos.DataSource = null;
             dgvEquipos.DataSource = gestorEquipamiento.LeerEquipos();
+        }
+
+        private void btnCambiarEstado_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipos.SelectedRows[0].DataBoundItem is not Equipo equipo)
+            {
+                MessageBox.Show("Seleccione un equipo");
+                return;
+            }
+
+            if(cbEstado.SelectedItem is not EstadoEquipo nuevo)
+            {
+                MessageBox.Show("Seleccione un estado para el equipo");
+                return;
+            }
+
+            try
+            {
+                equipo.CambiarEstado(nuevo, txtObservaciones.Text); 
+                if(equipo is EquipoIdentificable identificable)
+                {
+                    gestorEquipamiento.ActualizarEquipoIdentificable(identificable);
+                }
+
+                if(equipo is EquipoPorCantidad porCantidad)
+                {
+                    gestorEquipamiento.ActualizarEquipoPorCantidad(porCantidad);
+                }
+
+                MessageBox.Show("Estado actualizado");
+                txtObservaciones.Clear();
+                MostrarEquipos();
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

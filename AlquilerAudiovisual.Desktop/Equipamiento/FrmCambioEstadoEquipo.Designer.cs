@@ -44,6 +44,7 @@
             // 
             // dgvEquipos
             // 
+            dgvEquipos.AllowUserToAddRows = false;
             dgvEquipos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEquipos.BackgroundColor = SystemColors.ButtonFace;
             dgvEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -125,6 +126,7 @@
             btnCambiarEstado.TabIndex = 5;
             btnCambiarEstado.Text = "&Cambiar estado";
             btnCambiarEstado.UseVisualStyleBackColor = true;
+            btnCambiarEstado.Click += btnCambiarEstado_Click;
             // 
             // FrmCambioEstadoEquipo
             // 

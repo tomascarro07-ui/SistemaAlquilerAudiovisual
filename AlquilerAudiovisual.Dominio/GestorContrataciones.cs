@@ -257,7 +257,7 @@ namespace AlquilerAudiovisual.Dominio
 
                     if(asignados < contratado.Cantidad)
                     {
-                        throw new Exception($"Faltan equipos de {contratado.TipoEquipamiento.Nombre}, se contrataon {contratado.Cantidad} y hay {asignados} asignados");
+                        throw new Exception($"Faltan equipos de {contratado.TipoEquipamiento.Nombre}, se contrataron {contratado.Cantidad} y hay {asignados} asignados");
                     }
                 }
             }

@@ -209,6 +209,7 @@
             registrarDevoluciónToolStripMenuItem.Name = "registrarDevoluciónToolStripMenuItem";
             registrarDevoluciónToolStripMenuItem.Size = new Size(182, 22);
             registrarDevoluciónToolStripMenuItem.Text = "&Registrar devolución";
+            registrarDevoluciónToolStripMenuItem.Click += registrarDevoluciónToolStripMenuItem_Click;
             // 
             // reportesToolStripMenuItem
             // 
@@ -220,8 +221,9 @@
             // consultarReportesToolStripMenuItem
             // 
             consultarReportesToolStripMenuItem.Name = "consultarReportesToolStripMenuItem";
-            consultarReportesToolStripMenuItem.Size = new Size(171, 22);
+            consultarReportesToolStripMenuItem.Size = new Size(180, 22);
             consultarReportesToolStripMenuItem.Text = "&Consultar reportes";
+            consultarReportesToolStripMenuItem.Click += consultarReportesToolStripMenuItem_Click;
             // 
             // salirToolStripMenuItem
             // 

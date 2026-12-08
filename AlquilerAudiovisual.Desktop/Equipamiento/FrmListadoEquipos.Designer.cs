@@ -33,8 +33,6 @@
             btnVolver = new Button();
             btnAgregarEquipo = new Button();
             btnEditarDatos = new Button();
-            btnActivarEquipo = new Button();
-            btnDesactivarEquipo = new Button();
             dgvEquipos = new DataGridView();
             IdEquipo = new DataGridViewTextBoxColumn();
             colProducto = new DataGridViewTextBoxColumn();
@@ -79,7 +77,7 @@
             // btnAgregarEquipo
             // 
             btnAgregarEquipo.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnAgregarEquipo.Location = new Point(189, 474);
+            btnAgregarEquipo.Location = new Point(685, 474);
             btnAgregarEquipo.Name = "btnAgregarEquipo";
             btnAgregarEquipo.Size = new Size(135, 23);
             btnAgregarEquipo.TabIndex = 30;
@@ -96,26 +94,6 @@
             btnEditarDatos.TabIndex = 29;
             btnEditarDatos.Text = "&Editar datos del equipo";
             btnEditarDatos.UseVisualStyleBackColor = true;
-            // 
-            // btnActivarEquipo
-            // 
-            btnActivarEquipo.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnActivarEquipo.Location = new Point(562, 474);
-            btnActivarEquipo.Name = "btnActivarEquipo";
-            btnActivarEquipo.Size = new Size(126, 23);
-            btnActivarEquipo.TabIndex = 28;
-            btnActivarEquipo.Text = "&Activar equipo";
-            btnActivarEquipo.UseVisualStyleBackColor = true;
-            // 
-            // btnDesactivarEquipo
-            // 
-            btnDesactivarEquipo.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnDesactivarEquipo.Location = new Point(694, 474);
-            btnDesactivarEquipo.Name = "btnDesactivarEquipo";
-            btnDesactivarEquipo.Size = new Size(126, 23);
-            btnDesactivarEquipo.TabIndex = 27;
-            btnDesactivarEquipo.Text = "&Desactivar equipo";
-            btnDesactivarEquipo.UseVisualStyleBackColor = true;
             // 
             // dgvEquipos
             // 
@@ -206,8 +184,6 @@
             Controls.Add(btnVolver);
             Controls.Add(btnAgregarEquipo);
             Controls.Add(btnEditarDatos);
-            Controls.Add(btnActivarEquipo);
-            Controls.Add(btnDesactivarEquipo);
             Controls.Add(dgvEquipos);
             Name = "FrmListadoEquipos";
             Text = "FrmListadoEquipos";

@@ -1,12 +1,15 @@
-﻿using AlquilerAudiovisual.Entities.Equipamientos;
+﻿using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
+using AlquilerAudiovisual.Entities.Enumerados;
 
 namespace AlquilerAudiovisual.Dominio
 {
     public class GestorEquipamiento
     {
         private readonly IDalEquipamiento dalEquipamiento = new EquipamientoDb();
+        private readonly IDalContratacion dalContratacion = new ContratacionDb();
 
         public int AgregarEquipoIdentificable(EquipoIdentificable equipo)
         {
@@ -128,6 +131,76 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("Las caracteristicas deben tener nombre y valor");
             }
+        }
+
+        public bool SustituirSeleccionEquipo(int idPreparacion, int idEquipoRetirado, int idEquipoNuevo, string motivo)
+        {
+            if (string.IsNullOrWhiteSpace(motivo))
+            {
+                throw new Exception("El motivo es obligatorio");
+            }
+            Preparacion? preparacion = null;
+
+            foreach(Preparacion existente in dalContratacion.LeerPreparaciones())
+            {
+                if(existente.IdPreparacion == idPreparacion)
+                {
+                    preparacion = existente;
+                }
+            }
+
+            if (preparacion == null)
+            {
+                throw new Exception("La preparación no existe");
+            }
+
+            if(preparacion.Estado != EstadoPreparacion.EnCurso)
+            {
+                throw new Exception("Solo se puede sustituir un equipo en una prepración en curso");
+            }
+
+            Equipo? retirado = dalEquipamiento.ObtenerEquipoPorId(idEquipoRetirado);
+            Equipo? nuevo = dalEquipamiento.ObtenerEquipoPorId(idEquipoNuevo);
+
+            if(retirado == null || nuevo == null)
+            {
+                throw new Exception("El equipo no existe");
+            }
+
+            if(nuevo.Estado != EstadoEquipo.Disponible)
+            {
+                throw new Exception("El equipo nuevo no se encuentra disponible");
+            }
+
+            bool retiradoAsignado = false;
+            foreach(SeleccionEquipo seleccion in dalEquipamiento.LeerSeleccionesEquipos(idPreparacion))
+            {
+                if(seleccion.Equipo.IdEquipo == idEquipoRetirado)
+                {
+                    retiradoAsignado = true;
+                }
+
+                if(seleccion.Equipo.IdEquipo == idEquipoRetirado)
+                {
+                    throw new Exception("El equipo nuevo ya está asignado a esta preparacion");
+                }
+            }
+
+            if (!retiradoAsignado)
+            {
+                throw new Exception("El equipo a sustituir no está asignado a esta preparación");
+            }
+
+            string nota = $"Sustitución: se retiró {retirado} y se incorporó {nuevo}. Motivo: {motivo}";
+            if (string.IsNullOrWhiteSpace(preparacion.Observaciones))
+            {
+                preparacion.Observaciones = nota;
+            }
+            else
+            {
+                preparacion.Observaciones = preparacion.Observaciones + " | " + nota;
+            }
+            dalContratacion.ActualizarPreparacion(preparacion);
         }
 
         private void ValidarEquipoIdentificable(EquipoIdentificable equipo)

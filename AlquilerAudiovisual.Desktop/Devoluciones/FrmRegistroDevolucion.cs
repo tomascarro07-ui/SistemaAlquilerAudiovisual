@@ -1,5 +1,6 @@
 ﻿using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
+using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using System;
@@ -17,12 +18,19 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
         private readonly Contratacion contratacion;
         private readonly List<SeleccionEquipo> selecciones = new List<SeleccionEquipo>();
         private readonly GestorContrataciones gestorContrataciones = new GestorContrataciones();
+        private readonly GestorDevoluciones gestorDevoluciones = new GestorDevoluciones();
+        private readonly GestorEquipamiento gestorEquipamiento = new GestorEquipamiento();
         public FrmRegistroDevolucion(Contratacion contratacion)
         {
             this.contratacion = contratacion;
             InitializeComponent();
-            CargarEquipos();
             lblValorNumeroContratacion.Text = contratacion.IdContratacion.ToString();
+
+            foreach(Deposito deposito in gestorEquipamiento.LeerDepositos())
+            {
+                cbLugar.Items.Add(deposito.Nombre);
+            }
+            CargarEquipos();
         }
 
         private void CargarEquipos()
@@ -46,10 +54,76 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
 
         private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
         {
-            if (dgvEquipos.SelectedRows[0].DataBoundItem is not Equipo equipo)
+            if(cbLugar.SelectedIndex == -1)
             {
-                MessageBox.Show("Elige un equipo");
+                MessageBox.Show("Elige un deposito");
                 return;
+            }
+
+            try
+            {
+                Devolucion devolucion = new Devolucion
+                {
+                    Contratacion = contratacion,
+                    Fecha = DateOnly.FromDateTime(dtpFecha.Value),
+                    Lugar = cbLugar.Text
+                };
+
+                int i = 0;
+                foreach(SeleccionEquipo seleccion in selecciones)
+                {
+                    string textoEstado = Convert.ToString(dgvEquipos.Rows[i].Cells["colEstado"].Value);
+                    string observaciones = Convert.ToString(dgvEquipos.Rows[i].Cells["colObservaciones"].Value);
+                    string motivo = Convert.ToString(dgvEquipos.Rows[i].Cells["colMotivo"].Value);
+
+                    int monto = 0;
+                    int.TryParse(Convert.ToString(dgvEquipos.Rows[i].Cells["colMonto"].Value), out monto);
+
+                    EstadoDevolucion estado = EstadoDevolucion.Correcto;
+                    if (textoEstado == "Daño")
+                    {
+                        estado = EstadoDevolucion.Danio;
+                    }
+                    else if (textoEstado == "Faltante")
+                    {
+                        estado = EstadoDevolucion.Faltante;
+                    }
+                    else if (textoEstado == "Requiere mantenimiento")
+                    {
+                        estado = EstadoDevolucion.RequiereMantenimiento;
+                    }
+
+                    VerificacionEquipo verificacion = new VerificacionEquipo
+                    {
+                        Equipo = seleccion.Equipo,
+                        Cantidad = seleccion.Cantidad,
+                        Estado = estado,
+                        Observaciones = observaciones
+                    };
+
+                    if(monto < 0)
+                    {
+                        ImporteAdicional adicional = new ImporteAdicional
+                        {
+                            Monto = monto,
+                            Motivo = motivo
+                        };
+                        verificacion.ImportesAdicionales.Add(adicional);
+                    }
+
+                    devolucion.Verificaciones.Add(verificacion);
+                    i++;
+                }
+                gestorDevoluciones.AgregarDevolucion(devolucion);
+                MessageBox.Show("Devolucion registrada correctamente");
+                if (ParentForm is FrmPrincipal principal)
+                {
+                    principal.MostrarInicio();
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
     }

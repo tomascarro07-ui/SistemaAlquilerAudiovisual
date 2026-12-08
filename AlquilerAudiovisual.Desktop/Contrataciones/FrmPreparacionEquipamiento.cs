@@ -109,10 +109,65 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         private void btnVolver_Click(object sender, EventArgs e)
         {
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmListadoContrataciones());
             }
+        }
+
+        private void btnSustituir_Click(object sender, EventArgs e)
+        {
+            if (preparacion == null)
+            {
+                MessageBox.Show("La preparación no existe");
+                return;
+            }
+
+            if (dgvAsignados.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione el equipo asignado que desea sustituir");
+                return;
+            }
+
+            if (dgvDisponibles.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione el equipo asignado que desea sustituir");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtMotivo.Text))
+            {
+                MessageBox.Show("Ingrese el motivo de la sustitución");
+                return;
+            }
+
+            if (dgvAsignados.SelectedRows[0].DataBoundItem is not SeleccionEquipo retirada)
+            {
+                return;
+            }
+
+            if (dgvDisponibles.SelectedRows[0].DataBoundItem is not Equipo nuevo)
+            {
+                return;
+            }
+
+            try
+            {
+                gestorEquipamiento.SustituirSeleccionEquipo(preparacion.IdPreparacion, nuevo.IdEquipo, retirada.Cantidad, txtMotivo.Text);
+                MessageBox.Show("Equipo sustituido correctamente");
+                txtMotivo.Clear();
+                CargarDisponibles();
+                CargarAsignados();
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void FrmPreparacionEquipamiento_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

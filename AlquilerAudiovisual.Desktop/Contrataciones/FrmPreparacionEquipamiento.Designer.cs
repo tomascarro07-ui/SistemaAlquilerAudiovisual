@@ -49,6 +49,9 @@
             nudCantidad = new NumericUpDown();
             lblCantidad = new Label();
             btnAsignar = new Button();
+            btnSustituir = new Button();
+            txtMotivo = new TextBox();
+            lblMotivo = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvContratados).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDisponibles).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAsignados).BeginInit();
@@ -198,7 +201,9 @@
             dgvAsignados.BackgroundColor = SystemColors.ButtonFace;
             dgvAsignados.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAsignados.Location = new Point(23, 283);
+            dgvAsignados.MultiSelect = false;
             dgvAsignados.Name = "dgvAsignados";
+            dgvAsignados.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvAsignados.Size = new Size(750, 106);
             dgvAsignados.TabIndex = 9;
             // 
@@ -241,12 +246,41 @@
             btnAsignar.UseVisualStyleBackColor = true;
             btnAsignar.Click += btnAsignar_Click;
             // 
+            // btnSustituir
+            // 
+            btnSustituir.Location = new Point(681, 410);
+            btnSustituir.Name = "btnSustituir";
+            btnSustituir.Size = new Size(92, 23);
+            btnSustituir.TabIndex = 14;
+            btnSustituir.Text = "&Sustituir";
+            btnSustituir.UseVisualStyleBackColor = true;
+            btnSustituir.Click += btnSustituir_Click;
+            // 
+            // txtMotivo
+            // 
+            txtMotivo.Location = new Point(279, 410);
+            txtMotivo.Name = "txtMotivo";
+            txtMotivo.Size = new Size(396, 23);
+            txtMotivo.TabIndex = 15;
+            // 
+            // lblMotivo
+            // 
+            lblMotivo.AutoSize = true;
+            lblMotivo.Location = new Point(225, 414);
+            lblMotivo.Name = "lblMotivo";
+            lblMotivo.Size = new Size(48, 15);
+            lblMotivo.TabIndex = 16;
+            lblMotivo.Text = "Motivo:";
+            // 
             // FrmPreparacionEquipamiento
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(800, 450);
+            Controls.Add(lblMotivo);
+            Controls.Add(txtMotivo);
+            Controls.Add(btnSustituir);
             Controls.Add(btnAsignar);
             Controls.Add(lblCantidad);
             Controls.Add(nudCantidad);
@@ -263,6 +297,7 @@
             Controls.Add(lblContratacion);
             Name = "FrmPreparacionEquipamiento";
             Text = "FrmPreparacionEquipamiento";
+            Load += FrmPreparacionEquipamiento_Load;
             ((System.ComponentModel.ISupportInitialize)dgvContratados).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvDisponibles).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAsignados).EndInit();
@@ -294,5 +329,8 @@
         private DataGridViewTextBoxColumn Estado;
         private DataGridViewTextBoxColumn TipoEquipamiento;
         private DataGridViewTextBoxColumn Deposito;
+        private Button btnSustituir;
+        private TextBox txtMotivo;
+        private Label lblMotivo;
     }
 }

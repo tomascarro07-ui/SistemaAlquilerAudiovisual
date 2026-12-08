@@ -1,4 +1,5 @@
 ﻿using AlquilerAudiovisual.Dominio;
+using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using System.Configuration;
 
@@ -16,19 +17,19 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         public void MostrarEquipos()
         {
             dgvEquipos.Rows.Clear();
-            foreach(Equipo equipo in gestorEquipamiento.LeerEquipos())
+            foreach (Equipo equipo in gestorEquipamiento.LeerEquipos())
             {
                 string serie = "";
                 string stock = "";
                 string codigo = "";
 
-                if(equipo is EquipoIdentificable identificable)
+                if (equipo is EquipoIdentificable identificable)
                 {
                     serie = identificable.NumeroSerie;
                     codigo = identificable.CodigoInterno;
                 }
 
-                if(equipo is EquipoPorCantidad porCantidad)
+                if (equipo is EquipoPorCantidad porCantidad)
                 {
                     stock = porCantidad.Stock.ToString();
                 }
@@ -40,9 +41,32 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)
         {
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmRegistroEquipos());
+            }
+        }
+
+        private void btnEditarDatos_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipos.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione un equipo");
+                return;
+            }
+
+            int idEquipo = Convert.ToInt32(dgvEquipos.SelectedRows[0].Cells["IdEquipo"].Value);
+            Equipo? equipo = gestorEquipamiento.ObtenerEquipoPorId(idEquipo);
+
+            if(equipo == null)
+            {
+                MessageBox.Show("No se encontro el equipo");
+                return;
+            }
+
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmActualizarEquipamientos(equipo));
             }
         }
     }

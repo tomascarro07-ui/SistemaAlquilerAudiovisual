@@ -94,6 +94,7 @@
             btnEditarDatos.TabIndex = 29;
             btnEditarDatos.Text = "&Editar datos del equipo";
             btnEditarDatos.UseVisualStyleBackColor = true;
+            btnEditarDatos.Click += btnEditarDatos_Click;
             // 
             // dgvEquipos
             // 

@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblTipoEquipamiento = new Label();
-            btnCancelar = new Button();
-            btnGuardar = new Button();
-            txtDescripcion = new TextBox();
-            lblDescripcion = new Label();
-            txtModelo = new TextBox();
-            lblModelo = new Label();
-            txtMarca = new TextBox();
             lblMarca = new Label();
+            txtMarca = new TextBox();
+            lblModelo = new Label();
+            txtModelo = new TextBox();
+            lblDescripcion = new Label();
+            txtDescripcion = new TextBox();
+            btnGuardar = new Button();
+            btnCancelar = new Button();
+            lblTipoEquipamiento = new Label();
             cbTipoEquipamiento = new ComboBox();
             cbDeposito = new ComboBox();
             lblDeposito = new Label();
@@ -51,26 +51,60 @@
             ((System.ComponentModel.ISupportInitialize)nudStock).BeginInit();
             SuspendLayout();
             // 
-            // lblTipoEquipamiento
+            // lblMarca
             // 
-            lblTipoEquipamiento.Anchor = AnchorStyles.None;
-            lblTipoEquipamiento.AutoSize = true;
-            lblTipoEquipamiento.Location = new Point(476, 247);
-            lblTipoEquipamiento.Name = "lblTipoEquipamiento";
-            lblTipoEquipamiento.Size = new Size(127, 15);
-            lblTipoEquipamiento.TabIndex = 27;
-            lblTipoEquipamiento.Text = "Tipo de equipamiento:";
+            lblMarca.Anchor = AnchorStyles.None;
+            lblMarca.AutoSize = true;
+            lblMarca.Location = new Point(187, 29);
+            lblMarca.Name = "lblMarca";
+            lblMarca.Size = new Size(43, 15);
+            lblMarca.TabIndex = 14;
+            lblMarca.Text = "Marca:";
             // 
-            // btnCancelar
+            // txtMarca
             // 
-            btnCancelar.Anchor = AnchorStyles.None;
-            btnCancelar.Location = new Point(457, 403);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(117, 23);
-            btnCancelar.TabIndex = 25;
-            btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = true;
-            btnCancelar.Click += btnCancelar_Click;
+            txtMarca.Anchor = AnchorStyles.None;
+            txtMarca.Location = new Point(187, 47);
+            txtMarca.Name = "txtMarca";
+            txtMarca.Size = new Size(410, 23);
+            txtMarca.TabIndex = 15;
+            // 
+            // lblModelo
+            // 
+            lblModelo.Anchor = AnchorStyles.None;
+            lblModelo.AutoSize = true;
+            lblModelo.Location = new Point(187, 89);
+            lblModelo.Name = "lblModelo";
+            lblModelo.Size = new Size(51, 15);
+            lblModelo.TabIndex = 16;
+            lblModelo.Text = "Modelo:";
+            // 
+            // txtModelo
+            // 
+            txtModelo.Anchor = AnchorStyles.None;
+            txtModelo.Location = new Point(187, 107);
+            txtModelo.Name = "txtModelo";
+            txtModelo.Size = new Size(410, 23);
+            txtModelo.TabIndex = 17;
+            // 
+            // lblDescripcion
+            // 
+            lblDescripcion.Anchor = AnchorStyles.None;
+            lblDescripcion.AutoSize = true;
+            lblDescripcion.Location = new Point(185, 153);
+            lblDescripcion.Name = "lblDescripcion";
+            lblDescripcion.Size = new Size(72, 15);
+            lblDescripcion.TabIndex = 18;
+            lblDescripcion.Text = "Descripcion:";
+            // 
+            // txtDescripcion
+            // 
+            txtDescripcion.Anchor = AnchorStyles.None;
+            txtDescripcion.Location = new Point(187, 171);
+            txtDescripcion.Multiline = true;
+            txtDescripcion.Name = "txtDescripcion";
+            txtDescripcion.Size = new Size(410, 65);
+            txtDescripcion.TabIndex = 19;
             // 
             // btnGuardar
             // 
@@ -83,60 +117,26 @@
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
-            // txtDescripcion
+            // btnCancelar
             // 
-            txtDescripcion.Anchor = AnchorStyles.None;
-            txtDescripcion.Location = new Point(187, 171);
-            txtDescripcion.Multiline = true;
-            txtDescripcion.Name = "txtDescripcion";
-            txtDescripcion.Size = new Size(410, 65);
-            txtDescripcion.TabIndex = 19;
+            btnCancelar.Anchor = AnchorStyles.None;
+            btnCancelar.Location = new Point(457, 403);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(117, 23);
+            btnCancelar.TabIndex = 25;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
-            // lblDescripcion
+            // lblTipoEquipamiento
             // 
-            lblDescripcion.Anchor = AnchorStyles.None;
-            lblDescripcion.AutoSize = true;
-            lblDescripcion.Location = new Point(185, 153);
-            lblDescripcion.Name = "lblDescripcion";
-            lblDescripcion.Size = new Size(72, 15);
-            lblDescripcion.TabIndex = 18;
-            lblDescripcion.Text = "Descripcion:";
-            // 
-            // txtModelo
-            // 
-            txtModelo.Anchor = AnchorStyles.None;
-            txtModelo.Location = new Point(187, 107);
-            txtModelo.Name = "txtModelo";
-            txtModelo.Size = new Size(410, 23);
-            txtModelo.TabIndex = 17;
-            // 
-            // lblModelo
-            // 
-            lblModelo.Anchor = AnchorStyles.None;
-            lblModelo.AutoSize = true;
-            lblModelo.Location = new Point(187, 89);
-            lblModelo.Name = "lblModelo";
-            lblModelo.Size = new Size(51, 15);
-            lblModelo.TabIndex = 16;
-            lblModelo.Text = "Modelo:";
-            // 
-            // txtMarca
-            // 
-            txtMarca.Anchor = AnchorStyles.None;
-            txtMarca.Location = new Point(187, 47);
-            txtMarca.Name = "txtMarca";
-            txtMarca.Size = new Size(410, 23);
-            txtMarca.TabIndex = 15;
-            // 
-            // lblMarca
-            // 
-            lblMarca.Anchor = AnchorStyles.None;
-            lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(187, 29);
-            lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(43, 15);
-            lblMarca.TabIndex = 14;
-            lblMarca.Text = "Marca:";
+            lblTipoEquipamiento.Anchor = AnchorStyles.None;
+            lblTipoEquipamiento.AutoSize = true;
+            lblTipoEquipamiento.Location = new Point(476, 247);
+            lblTipoEquipamiento.Name = "lblTipoEquipamiento";
+            lblTipoEquipamiento.Size = new Size(127, 15);
+            lblTipoEquipamiento.TabIndex = 27;
+            lblTipoEquipamiento.Text = "Tipo de equipamiento:";
             // 
             // cbTipoEquipamiento
             // 

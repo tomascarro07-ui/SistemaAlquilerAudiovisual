@@ -133,7 +133,7 @@ namespace AlquilerAudiovisual.Dominio
             }
         }
 
-        public bool SustituirSeleccionEquipo(int idPreparacion, int idEquipoRetirado, int idEquipoNuevo, string motivo)
+        public void SustituirSeleccionEquipo(int idPreparacion, int idEquipoRetirado, int idEquipoNuevo, string motivo)
         {
             if (string.IsNullOrWhiteSpace(motivo))
             {

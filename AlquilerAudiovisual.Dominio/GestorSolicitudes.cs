@@ -184,11 +184,6 @@ namespace AlquilerAudiovisual.Dominio
             return dalSolicitud.ActualizarDetalleSolicitud(idSolicitud, detalleSolicitud);
         }
 
-        public List<DetalleSolicitud> LeerDetallesSolicitud(int idSolicitud)
-        {
-            return dalSolicitud.LeerDetallesSolicitud(idSolicitud);
-        }
-
         private void ValidarSolicitud(Solicitud solicitud, bool esNueva)
         {
             if (string.IsNullOrWhiteSpace(solicitud.Ubicacion))

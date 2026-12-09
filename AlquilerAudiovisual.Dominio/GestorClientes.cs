@@ -44,11 +44,6 @@ namespace AlquilerAudiovisual.Dominio
             return dalCliente.LeerClientes();
         }
 
-        public Cliente? ObtenerClientePorId(int idCliente)
-        {
-            return dalCliente.ObtenerClientePorId(idCliente);
-        }
-
         public int AgregarTipoCliente(TipoCliente tipo)
         {
             if (string.IsNullOrWhiteSpace(tipo.Nombre))

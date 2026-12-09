@@ -10,14 +10,5 @@ namespace AlquilerAudiovisual.Entities.Equipamientos
         {
             Stock = stock;
         }
-        public void AjustarStock(int diferencia)
-        {
-            if(Stock + diferencia < 0)
-            {
-                throw new InvalidOperationException("El stock no puede quedar en negativo");
-            }
-            Stock += diferencia;
-
-        }
     }
 }

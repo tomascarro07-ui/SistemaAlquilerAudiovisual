@@ -53,11 +53,6 @@ namespace AlquilerAudiovisual.Dominio
             return dalEquipamiento.ObtenerEquipoPorId(idEquipo);
         }
 
-        public List<Caracteristica> LeerCaracteristicas(int idEquipo)
-        {
-            return dalEquipamiento.LeerCaracteristicas(idEquipo);
-        }
-
         public int AgregarTipoEquipamiento(TipoEquipamiento tipo)
         {
             if (string.IsNullOrWhiteSpace(tipo.Nombre))
@@ -191,18 +186,6 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El equipo a sustituir no está asignado a esta preparación");
             }
 
-            dalEquipamiento.SustituirSeleccionEquipo(idPreparacion, idEquipoRetirado, idEquipoNuevo);
-            if(retirado is EquipoIdentificable identificableRetirado)
-            {
-                identificableRetirado.CambiarEstado(EstadoEquipo.Disponible, "Retirado de la preparación por sustitución");
-                dalEquipamiento.ActualizarEquipoIdentificable(identificableRetirado);
-            }
-
-            if(nuevo is EquipoIdentificable identificableNuevo)
-            {
-                identificableNuevo.CambiarEstado(EstadoEquipo.EnPreparacion, "Asignado por sustitución");
-                dalEquipamiento.ActualizarEquipoIdentificable(identificableNuevo);
-            }
             dalEquipamiento.SustituirSeleccionEquipo(idPreparacion, idEquipoRetirado, idEquipoNuevo);
             CambiarEstadoEquipo(idEquipoRetirado, EstadoEquipo.Disponible, "Retirado por sustitución");
             CambiarEstadoEquipo(idEquipoNuevo, EstadoEquipo.EnPreparacion, "Asignado por sustitución");

@@ -15,17 +15,6 @@ namespace AlquilerAudiovisual.Entities.Contrataciones
         public List<Pago> Pagos { get; set; } = new();
         public List<ImporteAdicional> ImportesAdicionales { get; set; } = new();
         public List<EquipoContratado> EquiposContratados { get; set; } = new();
-        public decimal CalcularImporteTotal()
-        {
-            decimal tarifas = CobrosTarifas.Sum(t => t.CalcularSubtotal());
-            decimal adicionales = ImportesAdicionales.Sum(i => i.Monto);
-            return tarifas + adicionales;
-        }
-        public decimal CalcularSaldoPendiente()
-        {
-            decimal pagado = Pagos.Sum(p => p.Importe);
-            return CalcularImporteTotal() - pagado;
-        }
         public void CambiarEstado(EstadoContratacion nuevo, string obs) 
         {
             Estado = nuevo;

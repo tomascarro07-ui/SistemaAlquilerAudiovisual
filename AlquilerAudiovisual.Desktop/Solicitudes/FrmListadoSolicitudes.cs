@@ -81,11 +81,6 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
 
             try
             {
-                if (!gestorSolicitudes.ActualizarSolicitud(solicitud))
-                {
-                    MessageBox.Show("No se encontro la solicitud");
-                    return;
-                }
                 DialogResult respuesta = MessageBox.Show("Una vez cancelada la solicitud no podra realizar ninguna acción en la misma. ¿Desea hacerlo?", "Contratacion", MessageBoxButtons.YesNo);
                 if (respuesta == DialogResult.Yes)
                 {

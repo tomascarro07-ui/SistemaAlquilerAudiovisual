@@ -207,11 +207,6 @@ namespace AlquilerAudiovisual.Dominio
             return dalContratacion.LeerContrataciones();
         }
 
-        public Contratacion? ObtenerContratacionPorId(int idContratacion)
-        {
-            return dalContratacion.ObtenerContratacionPorId(idContratacion);
-        }
-
         public int AgregarPreparacion(Preparacion preparacion)
         {
             Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(preparacion.Contratacion.IdContratacion);

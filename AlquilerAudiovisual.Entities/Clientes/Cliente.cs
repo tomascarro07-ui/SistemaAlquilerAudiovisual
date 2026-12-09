@@ -38,18 +38,5 @@ namespace AlquilerAudiovisual.Entities.Clientes
         {
             Activo = false;
         }
-
-        public bool TieneDatosCompletos()
-        {
-            if(string.IsNullOrEmpty(Documento) || 
-                string.IsNullOrEmpty(Nombre) || 
-                string.IsNullOrEmpty(Telefono) || 
-                string.IsNullOrEmpty(Direccion))
-            {
-                return false;
-            }
-
-            return true;
-        }
     }
 }

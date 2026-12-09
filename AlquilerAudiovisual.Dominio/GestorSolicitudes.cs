@@ -5,7 +5,6 @@ using AlquilerAudiovisual.Entities.Equipamientos;
 using AlquilerAudiovisual.Entities.Solicitudes;
 using AlquilerAudiovisual.Persistencia.DalDataBase;
 using AlquilerAudiovisual.Persistencia.Interfaces;
-using System.Security.Cryptography.X509Certificates;
 
 namespace AlquilerAudiovisual.Dominio
 {
@@ -226,22 +225,7 @@ namespace AlquilerAudiovisual.Dominio
 
         public int CalcularDisponibilidad(TipoEquipamiento tipoEquipamiento, DateOnly desde, DateOnly hasta)
         {
-            int total = 0;
-            foreach(Equipo equipo in dalEquipamiento.LeerEquipos())
-            {
-                if(tipoEquipamiento.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
-                {
-                    if(equipo is EquipoIdentificable)
-                    {
-                        total++;
-                    }
-
-                    if(equipo is EquipoPorCantidad porCantidad)
-                    {
-                        total += porCantidad.Stock;
-                    }
-                }
-            }
+            int total = CalcularTotal(tipoEquipamiento);
 
             int comprometida = 0;
             foreach(Contratacion contratacion in dalContratacion.LeerContrataciones())
@@ -276,11 +260,11 @@ namespace AlquilerAudiovisual.Dominio
                     {
                         total++;
                     }
-                }
 
-                if (equipo is EquipoPorCantidad porCantidad)
-                {
-                    total += porCantidad.Stock;
+                    if (equipo is EquipoPorCantidad porCantidad)
+                    {
+                        total += porCantidad.Stock;
+                    }
                 }
             }
             return total;

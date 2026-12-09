@@ -122,22 +122,12 @@ namespace AlquilerAudiovisual.Desktop.Reportes
 
             foreach (TipoEquipamiento tipo in gestorEquipamiento.LeerTiposEquipamientos())
             {
-                int total = 0;
+                int total = gestorSolicitudes.CalcularTotal(tipo);
                 string deposito = "";
                 foreach(Equipo equipo in gestorEquipamiento.LeerEquipos())
                 {
                     if (tipo.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
                     {
-                        if (equipo is EquipoIdentificable)
-                        {
-                            total++;
-                        }
-
-                        if (equipo is EquipoPorCantidad porCantidad)
-                        {
-                            total += porCantidad.Stock;
-                        }
-
                         deposito = equipo.Deposito.Nombre;
                     }
                 }
@@ -163,8 +153,10 @@ namespace AlquilerAudiovisual.Desktop.Reportes
             dgvResultados.Columns.Add("colCliente", "Cliente");
             dgvResultados.Columns.Add("colCantidadContrataciones", "Cantidad de contrataciones");
             dgvResultados.Columns.Add("colImporte", "Importe total contratado");
-            
-            if(DateOnly.FromDateTime(dtpDesde.Value) > DateOnly.FromDateTime(dtpHasta.Value))
+            dgvResultados.Columns.Add("colPeriodo", "Período consultado");
+            string periodo = DateOnly.FromDateTime(dtpDesde.Value) + " - " + DateOnly.FromDateTime(dtpHasta.Value);
+
+            if (DateOnly.FromDateTime(dtpDesde.Value) > DateOnly.FromDateTime(dtpHasta.Value))
             {
                 MessageBox.Show($"No se puede ir de {DateOnly.FromDateTime(dtpDesde.Value)} a {DateOnly.FromDateTime(dtpHasta.Value)}");
                 return;
@@ -192,7 +184,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
                 }
                 if (contrataciones > 0)
                 {
-                    dgvResultados.Rows.Add(cliente.Nombre, contrataciones, importe);
+                    dgvResultados.Rows.Add(cliente.Nombre, contrataciones, importe, periodo);
                 }
             }
         }

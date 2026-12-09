@@ -14,6 +14,8 @@ namespace AlquilerAudiovisual.Dominio
         private readonly IDalSolicitud dalSolicitud = new SolicitudDb();
         private readonly IDalDevolucion dalDevolucion = new DevolucionDb();
         private readonly IDalEquipamiento dalEquipamiento = new EquipamientoDb();
+        private readonly GestorSolicitudes gestorSolicitudes = new GestorSolicitudes();
+        private readonly GestorEquipamiento gestorEquipamiento = new GestorEquipamiento();
         public int AgregarContratacion(Contratacion contratacion)
         {
             if(contratacion.FechaFinAlquiler < contratacion.FechaInicioAlquiler)
@@ -45,6 +47,15 @@ namespace AlquilerAudiovisual.Dominio
                     TipoEquipamiento = detalleSolicitud.TipoEquipamiento
                 };
                 contratacion.EquiposContratados.Add(equipo);
+            }
+
+            foreach(EquipoContratado equipo in contratacion.EquiposContratados)
+            {
+                int disponible = gestorSolicitudes.CalcularDisponibilidad(equipo.TipoEquipamiento, contratacion.FechaInicioAlquiler, contratacion.FechaFinAlquiler);
+                if(disponible < equipo.Cantidad)
+                {
+                    throw new Exception($"No hay disponibilidad de {equipo.TipoEquipamiento.Nombre}: se piden {equipo.Cantidad} y hay {disponible}");
+                }
             }
 
             int diasAlquiler = contratacion.FechaFinAlquiler.DayNumber - contratacion.FechaInicioAlquiler.DayNumber + 1;
@@ -423,6 +434,7 @@ namespace AlquilerAudiovisual.Dominio
                 }
             }
             dalEquipamiento.AgregarSeleccionEquipo(idPreparacion, seleccion);
+            gestorEquipamiento.CambiarEstadoEquipo(seleccion.Equipo.IdEquipo, EstadoEquipo.EnPreparacion, "Asignado a una preparación");
         }
         public List<SeleccionEquipo> LeerSeleccionesEquipos(int idPreparacion)
         {

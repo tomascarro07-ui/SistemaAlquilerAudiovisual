@@ -203,7 +203,9 @@ namespace AlquilerAudiovisual.Dominio
                 identificableNuevo.CambiarEstado(EstadoEquipo.EnPreparacion, "Asignado por sustitución");
                 dalEquipamiento.ActualizarEquipoIdentificable(identificableNuevo);
             }
-            dalContratacion.ActualizarPreparacion(preparacion);
+            dalEquipamiento.SustituirSeleccionEquipo(idPreparacion, idEquipoRetirado, idEquipoNuevo);
+            CambiarEstadoEquipo(idEquipoRetirado, EstadoEquipo.Disponible, "Retirado por sustitución");
+            CambiarEstadoEquipo(idEquipoNuevo, EstadoEquipo.EnPreparacion, "Asignado por sustitución");
 
             string nota = $"Sustitución: se retiró {retirado} y se incorporó {nuevo}. Motivo: {motivo}";
             if (string.IsNullOrWhiteSpace(preparacion.Observaciones))
@@ -213,6 +215,18 @@ namespace AlquilerAudiovisual.Dominio
             else
             {
                 preparacion.Observaciones = preparacion.Observaciones + " | " + nota;
+            }
+
+            dalContratacion.ActualizarPreparacion(preparacion);
+        }
+
+        public void CambiarEstadoEquipo(int idEquipo, EstadoEquipo nuevo, string observacion)
+        {
+            Equipo? equipo = dalEquipamiento.ObtenerEquipoPorId(idEquipo);
+            if (equipo is EquipoIdentificable identificable)
+            {
+                identificable.CambiarEstado(nuevo, observacion);
+                dalEquipamiento.ActualizarEquipoIdentificable(identificable);
             }
         }
 

@@ -10,6 +10,7 @@ namespace AlquilerAudiovisual.Dominio
     {
         private readonly IDalDevolucion dalDevolucion = new DevolucionDb();
         private readonly IDalContratacion dalContratacion = new ContratacionDb();
+        private readonly GestorEquipamiento gestorEquipamiento = new GestorEquipamiento();
         public void AgregarDevolucion(Devolucion devolucion)
         {
             Contratacion? contratacion = dalContratacion.ObtenerContratacionPorId(devolucion.Contratacion.IdContratacion);
@@ -57,6 +58,19 @@ namespace AlquilerAudiovisual.Dominio
             }
 
             dalDevolucion.AgregarDevolucion(devolucion);
+            foreach (VerificacionEquipo verificacion in devolucion.Verificaciones)
+            {
+                EstadoEquipo nuevoEstado = EstadoEquipo.Disponible;
+                if (verificacion.Estado == EstadoDevolucion.Danio || verificacion.Estado == EstadoDevolucion.RequiereMantenimiento)
+                {
+                    nuevoEstado = EstadoEquipo.EnMantenimiento;
+                }
+                if (verificacion.Estado == EstadoDevolucion.Faltante)
+                {
+                    nuevoEstado = EstadoEquipo.FueraDeServicio;
+                }
+                gestorEquipamiento.CambiarEstadoEquipo(verificacion.Equipo.IdEquipo, nuevoEstado, "Devolución");
+            }
             contratacion.CambiarEstado(EstadoContratacion.Finalizada, "Equipamiento devuelto");
             dalContratacion.ActualizarContratacion(contratacion);
         }

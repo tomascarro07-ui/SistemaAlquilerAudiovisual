@@ -46,7 +46,16 @@
             lblFechaFin = new Label();
             lblFechaInicio = new Label();
             lblUbicacion = new Label();
+            lblTipos = new Label();
+            lblDetalles = new Label();
+            dgvTipos = new DataGridView();
+            nudCantidadEquipo = new NumericUpDown();
+            btnAgregarDetalle = new Button();
+            dgvDetalles = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)nudAsistentes).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTipos).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudCantidadEquipo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDetalles).BeginInit();
             SuspendLayout();
             // 
             // lblCliente
@@ -71,7 +80,7 @@
             // btnCancelar
             // 
             btnCancelar.Anchor = AnchorStyles.None; // CAMBIO
-            btnCancelar.Location = new Point(267, 395);
+            btnCancelar.Location = new Point(267, 505);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(102, 23);
             btnCancelar.TabIndex = 35;
@@ -82,7 +91,7 @@
             // btnGuardar
             // 
             btnGuardar.Anchor = AnchorStyles.None; // CAMBIO
-            btnGuardar.Location = new Point(418, 395);
+            btnGuardar.Location = new Point(418, 505);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(102, 23);
             btnGuardar.TabIndex = 34;
@@ -227,12 +236,88 @@
             lblUbicacion.TabIndex = 20;
             lblUbicacion.Text = "Ubicacion:";
             // 
+            // lblTipos
+            // 
+            lblTipos.Anchor = AnchorStyles.None;
+            lblTipos.AutoSize = true;
+            lblTipos.Location = new Point(126, 312);
+            lblTipos.Name = "lblTipos";
+            lblTipos.Size = new Size(125, 15);
+            lblTipos.TabIndex = 38;
+            lblTipos.Text = "Tipos de equipamiento:";
+            // 
+            // lblDetalles
+            // 
+            lblDetalles.Anchor = AnchorStyles.None;
+            lblDetalles.AutoSize = true;
+            lblDetalles.Location = new Point(654, 312);
+            lblDetalles.Name = "lblDetalles";
+            lblDetalles.Size = new Size(141, 15);
+            lblDetalles.TabIndex = 39;
+            lblDetalles.Text = "Equipamiento solicitado:";
+            // 
+            // dgvTipos
+            // 
+            dgvTipos.AllowUserToAddRows = false;
+            dgvTipos.Anchor = AnchorStyles.None;
+            dgvTipos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTipos.BackgroundColor = SystemColors.ButtonFace;
+            dgvTipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTipos.Location = new Point(126, 330);
+            dgvTipos.MultiSelect = false;
+            dgvTipos.Name = "dgvTipos";
+            dgvTipos.ReadOnly = true;
+            dgvTipos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTipos.Size = new Size(342, 150);
+            dgvTipos.TabIndex = 40;
+            // 
+            // nudCantidadEquipo
+            // 
+            nudCantidadEquipo.Anchor = AnchorStyles.None;
+            nudCantidadEquipo.Location = new Point(503, 381);
+            nudCantidadEquipo.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudCantidadEquipo.Name = "nudCantidadEquipo";
+            nudCantidadEquipo.Size = new Size(120, 23);
+            nudCantidadEquipo.TabIndex = 41;
+            nudCantidadEquipo.TextAlign = HorizontalAlignment.Right;
+            nudCantidadEquipo.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // btnAgregarDetalle
+            // 
+            btnAgregarDetalle.Anchor = AnchorStyles.None;
+            btnAgregarDetalle.Location = new Point(503, 420);
+            btnAgregarDetalle.Name = "btnAgregarDetalle";
+            btnAgregarDetalle.Size = new Size(120, 23);
+            btnAgregarDetalle.TabIndex = 42;
+            btnAgregarDetalle.Text = "&Agregar / cambiar";
+            btnAgregarDetalle.UseVisualStyleBackColor = true;
+            btnAgregarDetalle.Click += btnAgregarDetalle_Click;
+            // 
+            // dgvDetalles
+            // 
+            dgvDetalles.AllowUserToAddRows = false;
+            dgvDetalles.Anchor = AnchorStyles.None;
+            dgvDetalles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDetalles.BackgroundColor = SystemColors.ButtonFace;
+            dgvDetalles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDetalles.Location = new Point(654, 330);
+            dgvDetalles.Name = "dgvDetalles";
+            dgvDetalles.ReadOnly = true;
+            dgvDetalles.Size = new Size(240, 150);
+            dgvDetalles.TabIndex = 43;
+            // 
             // FrmActualizarSolicitudes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1136, 560);
+            Controls.Add(dgvDetalles);
+            Controls.Add(btnAgregarDetalle);
+            Controls.Add(nudCantidadEquipo);
+            Controls.Add(dgvTipos);
+            Controls.Add(lblDetalles);
+            Controls.Add(lblTipos);
             Controls.Add(lblCliente);
             Controls.Add(cbClientes);
             Controls.Add(btnCancelar);
@@ -254,6 +339,9 @@
             Name = "FrmActualizarSolicitudes";
             Text = "FrmActualizarSolicitudes";
             ((System.ComponentModel.ISupportInitialize)nudAsistentes).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTipos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudCantidadEquipo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDetalles).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -278,5 +366,11 @@
         private Label lblFechaFin;
         private Label lblFechaInicio;
         private Label lblUbicacion;
+        private Label lblTipos;
+        private Label lblDetalles;
+        private DataGridView dgvTipos;
+        private NumericUpDown nudCantidadEquipo;
+        private Button btnAgregarDetalle;
+        private DataGridView dgvDetalles;
     }
 }

@@ -18,6 +18,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             InitializeComponent();
             dgvEquipos.AutoGenerateColumns = false;
+            txtObservaciones.MaxLength = 200;
             MostrarEquipos();
 
             foreach (EstadoEquipo estado in Enum.GetValues(typeof(EstadoEquipo)))

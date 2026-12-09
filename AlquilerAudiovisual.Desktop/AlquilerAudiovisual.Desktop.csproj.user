@@ -64,6 +64,9 @@
     <Compile Update="Solicitudes\FrmListadoSolicitudes.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Solicitudes\FrmMotivo.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Solicitudes\FrmRegistroSolicitudes.cs">
       <SubType>Form</SubType>
     </Compile>

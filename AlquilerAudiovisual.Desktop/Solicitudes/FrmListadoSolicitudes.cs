@@ -79,16 +79,24 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 return;
             }
 
+            if (solicitud.Estado == EstadoSolicitud.Aceptada)
+            {
+                MessageBox.Show("No se puede cancelar una solicitud aceptada");
+                return;
+            }
+
+            FrmMotivo frmMotivo = new FrmMotivo("Motivo de la cancelación");
+            if (frmMotivo.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
             try
             {
-                DialogResult respuesta = MessageBox.Show("Una vez cancelada la solicitud no podra realizar ninguna acción en la misma. ¿Desea hacerlo?", "Contratacion", MessageBoxButtons.YesNo);
-                if (respuesta == DialogResult.Yes)
-                {
-                    solicitud.Estado = EstadoSolicitud.Cancelada;
-                    gestorSolicitudes.ActualizarSolicitud(solicitud);
-                    CargarSolicitudes();
-                    MessageBox.Show("Solicitud cancelada");
-                }
+                solicitud.CambiarEstado(EstadoSolicitud.Cancelada, frmMotivo.Motivo);
+                gestorSolicitudes.ActualizarSolicitud(solicitud);
+                CargarSolicitudes();
+                MessageBox.Show("Solicitud cancelada");
             }
             catch (Exception ex)
             {
@@ -111,16 +119,13 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
 
             try
             {
-                solicitud.Estado = EstadoSolicitud.Aceptada;
+                solicitud.CambiarEstado(EstadoSolicitud.Aceptada, "Solicitud aceptada");
                 gestorSolicitudes.ActualizarSolicitud(solicitud);
                 CargarSolicitudes();
-                DialogResult respuesta = MessageBox.Show("Solicitud aceptada. ¿Desea generar la contratación ahora?", "Contratacion", MessageBoxButtons.YesNo);
-                if (respuesta == DialogResult.Yes)
+                MessageBox.Show("Solicitud aceptada. A continuación se genera la contratación");
+                if (ParentForm is FrmPrincipal principal)
                 {
-                    if (ParentForm is FrmPrincipal principal)
-                    {
-                        principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
-                    }
+                    principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
                 }
             }
             catch (Exception ex)
@@ -172,9 +177,15 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
             {
                 return;
             }
+            FrmMotivo frmMotivo = new FrmMotivo("Motivo del rechazo");
+            if (frmMotivo.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
             try
             {
-                solicitud.Estado = EstadoSolicitud.Rechazada;
+                solicitud.CambiarEstado(EstadoSolicitud.Rechazada, frmMotivo.Motivo);
                 gestorSolicitudes.ActualizarSolicitud(solicitud);
                 CargarSolicitudes();
                 MessageBox.Show("Solicitud rechazada");

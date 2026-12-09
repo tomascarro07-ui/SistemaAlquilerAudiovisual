@@ -22,6 +22,7 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("La fecha de inicio no puede ser anterior a la fecha de la solicitud");
             }
 
+            solicitud.CambiarEstado(EstadoSolicitud.Pendiente, "Solicitud registrada");
             int idSolicitud = dalSolicitud.AgregarSolicitud(solicitud);
 
             foreach (DetalleSolicitud detalle in solicitud.Detalles)
@@ -47,7 +48,7 @@ namespace AlquilerAudiovisual.Dominio
 
             if (actual.Estado == EstadoSolicitud.Pendiente && solicitud.Estado == EstadoSolicitud.Pendiente)
             {
-                solicitud.Estado = EstadoSolicitud.Modificada;
+                solicitud.CambiarEstado(EstadoSolicitud.Modificada, "Solicitud modificada");
             }
 
             if (solicitud.Estado != actual.Estado)
@@ -56,16 +57,15 @@ namespace AlquilerAudiovisual.Dominio
                 EstadoSolicitud hasta = solicitud.Estado;
 
                 bool transicionValida = (desde == EstadoSolicitud.Pendiente && hasta != EstadoSolicitud.Pendiente) ||
-                    (desde == EstadoSolicitud.Modificada && (hasta == EstadoSolicitud.Aceptada || hasta == EstadoSolicitud.Rechazada || hasta == EstadoSolicitud.Cancelada)) ||
-                    (desde == EstadoSolicitud.Aceptada && hasta == EstadoSolicitud.Cancelada);
+                    (desde == EstadoSolicitud.Modificada && (hasta == EstadoSolicitud.Aceptada || hasta == EstadoSolicitud.Rechazada || hasta == EstadoSolicitud.Cancelada));
                 if (!transicionValida)
                 {
                     throw new Exception($"No se puede pasar de {desde} a {hasta}");
                 }
-                bool tieneContratacion = dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == actual.IdSolicitud);
-                if (hasta == EstadoSolicitud.Cancelada && tieneContratacion)
+                if ((hasta == EstadoSolicitud.Rechazada || hasta == EstadoSolicitud.Cancelada)
+                    && !solicitud.Historial.Any(h => h.NuevoEstado == hasta && !string.IsNullOrWhiteSpace(h.Observaciones)))
                 {
-                    throw new Exception("No se puede cancelar una solicitud que ya tiene una contratación");
+                    throw new Exception("Debe indicar el motivo");
                 }
                 if (solicitud.Estado == EstadoSolicitud.Aceptada)
                 {
@@ -109,6 +109,11 @@ namespace AlquilerAudiovisual.Dominio
         public List<TipoEvento> LeerTiposEventos()
         {
             return dalSolicitud.LeerTiposEventos();
+        }
+
+        public List<DetalleSolicitud> LeerDetallesSolicitud(int idSolicitud)
+        {
+            return dalSolicitud.LeerDetallesSolicitud(idSolicitud);
         }
 
         public void AgregarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalleSolicitud)

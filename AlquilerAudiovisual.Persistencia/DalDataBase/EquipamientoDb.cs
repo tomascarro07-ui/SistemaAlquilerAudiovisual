@@ -80,6 +80,22 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             command.Parameters.AddWithValue("@IdTipoEquipamiento", equipo.TipoEquipamiento.IdTipoEquipamiento);
             command.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.IdDeposito);
             command.ExecuteNonQuery();
+
+            foreach (CambioEstadoEquipo cambio in equipo.Historial)
+            {
+                if (cambio.IdCambioEstado != 0)
+                {
+                    continue;
+                }
+
+                SqlCommand comandoCambio = new SqlCommand("INSERT INTO CambioEstadoEquipo(IdEquipo, FechaCambio, NuevoEstado, Observaciones) " +
+                    "VALUES (@IdEquipo, @FechaCambio, @NuevoEstado, @Observaciones); SELECT SCOPE_IDENTITY();", connection);
+                comandoCambio.Parameters.AddWithValue("@IdEquipo", equipo.IdEquipo);
+                comandoCambio.Parameters.AddWithValue("@FechaCambio", cambio.FechaCambio);
+                comandoCambio.Parameters.AddWithValue("@NuevoEstado", (int)cambio.NuevoEstado);
+                comandoCambio.Parameters.AddWithValue("@Observaciones", (object?)cambio.Observaciones ?? DBNull.Value);
+                cambio.IdCambioEstado = Convert.ToInt32(comandoCambio.ExecuteScalar());
+            }
         }
 
         private void ActualizarCaracteristicas(Equipo equipo, SqlConnection connection)
@@ -741,7 +757,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 while (reader.Read())
                 {
                     Equipo? equipo = ObtenerEquipoPorId(reader.GetInt32(reader.GetOrdinal("IdEquipo")));
-                    if(equipo != null)
+                    if (equipo != null)
                     {
                         SeleccionEquipo seleccion = new SeleccionEquipo
                         {

@@ -30,6 +30,7 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 command.Parameters.AddWithValue("@IdCliente", solicitud.Cliente.IdCliente);
                 command.Parameters.AddWithValue("@IdTipoEvento", solicitud.TipoEvento.IdTipoEvento);
                 int filasAfectadas = command.ExecuteNonQuery();
+                GuardarCambiosEstado(solicitud, connection);
                 return filasAfectadas > 0;
             }
             catch (Exception ex)
@@ -42,6 +43,25 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 {
                     connection.Close();
                 }
+            }
+        }
+
+        private void GuardarCambiosEstado(Solicitud solicitud, SqlConnection connection)
+        {
+            foreach (CambioEstadoSolicitud cambio in solicitud.Historial)
+            {
+                if (cambio.IdCambioEstado != 0)
+                {
+                    continue;
+                }
+
+                SqlCommand command = new SqlCommand("INSERT INTO CambioEstadoSolicitud(IdSolicitud, FechaCambio, Observaciones, NuevoEstado) " +
+                    "VALUES (@IdSolicitud, @FechaCambio, @Observaciones, @NuevoEstado); SELECT SCOPE_IDENTITY();", connection);
+                command.Parameters.AddWithValue("@IdSolicitud", solicitud.IdSolicitud);
+                command.Parameters.AddWithValue("@FechaCambio", cambio.FechaCambio);
+                command.Parameters.AddWithValue("@Observaciones", (object?)cambio.Observaciones ?? DBNull.Value);
+                command.Parameters.AddWithValue("@NuevoEstado", (int)cambio.NuevoEstado);
+                cambio.IdCambioEstado = Convert.ToInt32(command.ExecuteScalar());
             }
         }
 
@@ -66,6 +86,8 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 command.ExecuteNonQuery();
                 command.CommandText = "SELECT MAX(IdSolicitud) FROM Solicitud";
                 int solicitudId = Convert.ToInt32(command.ExecuteScalar());
+                solicitud.IdSolicitud = solicitudId;
+                GuardarCambiosEstado(solicitud, connection);
                 return solicitudId;
             }
             catch (Exception ex)

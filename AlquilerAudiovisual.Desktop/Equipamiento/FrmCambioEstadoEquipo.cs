@@ -39,6 +39,12 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
 
         private void btnCambiarEstado_Click(object sender, EventArgs e)
         {
+            if (dgvEquipos.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione un equipo");
+                return;
+            }
+
             if (dgvEquipos.SelectedRows[0].DataBoundItem is not Equipo equipo)
             {
                 MessageBox.Show("Seleccione un equipo");

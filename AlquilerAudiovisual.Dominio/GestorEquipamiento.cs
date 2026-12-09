@@ -180,7 +180,7 @@ namespace AlquilerAudiovisual.Dominio
                     retiradoAsignado = true;
                 }
 
-                if(seleccion.Equipo.IdEquipo == idEquipoRetirado)
+                if(seleccion.Equipo.IdEquipo == idEquipoNuevo)
                 {
                     throw new Exception("El equipo nuevo ya está asignado a esta preparacion");
                 }
@@ -191,6 +191,20 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El equipo a sustituir no está asignado a esta preparación");
             }
 
+            dalEquipamiento.SustituirSeleccionEquipo(idPreparacion, idEquipoRetirado, idEquipoNuevo);
+            if(retirado is EquipoIdentificable identificableRetirado)
+            {
+                identificableRetirado.CambiarEstado(EstadoEquipo.Disponible, "Retirado de la preparación por sustitución");
+                dalEquipamiento.ActualizarEquipoIdentificable(identificableRetirado);
+            }
+
+            if(nuevo is EquipoIdentificable identificableNuevo)
+            {
+                identificableNuevo.CambiarEstado(EstadoEquipo.EnPreparacion, "Asignado por sustitución");
+                dalEquipamiento.ActualizarEquipoIdentificable(identificableNuevo);
+            }
+            dalContratacion.ActualizarPreparacion(preparacion);
+
             string nota = $"Sustitución: se retiró {retirado} y se incorporó {nuevo}. Motivo: {motivo}";
             if (string.IsNullOrWhiteSpace(preparacion.Observaciones))
             {
@@ -200,7 +214,6 @@ namespace AlquilerAudiovisual.Dominio
             {
                 preparacion.Observaciones = preparacion.Observaciones + " | " + nota;
             }
-            dalContratacion.ActualizarPreparacion(preparacion);
         }
 
         private void ValidarEquipoIdentificable(EquipoIdentificable equipo)

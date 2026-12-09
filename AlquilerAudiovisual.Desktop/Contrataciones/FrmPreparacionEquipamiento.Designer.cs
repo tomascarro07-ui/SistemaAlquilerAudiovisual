@@ -297,7 +297,6 @@
             Controls.Add(lblContratacion);
             Name = "FrmPreparacionEquipamiento";
             Text = "FrmPreparacionEquipamiento";
-            Load += FrmPreparacionEquipamiento_Load;
             ((System.ComponentModel.ISupportInitialize)dgvContratados).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvDisponibles).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAsignados).EndInit();

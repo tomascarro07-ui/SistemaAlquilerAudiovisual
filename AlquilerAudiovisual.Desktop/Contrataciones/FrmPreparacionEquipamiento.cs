@@ -131,7 +131,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
             if (dgvDisponibles.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Seleccione el equipo asignado que desea sustituir");
+                MessageBox.Show("Seleccione el equipo nuevo");
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
             try
             {
-                gestorEquipamiento.SustituirSeleccionEquipo(preparacion.IdPreparacion, nuevo.IdEquipo, retirada.Cantidad, txtMotivo.Text);
+                gestorEquipamiento.SustituirSeleccionEquipo(preparacion.IdPreparacion, retirada.Equipo.IdEquipo, nuevo.IdEquipo, txtMotivo.Text);
                 MessageBox.Show("Equipo sustituido correctamente");
                 txtMotivo.Clear();
                 CargarDisponibles();
@@ -163,11 +163,6 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
             {
                 MessageBox.Show(ex.Message);
             }
-        }
-
-        private void FrmPreparacionEquipamiento_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

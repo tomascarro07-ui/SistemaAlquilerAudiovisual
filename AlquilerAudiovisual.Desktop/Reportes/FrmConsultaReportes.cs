@@ -151,7 +151,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
 
                 if(total > 0)
                 {
-                    dgvResultados.Rows.Add(deposito, tipo, total, disponible);
+                    dgvResultados.Rows.Add(deposito, tipo, total, comprometida, disponible);
                 }
             }
         }
@@ -241,8 +241,8 @@ namespace AlquilerAudiovisual.Desktop.Reportes
             dgvResultados.Columns.Clear();
 
             dgvResultados.Columns.Add("colEquipamiento", "Equipamiento");
-            dgvResultados.Columns.Add("colCantidadDevoluciones", "Cantidad de devoluciones");
-            dgvResultados.Columns.Add("colTipoIncidencia", "Tipo de incidencia");
+            dgvResultados.Columns.Add("colDanios", "Daños");
+            dgvResultados.Columns.Add("colFaltantes", "Faltantes");
             dgvResultados.Columns.Add("colCargosAdicionales", "Cargos adicionales");
             DateOnly desde = DateOnly.FromDateTime(dtpDesde.Value);
             DateOnly hasta = DateOnly.FromDateTime(dtpHasta.Value);

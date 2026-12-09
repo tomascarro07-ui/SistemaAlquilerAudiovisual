@@ -13,18 +13,5 @@ namespace AlquilerAudiovisual.Entities.Contrataciones
         public List<CambioEstadoPreparacion> Historial { get; set; } = new();
         public List<Sustitucion> Sustituciones { get; set; } = new();
         public List<SeleccionEquipo> Selecciones { get; set; } = new();
-        public void AsignarUnidad()
-        {
-            //Hacer luego
-        }
-        public void SustituirUnidad()
-        {
-            //Hacer luego
-        }
-
-        public void CambiarEstado()
-        {
-            //Hacer luego
-        }
     }
 }

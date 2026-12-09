@@ -259,9 +259,31 @@ namespace AlquilerAudiovisual.Dominio
                     }
                 }
             }
-
             int cantidadEquipo = total - comprometida;
             return cantidadEquipo;
+        }
+
+        public int CalcularTotal(TipoEquipamiento tipoEquipamiento)
+        {
+            int total = 0;
+            foreach (Equipo equipo in dalEquipamiento.LeerEquipos())
+            {
+                if (tipoEquipamiento.IdTipoEquipamiento == equipo.TipoEquipamiento.IdTipoEquipamiento)
+                {
+                    if (equipo is EquipoIdentificable
+                        && equipo.Estado != EstadoEquipo.EnMantenimiento
+                        && equipo.Estado != EstadoEquipo.FueraDeServicio)
+                    {
+                        total++;
+                    }
+                }
+
+                if (equipo is EquipoPorCantidad porCantidad)
+                {
+                    total += porCantidad.Stock;
+                }
+            }
+            return total;
         }
     }
 }

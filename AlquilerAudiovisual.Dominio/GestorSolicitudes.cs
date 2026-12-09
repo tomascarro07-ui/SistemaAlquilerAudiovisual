@@ -17,14 +17,14 @@ namespace AlquilerAudiovisual.Dominio
         public int AgregarSolicitud(Solicitud solicitud)
         {
             ValidarSolicitud(solicitud, true);
-            if(solicitud.FechaInicio < solicitud.FechaSolicitud)
+            if (solicitud.FechaInicio < solicitud.FechaSolicitud)
             {
                 throw new Exception("La fecha de inicio no puede ser anterior a la fecha de la solicitud");
             }
 
             int idSolicitud = dalSolicitud.AgregarSolicitud(solicitud);
 
-            foreach(DetalleSolicitud detalle in solicitud.Detalles)
+            foreach (DetalleSolicitud detalle in solicitud.Detalles)
             {
                 AgregarDetalleSolicitud(idSolicitud, detalle);
             }
@@ -35,21 +35,22 @@ namespace AlquilerAudiovisual.Dominio
         public bool ActualizarSolicitud(Solicitud solicitud)
         {
             Solicitud? actual = dalSolicitud.ObtenerSolicitudPorId(solicitud.IdSolicitud);
-            if(actual == null)
+            if (actual == null)
             {
                 throw new Exception("La solicitud no existe");
             }
-            if(actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
+            if (actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
             {
                 throw new Exception("No se puede modificar una solicitud rechazada o cancelada");
             }
             ValidarSolicitud(solicitud, false);
 
-            if(actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
+            if (actual.Estado == EstadoSolicitud.Pendiente && solicitud.Estado == EstadoSolicitud.Pendiente)
             {
-                throw new Exception("No se puede modificar una solicitud rechazada o cancelada");
+                solicitud.Estado = EstadoSolicitud.Modificada;
             }
-            if(solicitud.Estado != actual.Estado)
+
+            if (solicitud.Estado != actual.Estado)
             {
                 EstadoSolicitud desde = actual.Estado;
                 EstadoSolicitud hasta = solicitud.Estado;
@@ -62,13 +63,13 @@ namespace AlquilerAudiovisual.Dominio
                     throw new Exception($"No se puede pasar de {desde} a {hasta}");
                 }
                 bool tieneContratacion = dalContratacion.LeerContrataciones().Any(c => c.IdSolicitud == actual.IdSolicitud);
-                if(hasta == EstadoSolicitud.Cancelada && tieneContratacion)
+                if (hasta == EstadoSolicitud.Cancelada && tieneContratacion)
                 {
                     throw new Exception("No se puede cancelar una solicitud que ya tiene una contratación");
                 }
-                if(solicitud.Estado == EstadoSolicitud.Aceptada)
+                if (solicitud.Estado == EstadoSolicitud.Aceptada)
                 {
-                    foreach(DetalleSolicitud detalle in dalSolicitud.LeerDetallesSolicitud(solicitud.IdSolicitud))
+                    foreach (DetalleSolicitud detalle in dalSolicitud.LeerDetallesSolicitud(solicitud.IdSolicitud))
                     {
                         int disponible = CalcularDisponibilidad(detalle.TipoEquipamiento, solicitud.FechaInicio, solicitud.FechaFin);
                         if (disponible < detalle.Cantidad)
@@ -83,7 +84,7 @@ namespace AlquilerAudiovisual.Dominio
 
         public Solicitud? ObtenerSolicitudPorId(int idSolicitud)
         {
-           return dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
+            return dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
         }
 
         public List<Solicitud> LeerSolicitudes()
@@ -98,7 +99,7 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El nombre del tipo de evento es obligatorio");
             }
 
-            if(dalSolicitud.LeerTiposEventos().Any(t => t.Nombre.Equals(tipo.Nombre, StringComparison.OrdinalIgnoreCase)))
+            if (dalSolicitud.LeerTiposEventos().Any(t => t.Nombre.Equals(tipo.Nombre, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new Exception("Ya existe un tipo de evento con ese nombre");
             }
@@ -112,27 +113,27 @@ namespace AlquilerAudiovisual.Dominio
 
         public void AgregarDetalleSolicitud(int idSolicitud, DetalleSolicitud detalleSolicitud)
         {
-            if(detalleSolicitud.Cantidad <= 0)
+            if (detalleSolicitud.Cantidad <= 0)
             {
                 throw new Exception("La cantidad debe ser mayor a 0");
             }
 
             Solicitud? solicitud = dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
 
-            if(solicitud == null)
+            if (solicitud == null)
             {
                 throw new Exception("La solicitud no existe");
             }
 
-            if(solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada || solicitud.Estado == EstadoSolicitud.Aceptada)
+            if (solicitud.Estado == EstadoSolicitud.Cancelada || solicitud.Estado == EstadoSolicitud.Rechazada || solicitud.Estado == EstadoSolicitud.Aceptada)
             {
                 throw new Exception("No se puede agregar detalles a una solicitud aceptada, cancelada o rechazada");
             }
 
             bool tipoEquipamientoExiste = false;
-            foreach(TipoEquipamiento tipo in dalEquipamiento.LeerTiposEquipamientos())
+            foreach (TipoEquipamiento tipo in dalEquipamiento.LeerTiposEquipamientos())
             {
-                if(tipo.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                if (tipo.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
                 {
                     tipoEquipamientoExiste = true;
                 }
@@ -142,9 +143,9 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El tipo de equipamiento no existe");
             }
 
-            foreach(DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
+            foreach (DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
             {
-                if(existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                if (existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
                 {
                     throw new Exception("La solicitud ya tiene un detalle de ese tipo de equipamiento");
                 }
@@ -159,7 +160,7 @@ namespace AlquilerAudiovisual.Dominio
             {
                 throw new Exception("La cantidad debe ser mayor a 0");
             }
-            
+
             Solicitud? solicitud = dalSolicitud.ObtenerSolicitudPorId(idSolicitud);
             if (solicitud == null)
             {
@@ -172,9 +173,9 @@ namespace AlquilerAudiovisual.Dominio
             }
 
             bool encontrado = false;
-            foreach(DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
+            foreach (DetalleSolicitud existente in dalSolicitud.LeerDetallesSolicitud(idSolicitud))
             {
-                if(existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
+                if (existente.TipoEquipamiento.IdTipoEquipamiento == detalleSolicitud.TipoEquipamiento.IdTipoEquipamiento)
                 {
                     encontrado = true;
                 }
@@ -227,15 +228,15 @@ namespace AlquilerAudiovisual.Dominio
             int total = CalcularTotal(tipoEquipamiento);
 
             int comprometida = 0;
-            foreach(Contratacion contratacion in dalContratacion.LeerContrataciones())
+            foreach (Contratacion contratacion in dalContratacion.LeerContrataciones())
             {
-                if(contratacion.Estado != EstadoContratacion.Finalizada
+                if (contratacion.Estado != EstadoContratacion.Finalizada
                     && contratacion.FechaInicioAlquiler <= hasta
                     && contratacion.FechaFinAlquiler >= desde)
                 {
                     foreach (EquipoContratado contratado in dalEquipamiento.LeerEquiposContratados(contratacion.IdContratacion))
                     {
-                        if(contratado.TipoEquipamiento.IdTipoEquipamiento == tipoEquipamiento.IdTipoEquipamiento)
+                        if (contratado.TipoEquipamiento.IdTipoEquipamiento == tipoEquipamiento.IdTipoEquipamiento)
                         {
                             comprometida += contratado.Cantidad;
                         }
@@ -260,7 +261,9 @@ namespace AlquilerAudiovisual.Dominio
                         total++;
                     }
 
-                    if (equipo is EquipoPorCantidad porCantidad)
+                    if (equipo is EquipoPorCantidad porCantidad
+                        && equipo.Estado != EstadoEquipo.EnMantenimiento
+                        && equipo.Estado != EstadoEquipo.FueraDeServicio)
                     {
                         total += porCantidad.Stock;
                     }

@@ -26,11 +26,6 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             dgvDepositos.DataSource = gestorEquipamiento.LeerDepositos();
         }
 
-        private void btnEditarDatos_Click(object sender, EventArgs e)
-        {
-           
-        }
-
         private void btnAgregarDeposito_Click(object sender, EventArgs e)
         {
             if(ParentForm is FrmPrincipal principal)

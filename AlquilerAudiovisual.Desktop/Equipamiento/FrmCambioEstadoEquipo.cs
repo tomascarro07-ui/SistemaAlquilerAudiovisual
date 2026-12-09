@@ -51,21 +51,27 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 return;
             }
 
-            if(cbEstado.SelectedItem is not EstadoEquipo nuevo)
+            if (cbEstado.SelectedItem is not EstadoEquipo nuevo)
             {
                 MessageBox.Show("Seleccione un estado para el equipo");
                 return;
             }
 
+            if (equipo.Estado == EstadoEquipo.EnPreparacion || equipo.Estado == EstadoEquipo.Alquilado)
+            {
+                MessageBox.Show("No se puede cambiar el estado de un equipo que está en preparación o alquilado");
+                return;
+            }
+
             try
             {
-                equipo.CambiarEstado(nuevo, txtObservaciones.Text); 
-                if(equipo is EquipoIdentificable identificable)
+                equipo.CambiarEstado(nuevo, txtObservaciones.Text);
+                if (equipo is EquipoIdentificable identificable)
                 {
                     gestorEquipamiento.ActualizarEquipoIdentificable(identificable);
                 }
 
-                if(equipo is EquipoPorCantidad porCantidad)
+                if (equipo is EquipoPorCantidad porCantidad)
                 {
                     gestorEquipamiento.ActualizarEquipoPorCantidad(porCantidad);
                 }
@@ -74,7 +80,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 txtObservaciones.Clear();
                 MostrarEquipos();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }

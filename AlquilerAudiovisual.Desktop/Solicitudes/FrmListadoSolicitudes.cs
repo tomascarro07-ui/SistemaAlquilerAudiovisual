@@ -117,7 +117,7 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
                 DialogResult respuesta = MessageBox.Show("Solicitud aceptada. ¿Desea generar la contratación ahora?", "Contratacion", MessageBoxButtons.YesNo);
                 if (respuesta == DialogResult.Yes)
                 {
-                    if(ParentForm is FrmPrincipal principal)
+                    if (ParentForm is FrmPrincipal principal)
                     {
                         principal.AbrirEnPanel(new Contrataciones.FrmRegistroContrataciones(solicitud));
                     }
@@ -158,6 +158,32 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
         private bool IsSelectedRowValid()
         {
             return dgvSolicitudes.SelectedRows.Count > 0;
+        }
+
+        private void btnRechazarSolicitud_Click(object sender, EventArgs e)
+        {
+            if (!IsSelectedRowValid())
+            {
+                MessageBox.Show("Por favor seleccione una solicitud para editar.");
+                return;
+            }
+
+            if (dgvSolicitudes.SelectedRows[0].DataBoundItem is not Solicitud solicitud)
+            {
+                return;
+            }
+            try
+            {
+                solicitud.Estado = EstadoSolicitud.Rechazada;
+                gestorSolicitudes.ActualizarSolicitud(solicitud);
+                CargarSolicitudes();
+                MessageBox.Show("Solicitud rechazada");
+            }
+            catch (Exception ex)
+            {
+                CargarSolicitudes();
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

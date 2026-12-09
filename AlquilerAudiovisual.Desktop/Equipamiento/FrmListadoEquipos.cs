@@ -34,9 +34,17 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                     stock = porCantidad.Stock.ToString();
                 }
 
-                dgvEquipos.Rows.Add(equipo.IdEquipo, equipo.TipoEquipamiento.Nombre, equipo.Marca, equipo.Modelo,
-                    equipo.Estado, equipo.Deposito.Nombre, serie, codigo, stock);
+
+                string caracteristicas = "";
+                foreach (Caracteristica caracteristica in equipo.Caracteristicas)
+                {
+                    caracteristicas += caracteristica.Nombre + ": " + caracteristica.Valor;
+                }
+
+                    dgvEquipos.Rows.Add(equipo.IdEquipo, equipo.TipoEquipamiento.Nombre, equipo.Marca, equipo.Modelo,
+                    equipo.Estado, equipo.Deposito.Nombre, serie, caracteristicas, codigo, stock);
             }
+
         }
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)

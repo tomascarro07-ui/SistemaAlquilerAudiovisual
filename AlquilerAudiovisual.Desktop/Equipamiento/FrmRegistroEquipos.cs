@@ -79,6 +79,15 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
 
             try
             {
+                List<Caracteristica> caracteristicas = new List<Caracteristica>();
+                if (!string.IsNullOrWhiteSpace(txtCaracteristica.Text) && !string.IsNullOrWhiteSpace(txtValorCaracteristica.Text))
+                {
+                    caracteristicas.Add(new Caracteristica 
+                    { 
+                        Nombre = txtCaracteristica.Text, 
+                        Valor = txtValorCaracteristica.Text 
+                    });
+                }
                 if (cbModalidad.Text == INDIVIDUAL)
                 {
                     EquipoIdentificable equipo = new EquipoIdentificable
@@ -88,7 +97,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                         txtModelo.Text,
                         txtDescripcion.Text,
                         EstadoEquipo.Disponible,
-                        new List<Caracteristica>(),
+                        caracteristicas,
                         tipo,
                         deposito,
                         txtNumeroSerie.Text,
@@ -106,7 +115,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                         txtModelo.Text,
                         txtDescripcion.Text,
                         EstadoEquipo.Disponible,
-                        new List<Caracteristica>(),
+                        caracteristicas,
                         tipo,
                         deposito,
                         (int)nudStock.Value

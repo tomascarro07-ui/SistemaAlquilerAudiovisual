@@ -167,6 +167,11 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("El equipo nuevo no se encuentra disponible");
             }
 
+            if (nuevo.TipoEquipamiento.IdTipoEquipamiento != retirado.TipoEquipamiento.IdTipoEquipamiento)
+            {
+                throw new Exception("El equipo nuevo debe ser del mismo tipo de equipamiento que el retirado");
+            }
+
             bool retiradoAsignado = false;
             foreach(SeleccionEquipo seleccion in dalEquipamiento.LeerSeleccionesEquipos(idPreparacion))
             {

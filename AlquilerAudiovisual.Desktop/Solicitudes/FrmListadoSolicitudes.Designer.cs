@@ -105,6 +105,7 @@
             btnRechazarSolicitud.TabIndex = 8;
             btnRechazarSolicitud.Text = "&Rechazar solicitud";
             btnRechazarSolicitud.UseVisualStyleBackColor = true;
+            btnRechazarSolicitud.Click += btnRechazarSolicitud_Click;
             // 
             // dgvSolicitudes
             // 

@@ -41,6 +41,7 @@
             Estado = new DataGridViewTextBoxColumn();
             Deposito = new DataGridViewTextBoxColumn();
             colSerie = new DataGridViewTextBoxColumn();
+            colCaracteristicas = new DataGridViewTextBoxColumn();
             colCodigo = new DataGridViewTextBoxColumn();
             colStock = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvEquipos).BeginInit();
@@ -77,7 +78,7 @@
             // btnAgregarEquipo
             // 
             btnAgregarEquipo.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnAgregarEquipo.Location = new Point(685, 474);
+            btnAgregarEquipo.Location = new Point(813, 474);
             btnAgregarEquipo.Name = "btnAgregarEquipo";
             btnAgregarEquipo.Size = new Size(135, 23);
             btnAgregarEquipo.TabIndex = 30;
@@ -103,13 +104,13 @@
             dgvEquipos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEquipos.BackgroundColor = SystemColors.Window;
             dgvEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEquipos.Columns.AddRange(new DataGridViewColumn[] { IdEquipo, colProducto, Marca, Modelo, Estado, Deposito, colSerie, colCodigo, colStock });
+            dgvEquipos.Columns.AddRange(new DataGridViewColumn[] { IdEquipo, colProducto, Marca, Modelo, Estado, Deposito, colSerie, colCaracteristicas, colCodigo, colStock });
             dgvEquipos.Location = new Point(44, 51);
             dgvEquipos.MultiSelect = false;
             dgvEquipos.Name = "dgvEquipos";
             dgvEquipos.ReadOnly = true;
             dgvEquipos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEquipos.Size = new Size(776, 417);
+            dgvEquipos.Size = new Size(904, 417);
             dgvEquipos.TabIndex = 26;
             // 
             // IdEquipo
@@ -160,6 +161,13 @@
             colSerie.Name = "colSerie";
             colSerie.ReadOnly = true;
             // 
+            // colCaracteristicas
+            // 
+            colCaracteristicas.DataPropertyName = "Caracteristicas";
+            colCaracteristicas.HeaderText = "Caraceristicas";
+            colCaracteristicas.Name = "colCaracteristicas";
+            colCaracteristicas.ReadOnly = true;
+            // 
             // colCodigo
             // 
             colCodigo.DataPropertyName = "CodigoInterno";
@@ -179,7 +187,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(868, 565);
+            ClientSize = new Size(960, 565);
             Controls.Add(lblVerSeparado);
             Controls.Add(cbVerTipos);
             Controls.Add(btnVolver);
@@ -210,6 +218,7 @@
         private DataGridViewTextBoxColumn Estado;
         private DataGridViewTextBoxColumn Deposito;
         private DataGridViewTextBoxColumn colSerie;
+        private DataGridViewTextBoxColumn colCaracteristicas;
         private DataGridViewTextBoxColumn colCodigo;
         private DataGridViewTextBoxColumn colStock;
     }

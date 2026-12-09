@@ -95,7 +95,7 @@ namespace AlquilerAudiovisual.Dominio
 
             if (string.IsNullOrWhiteSpace(mantenimiento.Tipo))
             {
-                throw new Exception("El tipo de matenimiento es obligatorio");
+                throw new Exception("El tipo de mantenimiento es obligatorio");
             }
 
             if(mantenimiento.Costo < 0)
@@ -151,7 +151,7 @@ namespace AlquilerAudiovisual.Dominio
 
             if(preparacion.Estado != EstadoPreparacion.EnCurso)
             {
-                throw new Exception("Solo se puede sustituir un equipo en una prepración en curso");
+                throw new Exception("Solo se puede sustituir un equipo en una preparación en curso");
             }
 
             Equipo? retirado = dalEquipamiento.ObtenerEquipoPorId(idEquipoRetirado);

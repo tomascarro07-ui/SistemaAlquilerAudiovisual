@@ -36,14 +36,22 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 gestorContrataciones.AgregarContratacion(contratacion);
                 MessageBox.Show("Contratación registrada correctamente");
 
-                if(ParentForm is FrmPrincipal principal)
+                if (ParentForm is FrmPrincipal principal)
                 {
                     principal.AbrirEnPanel(new FrmListadoSolicitudes());
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoContrataciones());
             }
         }
     }

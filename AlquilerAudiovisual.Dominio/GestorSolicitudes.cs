@@ -45,6 +45,10 @@ namespace AlquilerAudiovisual.Dominio
             }
             ValidarSolicitud(solicitud, false);
 
+            if(actual.Estado == EstadoSolicitud.Rechazada || actual.Estado == EstadoSolicitud.Cancelada)
+            {
+                throw new Exception("No se puede modificar una solicitud rechazada o cancelada");
+            }
             if(solicitud.Estado != actual.Estado)
             {
                 EstadoSolicitud desde = actual.Estado;

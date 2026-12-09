@@ -33,9 +33,6 @@
             btnVolver = new Button();
             btnAgregarTipoEquipamiento = new Button();
             dgvTipoEquipamiento = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
-            Nombre = new DataGridViewTextBoxColumn();
-            Descripcion = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvTipoEquipamiento).BeginInit();
             SuspendLayout();
             // 
@@ -85,7 +82,6 @@
             dgvTipoEquipamiento.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTipoEquipamiento.BackgroundColor = SystemColors.Window;
             dgvTipoEquipamiento.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTipoEquipamiento.Columns.AddRange(new DataGridViewColumn[] { ID, Nombre, Descripcion });
             dgvTipoEquipamiento.Location = new Point(12, 49);
             dgvTipoEquipamiento.MultiSelect = false;
             dgvTipoEquipamiento.Name = "dgvTipoEquipamiento";
@@ -93,27 +89,6 @@
             dgvTipoEquipamiento.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTipoEquipamiento.Size = new Size(776, 417);
             dgvTipoEquipamiento.TabIndex = 42;
-            // 
-            // ID
-            // 
-            ID.DataPropertyName = "IdTipoEquipamiento";
-            ID.HeaderText = "Tipo de equipamiento";
-            ID.Name = "ID";
-            ID.ReadOnly = true;
-            // 
-            // Nombre
-            // 
-            Nombre.DataPropertyName = "Nombre";
-            Nombre.HeaderText = "Nombre";
-            Nombre.Name = "Nombre";
-            Nombre.ReadOnly = true;
-            // 
-            // Descripcion
-            // 
-            Descripcion.DataPropertyName = "Descripcion";
-            Descripcion.HeaderText = "Direccion";
-            Descripcion.Name = "Descripcion";
-            Descripcion.ReadOnly = true;
             // 
             // FrmListadoTipoEquipamientos
             // 
@@ -140,8 +115,5 @@
         private Button btnVolver;
         private Button btnAgregarTipoEquipamiento;
         private DataGridView dgvTipoEquipamiento;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn Nombre;
-        private DataGridViewTextBoxColumn Descripcion;
     }
 }

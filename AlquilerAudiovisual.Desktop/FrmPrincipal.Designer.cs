@@ -38,7 +38,6 @@
             registrarSolicitudToolStripMenuItem = new ToolStripMenuItem();
             contratacionesToolStripMenuItem = new ToolStripMenuItem();
             listadoDeContratacionesToolStripMenuItem = new ToolStripMenuItem();
-            registroDePagosToolStripMenuItem = new ToolStripMenuItem();
             registroDeTarifasToolStripMenuItem = new ToolStripMenuItem();
             equipamientoToolStripMenuItem = new ToolStripMenuItem();
             listadoDeEquiposToolStripMenuItem = new ToolStripMenuItem();
@@ -48,9 +47,9 @@
             tiposDeEquipamientoToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
             cambioDeEstadoToolStripMenuItem = new ToolStripMenuItem();
-            salirToolStripMenuItem = new ToolStripMenuItem();
             reportesToolStripMenuItem = new ToolStripMenuItem();
             consultarReportesToolStripMenuItem = new ToolStripMenuItem();
+            salirToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pnlContenido).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -118,7 +117,7 @@
             // 
             // contratacionesToolStripMenuItem
             // 
-            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, registroDePagosToolStripMenuItem, registroDeTarifasToolStripMenuItem });
+            contratacionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listadoDeContratacionesToolStripMenuItem, registroDeTarifasToolStripMenuItem });
             contratacionesToolStripMenuItem.Name = "contratacionesToolStripMenuItem";
             contratacionesToolStripMenuItem.Size = new Size(99, 20);
             contratacionesToolStripMenuItem.Text = "&Contrataciones";
@@ -129,12 +128,6 @@
             listadoDeContratacionesToolStripMenuItem.Size = new Size(209, 22);
             listadoDeContratacionesToolStripMenuItem.Text = "&Listado de contrataciones";
             listadoDeContratacionesToolStripMenuItem.Click += listadoDeContratacionesToolStripMenuItem_Click;
-            // 
-            // registroDePagosToolStripMenuItem
-            // 
-            registroDePagosToolStripMenuItem.Name = "registroDePagosToolStripMenuItem";
-            registroDePagosToolStripMenuItem.Size = new Size(209, 22);
-            registroDePagosToolStripMenuItem.Text = "&Registro de pagos";
             // 
             // registroDeTarifasToolStripMenuItem
             // 
@@ -195,12 +188,6 @@
             cambioDeEstadoToolStripMenuItem.Text = "&Cambio de estado";
             cambioDeEstadoToolStripMenuItem.Click += cambioDeEstadoToolStripMenuItem_Click;
             // 
-            // salirToolStripMenuItem
-            // 
-            salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(41, 20);
-            salirToolStripMenuItem.Text = "&Salir";
-            // 
             // reportesToolStripMenuItem
             // 
             reportesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { consultarReportesToolStripMenuItem });
@@ -214,6 +201,13 @@
             consultarReportesToolStripMenuItem.Size = new Size(180, 22);
             consultarReportesToolStripMenuItem.Text = "&Consultar reportes";
             consultarReportesToolStripMenuItem.Click += consultarReportesToolStripMenuItem_Click_1;
+            // 
+            // salirToolStripMenuItem
+            // 
+            salirToolStripMenuItem.Name = "salirToolStripMenuItem";
+            salirToolStripMenuItem.Size = new Size(41, 20);
+            salirToolStripMenuItem.Text = "&Salir";
+            salirToolStripMenuItem.Click += salirToolStripMenuItem_Click;
             // 
             // FrmPrincipal
             // 
@@ -245,7 +239,6 @@
         private ToolStripMenuItem contratacionesToolStripMenuItem;
         private ToolStripMenuItem listadoDeContratacionesToolStripMenuItem;
         private ToolStripMenuItem preparaciónDeEquipamientoToolStripMenuItem;
-        private ToolStripMenuItem registroDePagosToolStripMenuItem;
         private ToolStripMenuItem equipamientoToolStripMenuItem;
         private ToolStripMenuItem listadoDeEquiposToolStripMenuItem;
         private ToolStripMenuItem registrarEquipoToolStripMenuItem;

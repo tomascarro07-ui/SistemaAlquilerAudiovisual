@@ -164,7 +164,7 @@
             // colCaracteristicas
             // 
             colCaracteristicas.DataPropertyName = "Caracteristicas";
-            colCaracteristicas.HeaderText = "Caraceristicas";
+            colCaracteristicas.HeaderText = "Caracteristicas";
             colCaracteristicas.Name = "colCaracteristicas";
             colCaracteristicas.ReadOnly = true;
             // 

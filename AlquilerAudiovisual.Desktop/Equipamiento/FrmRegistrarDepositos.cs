@@ -23,7 +23,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 Deposito deposito = new Deposito
                 {
                     Nombre = txtNombre.Text,
-                    Direccion = txtNombre.Text
+                    Direccion = txtDireccion.Text
                 };
                 gestorEquipamiento.AgregarDeposito(deposito);
                 MessageBox.Show("Deposito registrado satisfactoriamente");

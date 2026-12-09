@@ -53,7 +53,7 @@
             // 
             // lblCliente
             // 
-            lblCliente.Anchor = AnchorStyles.None; // CAMBIO
+            lblCliente.Anchor = AnchorStyles.None;
             lblCliente.AutoSize = true;
             lblCliente.Location = new Point(158, 37);
             lblCliente.Name = "lblCliente";
@@ -63,7 +63,7 @@
             // 
             // txtCliente
             // 
-            txtCliente.Anchor = AnchorStyles.None; // CAMBIO
+            txtCliente.Anchor = AnchorStyles.None;
             txtCliente.Location = new Point(158, 55);
             txtCliente.Name = "txtCliente";
             txtCliente.Size = new Size(216, 23);
@@ -71,7 +71,7 @@
             // 
             // lblTipoEvento
             // 
-            lblTipoEvento.Anchor = AnchorStyles.None; // CAMBIO
+            lblTipoEvento.Anchor = AnchorStyles.None;
             lblTipoEvento.AutoSize = true;
             lblTipoEvento.Location = new Point(419, 37);
             lblTipoEvento.Name = "lblTipoEvento";
@@ -81,7 +81,7 @@
             // 
             // lblUbicacion
             // 
-            lblUbicacion.Anchor = AnchorStyles.None; // CAMBIO
+            lblUbicacion.Anchor = AnchorStyles.None;
             lblUbicacion.AutoSize = true;
             lblUbicacion.Location = new Point(158, 224);
             lblUbicacion.Name = "lblUbicacion";
@@ -91,7 +91,7 @@
             // 
             // lblFechaInicio
             // 
-            lblFechaInicio.Anchor = AnchorStyles.None; // CAMBIO
+            lblFechaInicio.Anchor = AnchorStyles.None;
             lblFechaInicio.AutoSize = true;
             lblFechaInicio.Location = new Point(158, 98);
             lblFechaInicio.Name = "lblFechaInicio";
@@ -101,7 +101,7 @@
             // 
             // lblFechaFin
             // 
-            lblFechaFin.Anchor = AnchorStyles.None; // CAMBIO
+            lblFechaFin.Anchor = AnchorStyles.None;
             lblFechaFin.AutoSize = true;
             lblFechaFin.Location = new Point(419, 98);
             lblFechaFin.Name = "lblFechaFin";
@@ -111,7 +111,7 @@
             // 
             // txtTipoEvento
             // 
-            txtTipoEvento.Anchor = AnchorStyles.None; // CAMBIO
+            txtTipoEvento.Anchor = AnchorStyles.None;
             txtTipoEvento.Location = new Point(419, 55);
             txtTipoEvento.Name = "txtTipoEvento";
             txtTipoEvento.Size = new Size(216, 23);
@@ -119,7 +119,7 @@
             // 
             // txtUbicacion
             // 
-            txtUbicacion.Anchor = AnchorStyles.None; // CAMBIO
+            txtUbicacion.Anchor = AnchorStyles.None;
             txtUbicacion.Location = new Point(158, 242);
             txtUbicacion.Name = "txtUbicacion";
             txtUbicacion.Size = new Size(477, 23);
@@ -127,7 +127,7 @@
             // 
             // txtFechaInicioEvento
             // 
-            txtFechaInicioEvento.Anchor = AnchorStyles.None; // CAMBIO
+            txtFechaInicioEvento.Anchor = AnchorStyles.None;
             txtFechaInicioEvento.Location = new Point(158, 116);
             txtFechaInicioEvento.Name = "txtFechaInicioEvento";
             txtFechaInicioEvento.Size = new Size(216, 23);
@@ -135,7 +135,7 @@
             // 
             // txtFechaFinEvento
             // 
-            txtFechaFinEvento.Anchor = AnchorStyles.None; // CAMBIO
+            txtFechaFinEvento.Anchor = AnchorStyles.None;
             txtFechaFinEvento.Location = new Point(419, 116);
             txtFechaFinEvento.Name = "txtFechaFinEvento";
             txtFechaFinEvento.Size = new Size(216, 23);
@@ -143,7 +143,7 @@
             // 
             // lblFechaInicioAlquiler
             // 
-            lblFechaInicioAlquiler.Anchor = AnchorStyles.None; // CAMBIO
+            lblFechaInicioAlquiler.Anchor = AnchorStyles.None;
             lblFechaInicioAlquiler.AutoSize = true;
             lblFechaInicioAlquiler.Location = new Point(158, 283);
             lblFechaInicioAlquiler.Name = "lblFechaInicioAlquiler";
@@ -152,7 +152,7 @@
             // 
             // txtHoraFinEvento
             // 
-            txtHoraFinEvento.Anchor = AnchorStyles.None; // CAMBIO
+            txtHoraFinEvento.Anchor = AnchorStyles.None;
             txtHoraFinEvento.Location = new Point(419, 177);
             txtHoraFinEvento.Name = "txtHoraFinEvento";
             txtHoraFinEvento.Size = new Size(216, 23);
@@ -160,7 +160,7 @@
             // 
             // txtHoraInicioEvento
             // 
-            txtHoraInicioEvento.Anchor = AnchorStyles.None; // CAMBIO
+            txtHoraInicioEvento.Anchor = AnchorStyles.None;
             txtHoraInicioEvento.Location = new Point(158, 177);
             txtHoraInicioEvento.Name = "txtHoraInicioEvento";
             txtHoraInicioEvento.Size = new Size(216, 23);
@@ -168,7 +168,7 @@
             // 
             // lblHoraFinEvento
             // 
-            lblHoraFinEvento.Anchor = AnchorStyles.None; // CAMBIO
+            lblHoraFinEvento.Anchor = AnchorStyles.None;
             lblHoraFinEvento.AutoSize = true;
             lblHoraFinEvento.Location = new Point(419, 159);
             lblHoraFinEvento.Name = "lblHoraFinEvento";
@@ -178,7 +178,7 @@
             // 
             // lblHoraInicioEvento
             // 
-            lblHoraInicioEvento.Anchor = AnchorStyles.None; // CAMBIO
+            lblHoraInicioEvento.Anchor = AnchorStyles.None;
             lblHoraInicioEvento.AutoSize = true;
             lblHoraInicioEvento.Location = new Point(158, 159);
             lblHoraInicioEvento.Name = "lblHoraInicioEvento";
@@ -188,7 +188,7 @@
             // 
             // dtpFechaInicioAlquiler
             // 
-            dtpFechaInicioAlquiler.Anchor = AnchorStyles.None; // CAMBIO
+            dtpFechaInicioAlquiler.Anchor = AnchorStyles.None;
             dtpFechaInicioAlquiler.Format = DateTimePickerFormat.Short;
             dtpFechaInicioAlquiler.Location = new Point(158, 314);
             dtpFechaInicioAlquiler.Name = "dtpFechaInicioAlquiler";
@@ -197,7 +197,7 @@
             // 
             // dtpFechaFinAlquiler
             // 
-            dtpFechaFinAlquiler.Anchor = AnchorStyles.None; // CAMBIO
+            dtpFechaFinAlquiler.Anchor = AnchorStyles.None;
             dtpFechaFinAlquiler.Format = DateTimePickerFormat.Short;
             dtpFechaFinAlquiler.Location = new Point(419, 314);
             dtpFechaFinAlquiler.Name = "dtpFechaFinAlquiler";
@@ -206,7 +206,7 @@
             // 
             // lblFechaInicAlquiler
             // 
-            lblFechaInicAlquiler.Anchor = AnchorStyles.None; // CAMBIO
+            lblFechaInicAlquiler.Anchor = AnchorStyles.None;
             lblFechaInicAlquiler.AutoSize = true;
             lblFechaInicAlquiler.Location = new Point(158, 296);
             lblFechaInicAlquiler.Name = "lblFechaInicAlquiler";
@@ -216,7 +216,7 @@
             // 
             // lblFechaFinAlquiler
             // 
-            lblFechaFinAlquiler.Anchor = AnchorStyles.None; // CAMBIO
+            lblFechaFinAlquiler.Anchor = AnchorStyles.None;
             lblFechaFinAlquiler.AutoSize = true;
             lblFechaFinAlquiler.Location = new Point(419, 296);
             lblFechaFinAlquiler.Name = "lblFechaFinAlquiler";
@@ -226,7 +226,7 @@
             // 
             // btnConfirmarContratacion
             // 
-            btnConfirmarContratacion.Anchor = AnchorStyles.None; // CAMBIO
+            btnConfirmarContratacion.Anchor = AnchorStyles.None;
             btnConfirmarContratacion.Location = new Point(419, 398);
             btnConfirmarContratacion.Name = "btnConfirmarContratacion";
             btnConfirmarContratacion.Size = new Size(150, 23);
@@ -237,13 +237,14 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Anchor = AnchorStyles.None; // CAMBIO
+            btnCancelar.Anchor = AnchorStyles.None;
             btnCancelar.Location = new Point(224, 398);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(150, 23);
             btnCancelar.TabIndex = 20;
             btnCancelar.Text = "&Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // FrmRegistroContrataciones
             // 

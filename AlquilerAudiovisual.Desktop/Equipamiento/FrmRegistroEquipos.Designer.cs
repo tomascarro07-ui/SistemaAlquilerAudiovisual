@@ -113,7 +113,7 @@
             // btnGuardar
             // 
             btnGuardar.Anchor = AnchorStyles.None;
-            btnGuardar.Location = new Point(596, 522);
+            btnGuardar.Location = new Point(397, 499);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(117, 23);
             btnGuardar.TabIndex = 24;
@@ -124,7 +124,7 @@
             // btnCancelar
             // 
             btnCancelar.Anchor = AnchorStyles.None;
-            btnCancelar.Location = new Point(460, 522);
+            btnCancelar.Location = new Point(255, 499);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(117, 23);
             btnCancelar.TabIndex = 25;
@@ -246,7 +246,7 @@
             // lblValorCaracteristica
             // 
             lblValorCaracteristica.AutoSize = true;
-            lblValorCaracteristica.Location = new Point(460, 385);
+            lblValorCaracteristica.Location = new Point(397, 385);
             lblValorCaracteristica.Name = "lblValorCaracteristica";
             lblValorCaracteristica.Size = new Size(36, 15);
             lblValorCaracteristica.TabIndex = 41;
@@ -255,17 +255,15 @@
             // txtCaracteristica
             // 
             txtCaracteristica.Location = new Point(185, 403);
-            txtCaracteristica.Multiline = true;
             txtCaracteristica.Name = "txtCaracteristica";
-            txtCaracteristica.Size = new Size(204, 63);
+            txtCaracteristica.Size = new Size(187, 23);
             txtCaracteristica.TabIndex = 42;
             // 
             // txtValorCaracteristica
             // 
-            txtValorCaracteristica.Location = new Point(460, 403);
-            txtValorCaracteristica.Multiline = true;
+            txtValorCaracteristica.Location = new Point(397, 403);
             txtValorCaracteristica.Name = "txtValorCaracteristica";
-            txtValorCaracteristica.Size = new Size(204, 63);
+            txtValorCaracteristica.Size = new Size(204, 23);
             txtValorCaracteristica.TabIndex = 43;
             // 
             // FrmRegistroEquipos

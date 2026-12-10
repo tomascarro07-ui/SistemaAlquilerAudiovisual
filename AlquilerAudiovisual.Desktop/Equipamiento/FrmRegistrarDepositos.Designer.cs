@@ -34,77 +34,124 @@
             txtDireccion = new TextBox();
             btnGuardar = new Button();
             btnCancelar = new Button();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            pnlTarjeta = new Panel();
+            pnlEncabezado.SuspendLayout();
+            pnlTarjeta.SuspendLayout();
             SuspendLayout();
             // 
             // lblNombre
             // 
-            lblNombre.Anchor = AnchorStyles.None;
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(195, 103);
+            lblNombre.Location = new Point(30, 30);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(122, 15);
-            lblNombre.TabIndex = 26;
+            lblNombre.TabIndex = 0;
             lblNombre.Text = "Nombre del deposito:";
+            lblNombre.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtNombre
             // 
-            txtNombre.Anchor = AnchorStyles.None;
-            txtNombre.Location = new Point(195, 121);
+            txtNombre.Location = new Point(30, 50);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(410, 23);
-            txtNombre.TabIndex = 27;
+            txtNombre.Size = new Size(460, 23);
+            txtNombre.TabIndex = 1;
             // 
             // lblDireccion
             // 
-            lblDireccion.Anchor = AnchorStyles.None;
             lblDireccion.AutoSize = true;
-            lblDireccion.Location = new Point(195, 163);
+            lblDireccion.Location = new Point(30, 87);
             lblDireccion.Name = "lblDireccion";
             lblDireccion.Size = new Size(128, 15);
-            lblDireccion.TabIndex = 28;
+            lblDireccion.TabIndex = 2;
             lblDireccion.Text = "Dirección del deposito:";
+            lblDireccion.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtDireccion
             // 
-            txtDireccion.Anchor = AnchorStyles.None;
-            txtDireccion.Location = new Point(195, 181);
+            txtDireccion.Location = new Point(30, 107);
             txtDireccion.Name = "txtDireccion";
-            txtDireccion.Size = new Size(410, 23);
-            txtDireccion.TabIndex = 29;
+            txtDireccion.Size = new Size(460, 23);
+            txtDireccion.TabIndex = 3;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(423, 324);
+            btnGuardar.Location = new Point(390, 148);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(104, 23);
-            btnGuardar.TabIndex = 30;
+            btnGuardar.Size = new Size(100, 32);
+            btnGuardar.TabIndex = 4;
             btnGuardar.Text = "&Guardar";
-            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click_1;
+            btnGuardar.BackColor = Color.FromArgb(28, 100, 175);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.Cursor = Cursors.Hand;
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(259, 324);
+            btnCancelar.Location = new Point(280, 148);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(104, 23);
-            btnCancelar.TabIndex = 31;
+            btnCancelar.Size = new Size(100, 32);
+            btnCancelar.TabIndex = 5;
             btnCancelar.Text = "&Cancelar";
-            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.BackColor = Color.FromArgb(226, 231, 238);
+            btnCancelar.ForeColor = Color.FromArgb(40, 50, 70);
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.Cursor = Cursors.Hand;
+            // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1008, 56);
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlEncabezado.TabIndex = 1;
+            pnlEncabezado.Controls.Add(lblTitulo);
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(24, 14);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(208, 25);
+            lblTitulo.Text = "Registrar depósito";
+            lblTitulo.TabIndex = 0;
+            // 
+            // pnlTarjeta
+            // 
+            pnlTarjeta.BackColor = Color.FromArgb(255, 255, 255);
+            pnlTarjeta.Name = "pnlTarjeta";
+            pnlTarjeta.Size = new Size(520, 210);
+            pnlTarjeta.Location = new Point(244, 80);
+            pnlTarjeta.Anchor = AnchorStyles.None;
+            pnlTarjeta.TabIndex = 0;
+            pnlTarjeta.Controls.Add(btnCancelar);
+            pnlTarjeta.Controls.Add(btnGuardar);
+            pnlTarjeta.Controls.Add(txtDireccion);
+            pnlTarjeta.Controls.Add(lblDireccion);
+            pnlTarjeta.Controls.Add(txtNombre);
+            pnlTarjeta.Controls.Add(lblNombre);
             // 
             // FrmRegistrarDepositos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 450);
-            Controls.Add(btnCancelar);
-            Controls.Add(btnGuardar);
-            Controls.Add(txtDireccion);
-            Controls.Add(lblDireccion);
-            Controls.Add(txtNombre);
-            Controls.Add(lblNombre);
+            BackColor = Color.FromArgb(243, 245, 249);
+            ClientSize = new Size(1008, 622);
+            Controls.Add(pnlTarjeta);
+            Controls.Add(pnlEncabezado);
             Name = "FrmRegistrarDepositos";
-            Text = "FrmRegistrarDepositos";
+            Text = "Registrar depósito";
+            pnlEncabezado.ResumeLayout(false);
+            pnlTarjeta.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -117,5 +164,8 @@
         private TextBox txtDireccion;
         private Button btnGuardar;
         private Button btnCancelar;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private Panel pnlTarjeta;
     }
 }

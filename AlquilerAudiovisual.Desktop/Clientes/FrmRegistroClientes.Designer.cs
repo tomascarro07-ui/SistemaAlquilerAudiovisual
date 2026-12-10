@@ -42,162 +42,203 @@
             btnCancelar = new Button();
             cbTipoCliente = new ComboBox();
             lblTipoCliente = new Label();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            pnlTarjeta = new Panel();
+            pnlEncabezado.SuspendLayout();
+            pnlTarjeta.SuspendLayout();
             SuspendLayout();
             // 
             // lblNombre
             // 
-            lblNombre.Anchor = AnchorStyles.None; // CAMBIO
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(190, 24);
+            lblNombre.Location = new Point(30, 30);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(54, 15);
             lblNombre.TabIndex = 0;
             lblNombre.Text = "Nombre:";
+            lblNombre.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtNombre
             // 
-            txtNombre.Anchor = AnchorStyles.None; // CAMBIO
-            txtNombre.Location = new Point(190, 42);
+            txtNombre.Location = new Point(30, 50);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(410, 23);
+            txtNombre.Size = new Size(640, 23);
             txtNombre.TabIndex = 1;
             // 
             // txtDocumento
             // 
-            txtDocumento.Anchor = AnchorStyles.None; // CAMBIO
-            txtDocumento.Location = new Point(190, 102);
+            txtDocumento.Location = new Point(30, 107);
             txtDocumento.Name = "txtDocumento";
-            txtDocumento.Size = new Size(410, 23);
+            txtDocumento.Size = new Size(310, 23);
             txtDocumento.TabIndex = 3;
             // 
             // lblDocumento
             // 
-            lblDocumento.Anchor = AnchorStyles.None; // CAMBIO
             lblDocumento.AutoSize = true;
-            lblDocumento.Location = new Point(190, 84);
+            lblDocumento.Location = new Point(30, 87);
             lblDocumento.Name = "lblDocumento";
             lblDocumento.Size = new Size(73, 15);
             lblDocumento.TabIndex = 2;
             lblDocumento.Text = "Documento:";
+            lblDocumento.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtTelefono
             // 
-            txtTelefono.Anchor = AnchorStyles.None; // CAMBIO
-            txtTelefono.Location = new Point(190, 166);
+            txtTelefono.Location = new Point(30, 164);
             txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(410, 23);
-            txtTelefono.TabIndex = 5;
+            txtTelefono.Size = new Size(310, 23);
+            txtTelefono.TabIndex = 7;
             // 
             // lblTelefono
             // 
-            lblTelefono.Anchor = AnchorStyles.None; // CAMBIO
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(188, 148);
+            lblTelefono.Location = new Point(30, 144);
             lblTelefono.Name = "lblTelefono";
             lblTelefono.Size = new Size(56, 15);
-            lblTelefono.TabIndex = 4;
+            lblTelefono.TabIndex = 6;
             lblTelefono.Text = "Telefono:";
+            lblTelefono.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtCorreo
             // 
-            txtCorreo.Anchor = AnchorStyles.None; // CAMBIO
-            txtCorreo.Location = new Point(190, 224);
+            txtCorreo.Location = new Point(360, 164);
             txtCorreo.Name = "txtCorreo";
-            txtCorreo.Size = new Size(410, 23);
-            txtCorreo.TabIndex = 7;
+            txtCorreo.Size = new Size(310, 23);
+            txtCorreo.TabIndex = 9;
             // 
             // lblCorreo
             // 
-            lblCorreo.Anchor = AnchorStyles.None; // CAMBIO
             lblCorreo.AutoSize = true;
-            lblCorreo.Location = new Point(188, 206);
+            lblCorreo.Location = new Point(360, 144);
             lblCorreo.Name = "lblCorreo";
             lblCorreo.Size = new Size(46, 15);
-            lblCorreo.TabIndex = 6;
+            lblCorreo.TabIndex = 8;
             lblCorreo.Text = "Correo:";
+            lblCorreo.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtDireccion
             // 
-            txtDireccion.Anchor = AnchorStyles.None; // CAMBIO
-            txtDireccion.Location = new Point(190, 289);
+            txtDireccion.Location = new Point(30, 221);
             txtDireccion.Name = "txtDireccion";
-            txtDireccion.Size = new Size(410, 23);
-            txtDireccion.TabIndex = 9;
+            txtDireccion.Size = new Size(640, 23);
+            txtDireccion.TabIndex = 11;
             // 
             // lblDireccion
             // 
-            lblDireccion.Anchor = AnchorStyles.None; // CAMBIO
             lblDireccion.AutoSize = true;
-            lblDireccion.Location = new Point(188, 271);
+            lblDireccion.Location = new Point(30, 201);
             lblDireccion.Name = "lblDireccion";
             lblDireccion.Size = new Size(60, 15);
-            lblDireccion.TabIndex = 8;
+            lblDireccion.TabIndex = 10;
             lblDireccion.Text = "Direccion:";
+            lblDireccion.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // btnGuardar
             // 
-            btnGuardar.Anchor = AnchorStyles.None; // CAMBIO
-            btnGuardar.Location = new Point(596, 398);
+            btnGuardar.Location = new Point(570, 262);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(117, 23);
-            btnGuardar.TabIndex = 10;
+            btnGuardar.Size = new Size(100, 32);
+            btnGuardar.TabIndex = 12;
             btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click;
+            btnGuardar.BackColor = Color.FromArgb(28, 100, 175);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.Cursor = Cursors.Hand;
             // 
             // btnCancelar
             // 
-            btnCancelar.Anchor = AnchorStyles.None; // CAMBIO
-            btnCancelar.Location = new Point(460, 398);
+            btnCancelar.Location = new Point(460, 262);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(117, 23);
-            btnCancelar.TabIndex = 11;
+            btnCancelar.Size = new Size(100, 32);
+            btnCancelar.TabIndex = 13;
             btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
+            btnCancelar.BackColor = Color.FromArgb(226, 231, 238);
+            btnCancelar.ForeColor = Color.FromArgb(40, 50, 70);
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.Cursor = Cursors.Hand;
             // 
             // cbTipoCliente
             // 
-            cbTipoCliente.Anchor = AnchorStyles.None; // CAMBIO
             cbTipoCliente.FormattingEnabled = true;
-            cbTipoCliente.Location = new Point(190, 347);
+            cbTipoCliente.Location = new Point(360, 107);
             cbTipoCliente.Name = "cbTipoCliente";
-            cbTipoCliente.Size = new Size(121, 23);
-            cbTipoCliente.TabIndex = 12;
+            cbTipoCliente.Size = new Size(310, 23);
+            cbTipoCliente.TabIndex = 5;
             cbTipoCliente.SelectedIndexChanged += cbTipoCliente_SelectedIndexChanged;
             // 
             // lblTipoCliente
             // 
-            lblTipoCliente.Anchor = AnchorStyles.None; // CAMBIO
             lblTipoCliente.AutoSize = true;
-            lblTipoCliente.Location = new Point(188, 327);
+            lblTipoCliente.Location = new Point(360, 87);
             lblTipoCliente.Name = "lblTipoCliente";
             lblTipoCliente.Size = new Size(90, 15);
-            lblTipoCliente.TabIndex = 13;
+            lblTipoCliente.TabIndex = 4;
             lblTipoCliente.Text = "Tipo de Cliente:";
+            lblTipoCliente.ForeColor = Color.FromArgb(70, 80, 98);
+            // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1008, 56);
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlEncabezado.TabIndex = 1;
+            pnlEncabezado.Controls.Add(lblTitulo);
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(24, 14);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(197, 25);
+            lblTitulo.Text = "Registrar cliente";
+            lblTitulo.TabIndex = 0;
+            // 
+            // pnlTarjeta
+            // 
+            pnlTarjeta.BackColor = Color.FromArgb(255, 255, 255);
+            pnlTarjeta.Name = "pnlTarjeta";
+            pnlTarjeta.Size = new Size(700, 324);
+            pnlTarjeta.Location = new Point(154, 80);
+            pnlTarjeta.Anchor = AnchorStyles.None;
+            pnlTarjeta.TabIndex = 0;
+            pnlTarjeta.Controls.Add(btnCancelar);
+            pnlTarjeta.Controls.Add(btnGuardar);
+            pnlTarjeta.Controls.Add(txtDireccion);
+            pnlTarjeta.Controls.Add(lblDireccion);
+            pnlTarjeta.Controls.Add(txtCorreo);
+            pnlTarjeta.Controls.Add(lblCorreo);
+            pnlTarjeta.Controls.Add(txtTelefono);
+            pnlTarjeta.Controls.Add(lblTelefono);
+            pnlTarjeta.Controls.Add(cbTipoCliente);
+            pnlTarjeta.Controls.Add(lblTipoCliente);
+            pnlTarjeta.Controls.Add(txtDocumento);
+            pnlTarjeta.Controls.Add(lblDocumento);
+            pnlTarjeta.Controls.Add(txtNombre);
+            pnlTarjeta.Controls.Add(lblNombre);
             // 
             // FrmRegistroClientes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 450);
-            Controls.Add(lblTipoCliente);
-            Controls.Add(cbTipoCliente);
-            Controls.Add(btnCancelar);
-            Controls.Add(btnGuardar);
-            Controls.Add(txtDireccion);
-            Controls.Add(lblDireccion);
-            Controls.Add(txtCorreo);
-            Controls.Add(lblCorreo);
-            Controls.Add(txtTelefono);
-            Controls.Add(lblTelefono);
-            Controls.Add(txtDocumento);
-            Controls.Add(lblDocumento);
-            Controls.Add(txtNombre);
-            Controls.Add(lblNombre);
+            BackColor = Color.FromArgb(243, 245, 249);
+            ClientSize = new Size(1008, 622);
+            Controls.Add(pnlTarjeta);
+            Controls.Add(pnlEncabezado);
             Name = "FrmRegistroClientes";
-            Text = "FrmRegistroClientes";
+            Text = "Registrar cliente";
+            pnlEncabezado.ResumeLayout(false);
+            pnlTarjeta.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -218,5 +259,8 @@
         private Button btnCancelar;
         private ComboBox cbTipoCliente;
         private Label lblTipoCliente;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private Panel pnlTarjeta;
     }
 }

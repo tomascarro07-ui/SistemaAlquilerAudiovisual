@@ -38,119 +38,166 @@
             lblModelo = new Label();
             txtMarca = new TextBox();
             lblMarca = new Label();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            pnlTarjeta = new Panel();
             ((System.ComponentModel.ISupportInitialize)nudStock).BeginInit();
+            pnlEncabezado.SuspendLayout();
+            pnlTarjeta.SuspendLayout();
             SuspendLayout();
             // 
             // btnCancelar
             // 
-            btnCancelar.Anchor = AnchorStyles.None;
-            btnCancelar.Location = new Point(410, 401);
+            btnCancelar.Location = new Point(460, 148);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(117, 23);
-            btnCancelar.TabIndex = 47;
+            btnCancelar.Size = new Size(100, 32);
+            btnCancelar.TabIndex = 9;
             btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.BackColor = Color.FromArgb(226, 231, 238);
+            btnCancelar.ForeColor = Color.FromArgb(40, 50, 70);
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.Cursor = Cursors.Hand;
             // 
             // btnGuardar
             // 
-            btnGuardar.Anchor = AnchorStyles.None;
-            btnGuardar.Location = new Point(546, 401);
+            btnGuardar.Location = new Point(570, 148);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(117, 23);
-            btnGuardar.TabIndex = 46;
+            btnGuardar.Size = new Size(100, 32);
+            btnGuardar.TabIndex = 8;
             btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click;
+            btnGuardar.BackColor = Color.FromArgb(28, 100, 175);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.Cursor = Cursors.Hand;
             // 
             // nudStock
             // 
-            nudStock.Location = new Point(288, 238);
+            nudStock.Location = new Point(360, 107);
             nudStock.Name = "nudStock";
-            nudStock.Size = new Size(121, 23);
-            nudStock.TabIndex = 61;
+            nudStock.Size = new Size(310, 23);
+            nudStock.TabIndex = 7;
             nudStock.TextAlign = HorizontalAlignment.Right;
             // 
             // lblStock
             // 
             lblStock.AutoSize = true;
-            lblStock.Location = new Point(288, 219);
+            lblStock.Location = new Point(360, 87);
             lblStock.Name = "lblStock";
             lblStock.Size = new Size(39, 15);
-            lblStock.TabIndex = 60;
+            lblStock.TabIndex = 6;
             lblStock.Text = "Stock:";
+            lblStock.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblDeposito
             // 
             lblDeposito.AutoSize = true;
-            lblDeposito.Location = new Point(140, 152);
+            lblDeposito.Location = new Point(30, 87);
             lblDeposito.Name = "lblDeposito";
             lblDeposito.Size = new Size(57, 15);
-            lblDeposito.TabIndex = 59;
+            lblDeposito.TabIndex = 4;
             lblDeposito.Text = "Deposito:";
+            lblDeposito.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // cbDeposito
             // 
             cbDeposito.FormattingEnabled = true;
-            cbDeposito.Location = new Point(140, 170);
+            cbDeposito.Location = new Point(30, 107);
             cbDeposito.Name = "cbDeposito";
-            cbDeposito.Size = new Size(410, 23);
-            cbDeposito.TabIndex = 58;
+            cbDeposito.Size = new Size(310, 23);
+            cbDeposito.TabIndex = 5;
             // 
             // txtModelo
             // 
-            txtModelo.Anchor = AnchorStyles.None;
-            txtModelo.Location = new Point(140, 105);
+            txtModelo.Location = new Point(360, 50);
             txtModelo.Name = "txtModelo";
-            txtModelo.Size = new Size(410, 23);
-            txtModelo.TabIndex = 51;
+            txtModelo.Size = new Size(310, 23);
+            txtModelo.TabIndex = 3;
             // 
             // lblModelo
             // 
-            lblModelo.Anchor = AnchorStyles.None;
             lblModelo.AutoSize = true;
-            lblModelo.Location = new Point(140, 87);
+            lblModelo.Location = new Point(360, 30);
             lblModelo.Name = "lblModelo";
             lblModelo.Size = new Size(51, 15);
-            lblModelo.TabIndex = 50;
+            lblModelo.TabIndex = 2;
             lblModelo.Text = "Modelo:";
+            lblModelo.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtMarca
             // 
-            txtMarca.Anchor = AnchorStyles.None;
-            txtMarca.Location = new Point(140, 45);
+            txtMarca.Location = new Point(30, 50);
             txtMarca.Name = "txtMarca";
-            txtMarca.Size = new Size(410, 23);
-            txtMarca.TabIndex = 49;
+            txtMarca.Size = new Size(310, 23);
+            txtMarca.TabIndex = 1;
             // 
             // lblMarca
             // 
-            lblMarca.Anchor = AnchorStyles.None;
             lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(140, 27);
+            lblMarca.Location = new Point(30, 30);
             lblMarca.Name = "lblMarca";
             lblMarca.Size = new Size(43, 15);
-            lblMarca.TabIndex = 48;
+            lblMarca.TabIndex = 0;
             lblMarca.Text = "Marca:";
+            lblMarca.ForeColor = Color.FromArgb(70, 80, 98);
+            // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1008, 56);
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlEncabezado.TabIndex = 1;
+            pnlEncabezado.Controls.Add(lblTitulo);
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(24, 14);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(263, 25);
+            lblTitulo.Text = "Editar datos del equipo";
+            lblTitulo.TabIndex = 0;
+            // 
+            // pnlTarjeta
+            // 
+            pnlTarjeta.BackColor = Color.FromArgb(255, 255, 255);
+            pnlTarjeta.Name = "pnlTarjeta";
+            pnlTarjeta.Size = new Size(700, 210);
+            pnlTarjeta.Location = new Point(154, 80);
+            pnlTarjeta.Anchor = AnchorStyles.None;
+            pnlTarjeta.TabIndex = 0;
+            pnlTarjeta.Controls.Add(btnCancelar);
+            pnlTarjeta.Controls.Add(btnGuardar);
+            pnlTarjeta.Controls.Add(nudStock);
+            pnlTarjeta.Controls.Add(lblStock);
+            pnlTarjeta.Controls.Add(cbDeposito);
+            pnlTarjeta.Controls.Add(lblDeposito);
+            pnlTarjeta.Controls.Add(txtModelo);
+            pnlTarjeta.Controls.Add(lblModelo);
+            pnlTarjeta.Controls.Add(txtMarca);
+            pnlTarjeta.Controls.Add(lblMarca);
             // 
             // FrmActualizarEquipamientos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 450);
-            Controls.Add(nudStock);
-            Controls.Add(lblStock);
-            Controls.Add(lblDeposito);
-            Controls.Add(cbDeposito);
-            Controls.Add(txtModelo);
-            Controls.Add(lblModelo);
-            Controls.Add(txtMarca);
-            Controls.Add(lblMarca);
-            Controls.Add(btnCancelar);
-            Controls.Add(btnGuardar);
+            BackColor = Color.FromArgb(243, 245, 249);
+            ClientSize = new Size(1008, 622);
+            Controls.Add(pnlTarjeta);
+            Controls.Add(pnlEncabezado);
             Name = "FrmActualizarEquipamientos";
-            Text = "FrmActualizarEquipamientos";
+            Text = "Editar datos del equipo";
             ((System.ComponentModel.ISupportInitialize)nudStock).EndInit();
+            pnlEncabezado.ResumeLayout(false);
+            pnlTarjeta.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -166,5 +213,8 @@
         private Label lblModelo;
         private TextBox txtMarca;
         private Label lblMarca;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private Panel pnlTarjeta;
     }
 }

@@ -54,12 +54,18 @@
             colPrecio = new DataGridViewTextBoxColumn();
             colDesde = new DataGridViewTextBoxColumn();
             colHasta = new DataGridViewTextBoxColumn();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            DataGridViewCellStyle estiloEncabezado1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloFilas1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloAlternas1 = new DataGridViewCellStyle();
             ((System.ComponentModel.ISupportInitialize)nudPrecio).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTarifas).BeginInit();
             tlpPrincipal.SuspendLayout();
             tlpDatos.SuspendLayout();
             flpBotones.SuspendLayout();
             tlpLista.SuspendLayout();
+            pnlEncabezado.SuspendLayout();
             SuspendLayout();
             // 
             // tlpPrincipal
@@ -72,7 +78,7 @@
             tlpPrincipal.Dock = DockStyle.Fill;
             tlpPrincipal.Location = new Point(0, 0);
             tlpPrincipal.Name = "tlpPrincipal";
-            tlpPrincipal.Padding = new Padding(30, 20, 30, 20);
+            tlpPrincipal.Padding = new Padding(24, 16, 24, 16);
             tlpPrincipal.RowCount = 3;
             tlpPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
             tlpPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 45F));
@@ -108,6 +114,8 @@
             tlpDatos.RowStyles.Add(new RowStyle(SizeType.Percent, 33.34F));
             tlpDatos.Size = new Size(934, 114);
             tlpDatos.TabIndex = 0;
+            tlpDatos.BackColor = Color.White;
+            tlpDatos.Padding = new Padding(16, 8, 16, 8);
             // 
             // flpBotones
             // 
@@ -143,6 +151,7 @@
             lblTipoEquipamiento.Size = new Size(10, 15);
             lblTipoEquipamiento.TabIndex = 0;
             lblTipoEquipamiento.Text = "Tipo de equipamiento:";
+            lblTipoEquipamiento.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblTipoEvento
             // 
@@ -153,6 +162,7 @@
             lblTipoEvento.Size = new Size(10, 15);
             lblTipoEvento.TabIndex = 0;
             lblTipoEvento.Text = "Tipo de evento:";
+            lblTipoEvento.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblTipoCliente
             // 
@@ -163,6 +173,7 @@
             lblTipoCliente.Size = new Size(10, 15);
             lblTipoCliente.TabIndex = 0;
             lblTipoCliente.Text = "Tipo de cliente:";
+            lblTipoCliente.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblDesde
             // 
@@ -173,6 +184,7 @@
             lblDesde.Size = new Size(10, 15);
             lblDesde.TabIndex = 0;
             lblDesde.Text = "Vigente desde:";
+            lblDesde.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblHasta
             // 
@@ -183,6 +195,7 @@
             lblHasta.Size = new Size(10, 15);
             lblHasta.TabIndex = 0;
             lblHasta.Text = "Vigente hasta:";
+            lblHasta.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblPrecio
             // 
@@ -193,6 +206,7 @@
             lblPrecio.Size = new Size(10, 15);
             lblPrecio.TabIndex = 0;
             lblPrecio.Text = "Precio por día:";
+            lblPrecio.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblTarifas
             // 
@@ -202,6 +216,8 @@
             lblTarifas.Size = new Size(100, 15);
             lblTarifas.TabIndex = 0;
             lblTarifas.Text = "Tarifas cargadas:";
+            lblTarifas.ForeColor = Color.FromArgb(70, 80, 98);
+            lblTarifas.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             // 
             // cbTipoEquipamiento
             // 
@@ -254,7 +270,7 @@
             // nudPrecio
             // 
             nudPrecio.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-                        nudPrecio.Location = new Point(0, 0);
+            nudPrecio.Location = new Point(0, 0);
             nudPrecio.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nudPrecio.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudPrecio.Name = "nudPrecio";
@@ -267,29 +283,54 @@
             // 
             btnRegistrar.Location = new Point(3, 3);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(130, 30);
+            btnRegistrar.Size = new Size(150, 32);
             btnRegistrar.TabIndex = 0;
             btnRegistrar.Text = "&Registrar tarifa";
-            btnRegistrar.UseVisualStyleBackColor = true;
+            btnRegistrar.UseVisualStyleBackColor = false;
             btnRegistrar.Click += btnRegistrar_Click;
+            btnRegistrar.BackColor = Color.FromArgb(28, 100, 175);
+            btnRegistrar.ForeColor = Color.White;
+            btnRegistrar.FlatStyle = FlatStyle.Flat;
+            btnRegistrar.FlatAppearance.BorderSize = 0;
+            btnRegistrar.Cursor = Cursors.Hand;
             // 
             // btnVolver
             // 
             btnVolver.Location = new Point(139, 3);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(110, 30);
+            btnVolver.Size = new Size(110, 32);
             btnVolver.TabIndex = 1;
             btnVolver.Text = "&Volver";
-            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.UseVisualStyleBackColor = false;
             btnVolver.Click += btnVolver_Click;
+            btnVolver.BackColor = Color.FromArgb(226, 231, 238);
+            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.FlatAppearance.BorderSize = 0;
+            btnVolver.Cursor = Cursors.Hand;
             // 
             // dgvTarifas
             // 
+            estiloEncabezado1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            estiloEncabezado1.BackColor = Color.FromArgb(24, 48, 92);
+            estiloEncabezado1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            estiloEncabezado1.ForeColor = Color.White;
+            estiloEncabezado1.SelectionBackColor = Color.FromArgb(24, 48, 92);
+            estiloEncabezado1.SelectionForeColor = Color.White;
+            estiloEncabezado1.WrapMode = DataGridViewTriState.True;
+            estiloFilas1.BackColor = Color.White;
+            estiloFilas1.ForeColor = Color.FromArgb(40, 50, 70);
+            estiloFilas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            estiloFilas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            estiloAlternas1.BackColor = Color.FromArgb(247, 249, 252);
+            estiloAlternas1.ForeColor = Color.FromArgb(40, 50, 70);
+            estiloAlternas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            estiloAlternas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
             dgvTarifas.AllowUserToAddRows = false;
             dgvTarifas.AllowUserToDeleteRows = false;
             dgvTarifas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvTarifas.BackgroundColor = SystemColors.ButtonFace;
-            dgvTarifas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTarifas.BackgroundColor = Color.White;
+            dgvTarifas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvTarifas.Columns.AddRange(new DataGridViewColumn[] { colEquipo, colEvento, colCliente, colPrecio, colDesde, colHasta });
             dgvTarifas.Dock = DockStyle.Fill;
             dgvTarifas.Location = new Point(3, 18);
@@ -299,6 +340,18 @@
             dgvTarifas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTarifas.Size = new Size(928, 338);
             dgvTarifas.TabIndex = 1;
+            dgvTarifas.AlternatingRowsDefaultCellStyle = estiloAlternas1;
+            dgvTarifas.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
+            dgvTarifas.DefaultCellStyle = estiloFilas1;
+            dgvTarifas.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvTarifas.ColumnHeadersHeight = 32;
+            dgvTarifas.EnableHeadersVisualStyles = false;
+            dgvTarifas.BorderStyle = BorderStyle.None;
+            dgvTarifas.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvTarifas.GridColor = Color.FromArgb(225, 229, 236);
+            dgvTarifas.RowHeadersVisible = false;
+            dgvTarifas.AllowUserToResizeRows = false;
+            dgvTarifas.RowTemplate.Height = 28;
             // 
             // colEquipo
             // 
@@ -342,15 +395,37 @@
             colHasta.Name = "colHasta";
             colHasta.ReadOnly = true;
             // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1008, 56);
+            pnlEncabezado.Dock = DockStyle.Top;
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.TabIndex = 1;
+            pnlEncabezado.Controls.Add(lblTitulo);
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(24, 14);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(219, 25);
+            lblTitulo.Text = "Registro de tarifas";
+            lblTitulo.TabIndex = 0;
+            // 
             // FrmRegistroTarifas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(1000, 600);
+            BackColor = Color.FromArgb(243, 245, 249);
+            ClientSize = new Size(1008, 622);
             Controls.Add(tlpPrincipal);
+            Controls.Add(pnlEncabezado);
             Name = "FrmRegistroTarifas";
-            Text = "FrmRegistroTarifas";
+            Text = "Registro de tarifas";
             ((System.ComponentModel.ISupportInitialize)nudPrecio).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTarifas).EndInit();
             tlpPrincipal.ResumeLayout(false);
@@ -359,6 +434,7 @@
             flpBotones.ResumeLayout(false);
             tlpLista.ResumeLayout(false);
             tlpLista.PerformLayout();
+            pnlEncabezado.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -390,5 +466,7 @@
         private DataGridViewTextBoxColumn colPrecio;
         private DataGridViewTextBoxColumn colDesde;
         private DataGridViewTextBoxColumn colHasta;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
     }
 }

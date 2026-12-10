@@ -14,8 +14,22 @@ namespace AlquilerAudiovisual.Desktop.Clientes
         }
         private void CargarClientes()
         {
+            List<Cliente> clientes = gestorClientes.LeerClientes();
+            string? filtro = cbVerTipos.SelectedItem as string;
+            if (filtro == "Activos")
+            {
+                clientes = clientes.Where(c => c.Activo).ToList();
+            }
+            else if (filtro == "Inactivos")
+            {
+                clientes = clientes.Where(c => !c.Activo).ToList();
+            }
+            else if (filtro == "Persona" || filtro == "Empresa" || filtro == "Organización")
+            {
+                clientes = clientes.Where(c => c.TipoCliente.Nombre == filtro).ToList();
+            }
             dgvClientes.DataSource = null;
-            dgvClientes.DataSource = gestorClientes.LeerClientes();
+            dgvClientes.DataSource = clientes;
         }
 
         private void btnDesactivarUsuario_Click(object sender, EventArgs e)
@@ -109,6 +123,11 @@ namespace AlquilerAudiovisual.Desktop.Clientes
             {
                 principal.MostrarInicio();
             }
+        }
+
+        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarClientes();
         }
     }
 }

@@ -38,119 +38,211 @@
             lblReporte = new Label();
             lblDesde = new Label();
             lblHasta = new Label();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            pnlFiltros = new Panel();
+            DataGridViewCellStyle estiloEncabezado1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloFilas1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle estiloAlternas1 = new DataGridViewCellStyle();
             ((System.ComponentModel.ISupportInitialize)dgvResultados).BeginInit();
+            pnlEncabezado.SuspendLayout();
+            pnlFiltros.SuspendLayout();
             SuspendLayout();
             // 
             // cbReporte
             // 
             cbReporte.FormattingEnabled = true;
-            cbReporte.Location = new Point(112, 37);
+            cbReporte.Location = new Point(20, 34);
             cbReporte.Name = "cbReporte";
-            cbReporte.Size = new Size(203, 23);
-            cbReporte.TabIndex = 0;
+            cbReporte.Size = new Size(300, 23);
+            cbReporte.TabIndex = 1;
             // 
             // dtpDesde
             // 
             dtpDesde.Format = DateTimePickerFormat.Short;
-            dtpDesde.Location = new Point(115, 83);
+            dtpDesde.Location = new Point(340, 34);
             dtpDesde.Name = "dtpDesde";
-            dtpDesde.Size = new Size(200, 23);
-            dtpDesde.TabIndex = 1;
+            dtpDesde.Size = new Size(150, 23);
+            dtpDesde.TabIndex = 3;
             // 
             // dtpHasta
             // 
             dtpHasta.Format = DateTimePickerFormat.Short;
-            dtpHasta.Location = new Point(492, 83);
+            dtpHasta.Location = new Point(510, 34);
             dtpHasta.Name = "dtpHasta";
-            dtpHasta.Size = new Size(200, 23);
-            dtpHasta.TabIndex = 2;
+            dtpHasta.Size = new Size(150, 23);
+            dtpHasta.TabIndex = 5;
             // 
             // btnConsultar
             // 
-            btnConsultar.Location = new Point(60, 123);
+            btnConsultar.Location = new Point(690, 32);
             btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(75, 23);
-            btnConsultar.TabIndex = 3;
+            btnConsultar.Size = new Size(110, 32);
+            btnConsultar.TabIndex = 6;
             btnConsultar.Text = "&Consultar";
-            btnConsultar.UseVisualStyleBackColor = true;
+            btnConsultar.UseVisualStyleBackColor = false;
             btnConsultar.Click += button1_Click;
+            btnConsultar.BackColor = Color.FromArgb(28, 100, 175);
+            btnConsultar.ForeColor = Color.White;
+            btnConsultar.FlatStyle = FlatStyle.Flat;
+            btnConsultar.FlatAppearance.BorderSize = 0;
+            btnConsultar.Cursor = Cursors.Hand;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(141, 123);
+            btnLimpiar.Location = new Point(810, 32);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(75, 23);
-            btnLimpiar.TabIndex = 4;
+            btnLimpiar.Size = new Size(110, 32);
+            btnLimpiar.TabIndex = 7;
             btnLimpiar.Text = "&Limpiar";
-            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.UseVisualStyleBackColor = false;
             btnLimpiar.Click += btnLimpiar_Click;
+            btnLimpiar.BackColor = Color.FromArgb(226, 231, 238);
+            btnLimpiar.ForeColor = Color.FromArgb(40, 50, 70);
+            btnLimpiar.FlatStyle = FlatStyle.Flat;
+            btnLimpiar.FlatAppearance.BorderSize = 0;
+            btnLimpiar.Cursor = Cursors.Hand;
             // 
             // dgvResultados
             // 
+            estiloEncabezado1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            estiloEncabezado1.BackColor = Color.FromArgb(24, 48, 92);
+            estiloEncabezado1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            estiloEncabezado1.ForeColor = Color.White;
+            estiloEncabezado1.SelectionBackColor = Color.FromArgb(24, 48, 92);
+            estiloEncabezado1.SelectionForeColor = Color.White;
+            estiloEncabezado1.WrapMode = DataGridViewTriState.True;
+            estiloFilas1.BackColor = Color.White;
+            estiloFilas1.ForeColor = Color.FromArgb(40, 50, 70);
+            estiloFilas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            estiloFilas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            estiloAlternas1.BackColor = Color.FromArgb(247, 249, 252);
+            estiloAlternas1.ForeColor = Color.FromArgb(40, 50, 70);
+            estiloAlternas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            estiloAlternas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
             dgvResultados.AllowUserToAddRows = false;
             dgvResultados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvResultados.BackgroundColor = SystemColors.ButtonFace;
-            dgvResultados.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvResultados.Location = new Point(27, 163);
+            dgvResultados.BackgroundColor = Color.White;
+            dgvResultados.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvResultados.Location = new Point(24, 172);
             dgvResultados.Name = "dgvResultados";
-            dgvResultados.Size = new Size(729, 242);
-            dgvResultados.TabIndex = 5;
+            dgvResultados.Size = new Size(960, 374);
+            dgvResultados.TabIndex = 1;
+            dgvResultados.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvResultados.AlternatingRowsDefaultCellStyle = estiloAlternas1;
+            dgvResultados.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
+            dgvResultados.DefaultCellStyle = estiloFilas1;
+            dgvResultados.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvResultados.ColumnHeadersHeight = 32;
+            dgvResultados.EnableHeadersVisualStyles = false;
+            dgvResultados.BorderStyle = BorderStyle.None;
+            dgvResultados.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvResultados.GridColor = Color.FromArgb(225, 229, 236);
+            dgvResultados.RowHeadersVisible = false;
+            dgvResultados.AllowUserToResizeRows = false;
+            dgvResultados.RowTemplate.Height = 28;
+            dgvResultados.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvResultados.MultiSelect = false;
+            dgvResultados.ReadOnly = true;
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(27, 415);
+            btnVolver.Location = new Point(24, 566);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(75, 23);
-            btnVolver.TabIndex = 6;
+            btnVolver.Size = new Size(100, 32);
+            btnVolver.TabIndex = 2;
             btnVolver.Text = "&Volver";
-            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnVolver.BackColor = Color.FromArgb(226, 231, 238);
+            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.FlatAppearance.BorderSize = 0;
+            btnVolver.Cursor = Cursors.Hand;
             // 
             // lblReporte
             // 
             lblReporte.AutoSize = true;
-            lblReporte.Location = new Point(55, 40);
+            lblReporte.Location = new Point(20, 14);
             lblReporte.Name = "lblReporte";
             lblReporte.Size = new Size(51, 15);
-            lblReporte.TabIndex = 7;
+            lblReporte.TabIndex = 0;
             lblReporte.Text = "Reporte:";
+            lblReporte.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblDesde
             // 
             lblDesde.AutoSize = true;
-            lblDesde.Location = new Point(58, 87);
+            lblDesde.Location = new Point(340, 14);
             lblDesde.Name = "lblDesde";
             lblDesde.Size = new Size(42, 15);
-            lblDesde.TabIndex = 8;
+            lblDesde.TabIndex = 2;
             lblDesde.Text = "Desde:";
+            lblDesde.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblHasta
             // 
             lblHasta.AutoSize = true;
-            lblHasta.Location = new Point(446, 87);
+            lblHasta.Location = new Point(510, 14);
             lblHasta.Name = "lblHasta";
             lblHasta.Size = new Size(40, 15);
-            lblHasta.TabIndex = 9;
+            lblHasta.TabIndex = 4;
             lblHasta.Text = "Hasta:";
+            lblHasta.ForeColor = Color.FromArgb(70, 80, 98);
+            // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(1008, 56);
+            pnlEncabezado.Location = new Point(0, 0);
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlEncabezado.TabIndex = 3;
+            pnlEncabezado.Controls.Add(lblTitulo);
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(24, 14);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(230, 25);
+            lblTitulo.Text = "Consulta de reportes";
+            lblTitulo.TabIndex = 0;
+            // 
+            // pnlFiltros
+            // 
+            pnlFiltros.BackColor = Color.FromArgb(255, 255, 255);
+            pnlFiltros.Name = "pnlFiltros";
+            pnlFiltros.Size = new Size(960, 84);
+            pnlFiltros.Location = new Point(24, 72);
+            pnlFiltros.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlFiltros.TabIndex = 0;
+            pnlFiltros.Controls.Add(btnLimpiar);
+            pnlFiltros.Controls.Add(btnConsultar);
+            pnlFiltros.Controls.Add(dtpHasta);
+            pnlFiltros.Controls.Add(lblHasta);
+            pnlFiltros.Controls.Add(dtpDesde);
+            pnlFiltros.Controls.Add(lblDesde);
+            pnlFiltros.Controls.Add(cbReporte);
+            pnlFiltros.Controls.Add(lblReporte);
             // 
             // FrmConsultaReportes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(800, 450);
-            Controls.Add(lblHasta);
-            Controls.Add(lblDesde);
-            Controls.Add(lblReporte);
+            BackColor = Color.FromArgb(243, 245, 249);
+            ClientSize = new Size(1008, 622);
             Controls.Add(btnVolver);
             Controls.Add(dgvResultados);
-            Controls.Add(btnLimpiar);
-            Controls.Add(btnConsultar);
-            Controls.Add(dtpHasta);
-            Controls.Add(dtpDesde);
-            Controls.Add(cbReporte);
+            Controls.Add(pnlFiltros);
+            Controls.Add(pnlEncabezado);
             Name = "FrmConsultaReportes";
-            Text = "FrmConsultaReportes";
+            Text = "Consulta de reportes";
             ((System.ComponentModel.ISupportInitialize)dgvResultados).EndInit();
+            pnlEncabezado.ResumeLayout(false);
+            pnlFiltros.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -167,5 +259,8 @@
         private Label lblReporte;
         private Label lblDesde;
         private Label lblHasta;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private Panel pnlFiltros;
     }
 }

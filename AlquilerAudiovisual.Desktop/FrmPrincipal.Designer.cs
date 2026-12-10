@@ -56,7 +56,9 @@
             // 
             // pnlContenido
             // 
-            pnlContenido.BackgroundColor = SystemColors.ActiveCaption;
+            pnlContenido.BackgroundColor = Color.FromArgb(243, 245, 249);
+            pnlContenido.BorderStyle = BorderStyle.None;
+            pnlContenido.AllowUserToAddRows = false;
             pnlContenido.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(0, 24);
@@ -218,7 +220,8 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "FrmPrincipal";
-            Text = "FrmPrincipal";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sistema de Alquiler Audiovisual";
             ((System.ComponentModel.ISupportInitialize)pnlContenido).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

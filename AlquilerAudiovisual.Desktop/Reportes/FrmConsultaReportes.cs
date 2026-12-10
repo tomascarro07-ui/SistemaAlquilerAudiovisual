@@ -292,7 +292,7 @@ namespace AlquilerAudiovisual.Desktop.Reportes
         {
             if (ParentForm is FrmPrincipal principal)
             {
-                principal.AbrirEnPanel(new FrmPrincipal());
+                principal.MostrarInicio();
             }
         }
     }

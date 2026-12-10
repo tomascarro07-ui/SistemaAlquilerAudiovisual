@@ -27,7 +27,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 };
                 gestorEquipamiento.AgregarDeposito(deposito);
                 MessageBox.Show("Deposito registrado satisfactoriamente");
-                if(ParentForm is FrmPrincipal principal)
+                if (ParentForm is FrmPrincipal principal)
                 {
                     principal.AbrirEnPanel(new FrmListadoDepositos());
                 }
@@ -35,6 +35,14 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoDepositos());
             }
         }
     }

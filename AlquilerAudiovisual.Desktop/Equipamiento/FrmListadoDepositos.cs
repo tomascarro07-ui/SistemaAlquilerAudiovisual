@@ -38,7 +38,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         {
             if (ParentForm is FrmPrincipal principal)
             {
-                principal.AbrirEnPanel(new FrmListadoDepositos());
+                principal.MostrarInicio();
             }
         }
     }

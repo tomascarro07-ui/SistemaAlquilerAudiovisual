@@ -206,9 +206,9 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
 
         private void btnVolver_Click(object sender, EventArgs e)
         {
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
-                principal.AbrirEnPanel(new FrmPrincipal());
+                principal.MostrarInicio();
             }
         }
     }

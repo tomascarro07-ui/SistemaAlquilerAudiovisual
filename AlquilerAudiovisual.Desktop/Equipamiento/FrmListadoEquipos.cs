@@ -1,4 +1,5 @@
-﻿using AlquilerAudiovisual.Dominio;
+﻿using AlquilerAudiovisual.Desktop.Contrataciones;
+using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Clientes;
 using AlquilerAudiovisual.Entities.Equipamientos;
 using System.Configuration;
@@ -77,7 +78,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             int idEquipo = Convert.ToInt32(dgvEquipos.SelectedRows[0].Cells["IdEquipo"].Value);
             Equipo? equipo = gestorEquipamiento.ObtenerEquipoPorId(idEquipo);
 
-            if(equipo == null)
+            if (equipo == null)
             {
                 MessageBox.Show("No se encontro el equipo");
                 return;
@@ -86,6 +87,14 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
             if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmActualizarEquipamientos(equipo));
+            }
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmPrincipal());
             }
         }
     }

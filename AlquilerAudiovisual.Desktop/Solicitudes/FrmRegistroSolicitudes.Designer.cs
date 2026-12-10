@@ -518,8 +518,6 @@
         private DataGridViewTextBoxColumn IdTipoEquipamiento;
         private DataGridViewTextBoxColumn Nombre;
         private DataGridViewTextBoxColumn Descripcion;
-        private DataGridViewTextBoxColumn Cantidad;
-        private DataGridViewTextBoxColumn TipoEquipamiento;
         private Panel pnlEncabezado;
         private Label lblTitulo;
         private Panel pnlDatos;

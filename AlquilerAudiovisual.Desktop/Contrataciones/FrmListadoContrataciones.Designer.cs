@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             btnVolver = new Button();
             btnCompletarPreparacion = new Button();
             btnIniciarPreparacion = new Button();
@@ -46,9 +49,6 @@
             btnRegistrarPago = new Button();
             pnlEncabezado = new Panel();
             lblTitulo = new Label();
-            DataGridViewCellStyle estiloEncabezado1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloFilas1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloAlternas1 = new DataGridViewCellStyle();
             ((System.ComponentModel.ISupportInitialize)dgvContrataciones).BeginInit();
             pnlEncabezado.SuspendLayout();
             SuspendLayout();
@@ -57,20 +57,26 @@
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnVolver.BackColor = Color.FromArgb(226, 231, 238);
+            btnVolver.Cursor = Cursors.Hand;
+            btnVolver.FlatAppearance.BorderSize = 0;
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
             btnVolver.Location = new Point(24, 566);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(100, 32);
             btnVolver.TabIndex = 9;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
-            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
-            btnVolver.FlatStyle = FlatStyle.Flat;
-            btnVolver.FlatAppearance.BorderSize = 0;
-            btnVolver.Cursor = Cursors.Hand;
+            btnVolver.Click += btnVolver_Click;
             // 
             // btnCompletarPreparacion
             // 
             btnCompletarPreparacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnCompletarPreparacion.BackColor = Color.FromArgb(28, 100, 175);
+            btnCompletarPreparacion.Cursor = Cursors.Hand;
+            btnCompletarPreparacion.FlatAppearance.BorderSize = 0;
+            btnCompletarPreparacion.FlatStyle = FlatStyle.Flat;
+            btnCompletarPreparacion.ForeColor = Color.White;
             btnCompletarPreparacion.Location = new Point(329, 526);
             btnCompletarPreparacion.Name = "btnCompletarPreparacion";
             btnCompletarPreparacion.Size = new Size(168, 32);
@@ -78,15 +84,15 @@
             btnCompletarPreparacion.Text = "&Completar preparación";
             btnCompletarPreparacion.UseVisualStyleBackColor = false;
             btnCompletarPreparacion.Click += btnCompletarPreparacion_Click;
-            btnCompletarPreparacion.BackColor = Color.FromArgb(28, 100, 175);
-            btnCompletarPreparacion.ForeColor = Color.White;
-            btnCompletarPreparacion.FlatStyle = FlatStyle.Flat;
-            btnCompletarPreparacion.FlatAppearance.BorderSize = 0;
-            btnCompletarPreparacion.Cursor = Cursors.Hand;
             // 
             // btnIniciarPreparacion
             // 
             btnIniciarPreparacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnIniciarPreparacion.BackColor = Color.FromArgb(28, 100, 175);
+            btnIniciarPreparacion.Cursor = Cursors.Hand;
+            btnIniciarPreparacion.FlatAppearance.BorderSize = 0;
+            btnIniciarPreparacion.FlatStyle = FlatStyle.Flat;
+            btnIniciarPreparacion.ForeColor = Color.White;
             btnIniciarPreparacion.Location = new Point(24, 526);
             btnIniciarPreparacion.Name = "btnIniciarPreparacion";
             btnIniciarPreparacion.Size = new Size(155, 32);
@@ -94,15 +100,15 @@
             btnIniciarPreparacion.Text = "&Iniciar preparación";
             btnIniciarPreparacion.UseVisualStyleBackColor = false;
             btnIniciarPreparacion.Click += btnIniciarPreparacion_Click;
-            btnIniciarPreparacion.BackColor = Color.FromArgb(28, 100, 175);
-            btnIniciarPreparacion.ForeColor = Color.White;
-            btnIniciarPreparacion.FlatStyle = FlatStyle.Flat;
-            btnIniciarPreparacion.FlatAppearance.BorderSize = 0;
-            btnIniciarPreparacion.Cursor = Cursors.Hand;
             // 
             // btnEntregar
             // 
             btnEntregar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnEntregar.BackColor = Color.FromArgb(28, 100, 175);
+            btnEntregar.Cursor = Cursors.Hand;
+            btnEntregar.FlatAppearance.BorderSize = 0;
+            btnEntregar.FlatStyle = FlatStyle.Flat;
+            btnEntregar.ForeColor = Color.White;
             btnEntregar.Location = new Point(507, 526);
             btnEntregar.Name = "btnEntregar";
             btnEntregar.Size = new Size(100, 32);
@@ -110,15 +116,15 @@
             btnEntregar.Text = "&Entregar";
             btnEntregar.UseVisualStyleBackColor = false;
             btnEntregar.Click += btnEntregar_Click;
-            btnEntregar.BackColor = Color.FromArgb(28, 100, 175);
-            btnEntregar.ForeColor = Color.White;
-            btnEntregar.FlatStyle = FlatStyle.Flat;
-            btnEntregar.FlatAppearance.BorderSize = 0;
-            btnEntregar.Cursor = Cursors.Hand;
             // 
             // btnRegistrarDevolucion
             // 
             btnRegistrarDevolucion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnRegistrarDevolucion.BackColor = Color.FromArgb(28, 100, 175);
+            btnRegistrarDevolucion.Cursor = Cursors.Hand;
+            btnRegistrarDevolucion.FlatAppearance.BorderSize = 0;
+            btnRegistrarDevolucion.FlatStyle = FlatStyle.Flat;
+            btnRegistrarDevolucion.ForeColor = Color.White;
             btnRegistrarDevolucion.Location = new Point(822, 526);
             btnRegistrarDevolucion.Name = "btnRegistrarDevolucion";
             btnRegistrarDevolucion.Size = new Size(162, 32);
@@ -126,54 +132,52 @@
             btnRegistrarDevolucion.Text = "&Registrar devolución";
             btnRegistrarDevolucion.UseVisualStyleBackColor = false;
             btnRegistrarDevolucion.Click += btnRegistrarDevolucion_Click;
-            btnRegistrarDevolucion.BackColor = Color.FromArgb(28, 100, 175);
-            btnRegistrarDevolucion.ForeColor = Color.White;
-            btnRegistrarDevolucion.FlatStyle = FlatStyle.Flat;
-            btnRegistrarDevolucion.FlatAppearance.BorderSize = 0;
-            btnRegistrarDevolucion.Cursor = Cursors.Hand;
             // 
             // dgvContrataciones
             // 
-            estiloEncabezado1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            estiloEncabezado1.BackColor = Color.FromArgb(24, 48, 92);
-            estiloEncabezado1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            estiloEncabezado1.ForeColor = Color.White;
-            estiloEncabezado1.SelectionBackColor = Color.FromArgb(24, 48, 92);
-            estiloEncabezado1.SelectionForeColor = Color.White;
-            estiloEncabezado1.WrapMode = DataGridViewTriState.True;
-            estiloFilas1.BackColor = Color.White;
-            estiloFilas1.ForeColor = Color.FromArgb(40, 50, 70);
-            estiloFilas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
-            estiloFilas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
-            estiloAlternas1.BackColor = Color.FromArgb(247, 249, 252);
-            estiloAlternas1.ForeColor = Color.FromArgb(40, 50, 70);
-            estiloAlternas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
-            estiloAlternas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
             dgvContrataciones.AllowUserToAddRows = false;
+            dgvContrataciones.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 249, 252);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            dgvContrataciones.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvContrataciones.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvContrataciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvContrataciones.BackgroundColor = Color.White;
+            dgvContrataciones.BorderStyle = BorderStyle.None;
+            dgvContrataciones.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvContrataciones.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(24, 48, 92);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(24, 48, 92);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvContrataciones.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvContrataciones.ColumnHeadersHeight = 32;
             dgvContrataciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvContrataciones.Columns.AddRange(new DataGridViewColumn[] { IdContratacion, IdSolicitud, Fecha, FechaInicioAlquiler, FechaFinAlquiler, Estado });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvContrataciones.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvContrataciones.EnableHeadersVisualStyles = false;
+            dgvContrataciones.GridColor = Color.FromArgb(225, 229, 236);
             dgvContrataciones.Location = new Point(24, 104);
             dgvContrataciones.MultiSelect = false;
             dgvContrataciones.Name = "dgvContrataciones";
             dgvContrataciones.ReadOnly = true;
+            dgvContrataciones.RowHeadersVisible = false;
+            dgvContrataciones.RowTemplate.Height = 28;
             dgvContrataciones.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvContrataciones.Size = new Size(960, 410);
             dgvContrataciones.TabIndex = 2;
-            dgvContrataciones.AlternatingRowsDefaultCellStyle = estiloAlternas1;
-            dgvContrataciones.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
-            dgvContrataciones.DefaultCellStyle = estiloFilas1;
-            dgvContrataciones.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgvContrataciones.ColumnHeadersHeight = 32;
-            dgvContrataciones.EnableHeadersVisualStyles = false;
-            dgvContrataciones.BorderStyle = BorderStyle.None;
-            dgvContrataciones.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgvContrataciones.GridColor = Color.FromArgb(225, 229, 236);
-            dgvContrataciones.RowHeadersVisible = false;
-            dgvContrataciones.AllowUserToResizeRows = false;
-            dgvContrataciones.RowTemplate.Height = 28;
             // 
             // IdContratacion
             // 
@@ -220,6 +224,11 @@
             // btnAsignarEquipos
             // 
             btnAsignarEquipos.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAsignarEquipos.BackColor = Color.FromArgb(28, 100, 175);
+            btnAsignarEquipos.Cursor = Cursors.Hand;
+            btnAsignarEquipos.FlatAppearance.BorderSize = 0;
+            btnAsignarEquipos.FlatStyle = FlatStyle.Flat;
+            btnAsignarEquipos.ForeColor = Color.White;
             btnAsignarEquipos.Location = new Point(189, 526);
             btnAsignarEquipos.Name = "btnAsignarEquipos";
             btnAsignarEquipos.Size = new Size(130, 32);
@@ -227,14 +236,10 @@
             btnAsignarEquipos.Text = "&Asignar equipos";
             btnAsignarEquipos.UseVisualStyleBackColor = false;
             btnAsignarEquipos.Click += btnAsignarEquipos_Click;
-            btnAsignarEquipos.BackColor = Color.FromArgb(28, 100, 175);
-            btnAsignarEquipos.ForeColor = Color.White;
-            btnAsignarEquipos.FlatStyle = FlatStyle.Flat;
-            btnAsignarEquipos.FlatAppearance.BorderSize = 0;
-            btnAsignarEquipos.Cursor = Cursors.Hand;
             // 
             // cbVerTipos
             // 
+            cbVerTipos.DropDownStyle = ComboBoxStyle.DropDownList;
             cbVerTipos.FormattingEnabled = true;
             cbVerTipos.Items.AddRange(new object[] { "Todas", "PendientePreparacion", "EnPreparacion", "Entregada", "Finalizada", "PreparacionCompletada" });
             cbVerTipos.Location = new Point(78, 72);
@@ -242,20 +247,25 @@
             cbVerTipos.Size = new Size(200, 23);
             cbVerTipos.TabIndex = 1;
             cbVerTipos.SelectedIndexChanged += cbVerTipos_SelectedIndexChanged;
-            cbVerTipos.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // lblVerSeparado
             // 
             lblVerSeparado.AutoSize = true;
+            lblVerSeparado.ForeColor = Color.FromArgb(70, 80, 98);
             lblVerSeparado.Location = new Point(24, 76);
             lblVerSeparado.Name = "lblVerSeparado";
-            lblVerSeparado.Size = new Size(26, 15);
+            lblVerSeparado.Size = new Size(45, 15);
             lblVerSeparado.TabIndex = 0;
             lblVerSeparado.Text = "Estado:";
-            lblVerSeparado.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // btnRegistrarPago
             // 
+            btnRegistrarPago.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnRegistrarPago.BackColor = Color.FromArgb(28, 100, 175);
+            btnRegistrarPago.Cursor = Cursors.Hand;
+            btnRegistrarPago.FlatAppearance.BorderSize = 0;
+            btnRegistrarPago.FlatStyle = FlatStyle.Flat;
+            btnRegistrarPago.ForeColor = Color.White;
             btnRegistrarPago.Location = new Point(689, 526);
             btnRegistrarPago.Name = "btnRegistrarPago";
             btnRegistrarPago.Size = new Size(123, 32);
@@ -263,22 +273,16 @@
             btnRegistrarPago.Text = "&Registrar pago";
             btnRegistrarPago.UseVisualStyleBackColor = false;
             btnRegistrarPago.Click += btnRegistrarPago_Click;
-            btnRegistrarPago.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnRegistrarPago.BackColor = Color.FromArgb(28, 100, 175);
-            btnRegistrarPago.ForeColor = Color.White;
-            btnRegistrarPago.FlatStyle = FlatStyle.Flat;
-            btnRegistrarPago.FlatAppearance.BorderSize = 0;
-            btnRegistrarPago.Cursor = Cursors.Hand;
             // 
             // pnlEncabezado
             // 
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(1008, 56);
-            pnlEncabezado.Location = new Point(0, 0);
-            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.TabIndex = 10;
-            pnlEncabezado.Controls.Add(lblTitulo);
             // 
             // lblTitulo
             // 
@@ -287,14 +291,15 @@
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(24, 14);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(164, 25);
-            lblTitulo.Text = "Contrataciones";
+            lblTitulo.Size = new Size(146, 25);
             lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Contrataciones";
             // 
             // FrmListadoContrataciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(243, 245, 249);
             ClientSize = new Size(1008, 622);
             Controls.Add(btnVolver);
@@ -308,11 +313,11 @@
             Controls.Add(cbVerTipos);
             Controls.Add(lblVerSeparado);
             Controls.Add(pnlEncabezado);
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Name = "FrmListadoContrataciones";
             Text = "Contrataciones";
             ((System.ComponentModel.ISupportInitialize)dgvContrataciones).EndInit();
             pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }

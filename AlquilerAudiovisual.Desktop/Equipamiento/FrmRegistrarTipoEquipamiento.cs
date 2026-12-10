@@ -20,7 +20,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if(string.IsNullOrWhiteSpace(txtNombre.Text))
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 MessageBox.Show("El nombre es obligatorio");
                 return;
@@ -35,14 +35,22 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 };
                 gestorEquipamiento.AgregarTipoEquipamiento(tipo);
                 MessageBox.Show("Tipo de equipamiento registrado correctamente");
-                if(ParentForm is FrmPrincipal principal)
+                if (ParentForm is FrmPrincipal principal)
                 {
                     principal.AbrirEnPanel(new FrmListadoTipoEquipamientos());
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoTipoEquipamientos());
             }
         }
     }

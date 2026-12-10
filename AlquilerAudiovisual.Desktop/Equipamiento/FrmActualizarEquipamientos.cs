@@ -53,7 +53,7 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                     return;
                 }
 
-                if(string.IsNullOrWhiteSpace(txtMarca.Text) || string.IsNullOrWhiteSpace(txtModelo.Text))
+                if (string.IsNullOrWhiteSpace(txtMarca.Text) || string.IsNullOrWhiteSpace(txtModelo.Text))
                 {
                     MessageBox.Show("La marca y el modelo son obligatorios");
                     return;
@@ -63,26 +63,34 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                 equipo.Modelo = txtModelo.Text;
                 equipo.Deposito = deposito;
 
-                if(equipo is EquipoPorCantidad porCantidad)
+                if (equipo is EquipoPorCantidad porCantidad)
                 {
                     porCantidad.Stock = (int)nudStock.Value;
                     gestorEquipamiento.ActualizarEquipoPorCantidad(porCantidad);
                 }
-                
-                if(equipo is EquipoIdentificable identificable)
+
+                if (equipo is EquipoIdentificable identificable)
                 {
                     gestorEquipamiento.ActualizarEquipoIdentificable(identificable);
                 }
 
                 MessageBox.Show("Equipo actualizado");
-                if(ParentForm is FrmPrincipal principal)
+                if (ParentForm is FrmPrincipal principal)
                 {
                     principal.AbrirEnPanel(new FrmListadoEquipos());
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoEquipos());
             }
         }
     }

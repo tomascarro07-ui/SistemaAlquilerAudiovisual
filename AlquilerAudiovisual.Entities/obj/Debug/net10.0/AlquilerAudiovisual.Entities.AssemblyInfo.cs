@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlquilerAudiovisual.Entities")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d02cf95a030a6ddaa37ec5837e1681416895fde")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff5a78d2747c3c8be9994abc98c9305ba27dfcdd")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlquilerAudiovisual.Entities")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlquilerAudiovisual.Entities")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

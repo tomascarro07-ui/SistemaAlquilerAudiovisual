@@ -28,9 +28,17 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
 
         private void btnAgregarDeposito_Click(object sender, EventArgs e)
         {
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmRegistrarDepositos());
+            }
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoDepositos());
             }
         }
     }

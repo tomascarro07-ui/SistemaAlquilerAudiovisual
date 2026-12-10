@@ -48,20 +48,26 @@
             // 
             // btnCancelar
             // 
+            btnCancelar.BackColor = Color.FromArgb(226, 231, 238);
+            btnCancelar.Cursor = Cursors.Hand;
+            btnCancelar.FlatAppearance.BorderSize = 0;
+            btnCancelar.FlatStyle = FlatStyle.Flat;
+            btnCancelar.ForeColor = Color.FromArgb(40, 50, 70);
             btnCancelar.Location = new Point(460, 148);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(100, 32);
             btnCancelar.TabIndex = 9;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
-            btnCancelar.BackColor = Color.FromArgb(226, 231, 238);
-            btnCancelar.ForeColor = Color.FromArgb(40, 50, 70);
-            btnCancelar.FlatStyle = FlatStyle.Flat;
-            btnCancelar.FlatAppearance.BorderSize = 0;
-            btnCancelar.Cursor = Cursors.Hand;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // btnGuardar
             // 
+            btnGuardar.BackColor = Color.FromArgb(28, 100, 175);
+            btnGuardar.Cursor = Cursors.Hand;
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.ForeColor = Color.White;
             btnGuardar.Location = new Point(570, 148);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(100, 32);
@@ -69,11 +75,6 @@
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click;
-            btnGuardar.BackColor = Color.FromArgb(28, 100, 175);
-            btnGuardar.ForeColor = Color.White;
-            btnGuardar.FlatStyle = FlatStyle.Flat;
-            btnGuardar.FlatAppearance.BorderSize = 0;
-            btnGuardar.Cursor = Cursors.Hand;
             // 
             // nudStock
             // 
@@ -86,22 +87,22 @@
             // lblStock
             // 
             lblStock.AutoSize = true;
+            lblStock.ForeColor = Color.FromArgb(70, 80, 98);
             lblStock.Location = new Point(360, 87);
             lblStock.Name = "lblStock";
             lblStock.Size = new Size(39, 15);
             lblStock.TabIndex = 6;
             lblStock.Text = "Stock:";
-            lblStock.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // lblDeposito
             // 
             lblDeposito.AutoSize = true;
+            lblDeposito.ForeColor = Color.FromArgb(70, 80, 98);
             lblDeposito.Location = new Point(30, 87);
             lblDeposito.Name = "lblDeposito";
             lblDeposito.Size = new Size(57, 15);
             lblDeposito.TabIndex = 4;
             lblDeposito.Text = "Deposito:";
-            lblDeposito.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // cbDeposito
             // 
@@ -121,12 +122,12 @@
             // lblModelo
             // 
             lblModelo.AutoSize = true;
+            lblModelo.ForeColor = Color.FromArgb(70, 80, 98);
             lblModelo.Location = new Point(360, 30);
             lblModelo.Name = "lblModelo";
             lblModelo.Size = new Size(51, 15);
             lblModelo.TabIndex = 2;
             lblModelo.Text = "Modelo:";
-            lblModelo.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // txtMarca
             // 
@@ -138,22 +139,22 @@
             // lblMarca
             // 
             lblMarca.AutoSize = true;
+            lblMarca.ForeColor = Color.FromArgb(70, 80, 98);
             lblMarca.Location = new Point(30, 30);
             lblMarca.Name = "lblMarca";
             lblMarca.Size = new Size(43, 15);
             lblMarca.TabIndex = 0;
             lblMarca.Text = "Marca:";
-            lblMarca.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // pnlEncabezado
             // 
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(1008, 56);
-            pnlEncabezado.Location = new Point(0, 0);
-            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.TabIndex = 1;
-            pnlEncabezado.Controls.Add(lblTitulo);
             // 
             // lblTitulo
             // 
@@ -162,18 +163,14 @@
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(24, 14);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(263, 25);
-            lblTitulo.Text = "Editar datos del equipo";
+            lblTitulo.Size = new Size(218, 25);
             lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Editar datos del equipo";
             // 
             // pnlTarjeta
             // 
-            pnlTarjeta.BackColor = Color.FromArgb(255, 255, 255);
-            pnlTarjeta.Name = "pnlTarjeta";
-            pnlTarjeta.Size = new Size(700, 210);
-            pnlTarjeta.Location = new Point(154, 80);
             pnlTarjeta.Anchor = AnchorStyles.None;
-            pnlTarjeta.TabIndex = 0;
+            pnlTarjeta.BackColor = Color.FromArgb(255, 255, 255);
             pnlTarjeta.Controls.Add(btnCancelar);
             pnlTarjeta.Controls.Add(btnGuardar);
             pnlTarjeta.Controls.Add(nudStock);
@@ -184,6 +181,10 @@
             pnlTarjeta.Controls.Add(lblModelo);
             pnlTarjeta.Controls.Add(txtMarca);
             pnlTarjeta.Controls.Add(lblMarca);
+            pnlTarjeta.Location = new Point(154, 80);
+            pnlTarjeta.Name = "pnlTarjeta";
+            pnlTarjeta.Size = new Size(700, 210);
+            pnlTarjeta.TabIndex = 0;
             // 
             // FrmActualizarEquipamientos
             // 
@@ -197,9 +198,10 @@
             Text = "Editar datos del equipo";
             ((System.ComponentModel.ISupportInitialize)nudStock).EndInit();
             pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
             pnlTarjeta.ResumeLayout(false);
+            pnlTarjeta.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

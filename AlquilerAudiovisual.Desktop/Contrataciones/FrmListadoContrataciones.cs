@@ -63,7 +63,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 CargarSolicitudes();
                 MessageBox.Show("Preparación iniciada");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
@@ -198,9 +198,17 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
                 return;
             }
 
-            if(ParentForm is FrmPrincipal principal)
+            if (ParentForm is FrmPrincipal principal)
             {
                 principal.AbrirEnPanel(new FrmRegistroPagos(contratacion));
+            }
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if(ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmPrincipal());
             }
         }
     }

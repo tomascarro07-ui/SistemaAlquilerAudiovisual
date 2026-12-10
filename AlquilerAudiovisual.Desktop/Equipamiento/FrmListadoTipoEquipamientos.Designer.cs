@@ -28,14 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             btnVolver = new Button();
             btnAgregarTipoEquipamiento = new Button();
             dgvTipoEquipamiento = new DataGridView();
             pnlEncabezado = new Panel();
             lblTitulo = new Label();
-            DataGridViewCellStyle estiloEncabezado1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloFilas1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloAlternas1 = new DataGridViewCellStyle();
             ((System.ComponentModel.ISupportInitialize)dgvTipoEquipamiento).BeginInit();
             pnlEncabezado.SuspendLayout();
             SuspendLayout();
@@ -44,20 +44,26 @@
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnVolver.BackColor = Color.FromArgb(226, 231, 238);
+            btnVolver.Cursor = Cursors.Hand;
+            btnVolver.FlatAppearance.BorderSize = 0;
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
             btnVolver.Location = new Point(24, 566);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(100, 32);
             btnVolver.TabIndex = 1;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
-            btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
-            btnVolver.FlatStyle = FlatStyle.Flat;
-            btnVolver.FlatAppearance.BorderSize = 0;
-            btnVolver.Cursor = Cursors.Hand;
+            btnVolver.Click += btnVolver_Click;
             // 
             // btnAgregarTipoEquipamiento
             // 
             btnAgregarTipoEquipamiento.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAgregarTipoEquipamiento.BackColor = Color.FromArgb(28, 100, 175);
+            btnAgregarTipoEquipamiento.Cursor = Cursors.Hand;
+            btnAgregarTipoEquipamiento.FlatAppearance.BorderSize = 0;
+            btnAgregarTipoEquipamiento.FlatStyle = FlatStyle.Flat;
+            btnAgregarTipoEquipamiento.ForeColor = Color.White;
             btnAgregarTipoEquipamiento.Location = new Point(134, 566);
             btnAgregarTipoEquipamiento.Name = "btnAgregarTipoEquipamiento";
             btnAgregarTipoEquipamiento.Size = new Size(213, 32);
@@ -65,63 +71,61 @@
             btnAgregarTipoEquipamiento.Text = "&Agregar tipo de equipamiento";
             btnAgregarTipoEquipamiento.UseVisualStyleBackColor = false;
             btnAgregarTipoEquipamiento.Click += btnAgregarTipoEquipamiento_Click;
-            btnAgregarTipoEquipamiento.BackColor = Color.FromArgb(28, 100, 175);
-            btnAgregarTipoEquipamiento.ForeColor = Color.White;
-            btnAgregarTipoEquipamiento.FlatStyle = FlatStyle.Flat;
-            btnAgregarTipoEquipamiento.FlatAppearance.BorderSize = 0;
-            btnAgregarTipoEquipamiento.Cursor = Cursors.Hand;
             // 
             // dgvTipoEquipamiento
             // 
-            estiloEncabezado1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            estiloEncabezado1.BackColor = Color.FromArgb(24, 48, 92);
-            estiloEncabezado1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            estiloEncabezado1.ForeColor = Color.White;
-            estiloEncabezado1.SelectionBackColor = Color.FromArgb(24, 48, 92);
-            estiloEncabezado1.SelectionForeColor = Color.White;
-            estiloEncabezado1.WrapMode = DataGridViewTriState.True;
-            estiloFilas1.BackColor = Color.White;
-            estiloFilas1.ForeColor = Color.FromArgb(40, 50, 70);
-            estiloFilas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
-            estiloFilas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
-            estiloAlternas1.BackColor = Color.FromArgb(247, 249, 252);
-            estiloAlternas1.ForeColor = Color.FromArgb(40, 50, 70);
-            estiloAlternas1.SelectionBackColor = Color.FromArgb(200, 220, 245);
-            estiloAlternas1.SelectionForeColor = Color.FromArgb(40, 50, 70);
             dgvTipoEquipamiento.AllowUserToAddRows = false;
+            dgvTipoEquipamiento.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 249, 252);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            dgvTipoEquipamiento.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvTipoEquipamiento.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTipoEquipamiento.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTipoEquipamiento.BackgroundColor = Color.White;
+            dgvTipoEquipamiento.BorderStyle = BorderStyle.None;
+            dgvTipoEquipamiento.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvTipoEquipamiento.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(24, 48, 92);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(24, 48, 92);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvTipoEquipamiento.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvTipoEquipamiento.ColumnHeadersHeight = 32;
             dgvTipoEquipamiento.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(200, 220, 245);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(40, 50, 70);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvTipoEquipamiento.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvTipoEquipamiento.EnableHeadersVisualStyles = false;
+            dgvTipoEquipamiento.GridColor = Color.FromArgb(225, 229, 236);
             dgvTipoEquipamiento.Location = new Point(24, 104);
             dgvTipoEquipamiento.MultiSelect = false;
             dgvTipoEquipamiento.Name = "dgvTipoEquipamiento";
             dgvTipoEquipamiento.ReadOnly = true;
+            dgvTipoEquipamiento.RowHeadersVisible = false;
+            dgvTipoEquipamiento.RowTemplate.Height = 28;
             dgvTipoEquipamiento.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTipoEquipamiento.Size = new Size(960, 450);
             dgvTipoEquipamiento.TabIndex = 0;
-            dgvTipoEquipamiento.AlternatingRowsDefaultCellStyle = estiloAlternas1;
-            dgvTipoEquipamiento.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
-            dgvTipoEquipamiento.DefaultCellStyle = estiloFilas1;
-            dgvTipoEquipamiento.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgvTipoEquipamiento.ColumnHeadersHeight = 32;
-            dgvTipoEquipamiento.EnableHeadersVisualStyles = false;
-            dgvTipoEquipamiento.BorderStyle = BorderStyle.None;
-            dgvTipoEquipamiento.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgvTipoEquipamiento.GridColor = Color.FromArgb(225, 229, 236);
-            dgvTipoEquipamiento.RowHeadersVisible = false;
-            dgvTipoEquipamiento.AllowUserToResizeRows = false;
-            dgvTipoEquipamiento.RowTemplate.Height = 28;
             // 
             // pnlEncabezado
             // 
+            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.BackColor = Color.FromArgb(24, 48, 92);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(1008, 56);
-            pnlEncabezado.Location = new Point(0, 0);
-            pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlEncabezado.TabIndex = 3;
-            pnlEncabezado.Controls.Add(lblTitulo);
             // 
             // lblTitulo
             // 
@@ -130,9 +134,9 @@
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(24, 14);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(241, 25);
-            lblTitulo.Text = "Tipos de equipamiento";
+            lblTitulo.Size = new Size(216, 25);
             lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Tipos de equipamiento";
             // 
             // FrmListadoTipoEquipamientos
             // 
@@ -148,8 +152,8 @@
             Text = "Tipos de equipamiento";
             ((System.ComponentModel.ISupportInitialize)dgvTipoEquipamiento).EndInit();
             pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

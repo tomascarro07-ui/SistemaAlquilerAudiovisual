@@ -241,7 +241,6 @@
         private ToolStripMenuItem registrarSolicitudToolStripMenuItem;
         private ToolStripMenuItem contratacionesToolStripMenuItem;
         private ToolStripMenuItem listadoDeContratacionesToolStripMenuItem;
-        private ToolStripMenuItem preparaciónDeEquipamientoToolStripMenuItem;
         private ToolStripMenuItem equipamientoToolStripMenuItem;
         private ToolStripMenuItem listadoDeEquiposToolStripMenuItem;
         private ToolStripMenuItem registrarEquipoToolStripMenuItem;

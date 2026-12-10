@@ -1,4 +1,5 @@
-﻿using AlquilerAudiovisual.Dominio;
+﻿using AlquilerAudiovisual.Desktop.Contrataciones;
+using AlquilerAudiovisual.Dominio;
 using AlquilerAudiovisual.Entities.Contrataciones;
 using AlquilerAudiovisual.Entities.Devoluciones;
 using AlquilerAudiovisual.Entities.Enumerados;
@@ -26,7 +27,7 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
             InitializeComponent();
             lblValorNumeroContratacion.Text = contratacion.IdContratacion.ToString();
 
-            foreach(Deposito deposito in gestorEquipamiento.LeerDepositos())
+            foreach (Deposito deposito in gestorEquipamiento.LeerDepositos())
             {
                 cbLugar.Items.Add(deposito.Nombre);
             }
@@ -54,7 +55,7 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
 
         private void btnRegistrarDevolucion_Click(object sender, EventArgs e)
         {
-            if(cbLugar.SelectedIndex == -1)
+            if (cbLugar.SelectedIndex == -1)
             {
                 MessageBox.Show("Elige un deposito");
                 return;
@@ -70,11 +71,11 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                 };
 
                 int i = 0;
-                foreach(SeleccionEquipo seleccion in selecciones)
+                foreach (SeleccionEquipo seleccion in selecciones)
                 {
-                    string textoEstado = Convert.ToString(dgvEquipos.Rows[i].Cells["colEstado"].Value);
-                    string observaciones = Convert.ToString(dgvEquipos.Rows[i].Cells["colObservaciones"].Value);
-                    string motivo = Convert.ToString(dgvEquipos.Rows[i].Cells["colMotivo"].Value);
+                    string textoEstado = Convert.ToString(dgvEquipos.Rows[i].Cells["colEstado"].Value) ?? "";
+                    string observaciones = Convert.ToString(dgvEquipos.Rows[i].Cells["colObservaciones"].Value) ?? "";
+                    string motivo = Convert.ToString(dgvEquipos.Rows[i].Cells["colMotivo"].Value) ?? "";
 
                     int monto = 0;
                     int.TryParse(Convert.ToString(dgvEquipos.Rows[i].Cells["colMonto"].Value), out monto);
@@ -101,7 +102,7 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                         Observaciones = observaciones
                     };
 
-                    if(monto > 0)
+                    if (monto > 0)
                     {
                         ImporteAdicional adicional = new ImporteAdicional
                         {
@@ -121,9 +122,17 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                     principal.MostrarInicio();
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            if (ParentForm is FrmPrincipal principal)
+            {
+                principal.AbrirEnPanel(new FrmListadoContrataciones());
             }
         }
     }

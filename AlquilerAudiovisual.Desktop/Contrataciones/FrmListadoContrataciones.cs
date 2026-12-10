@@ -11,6 +11,14 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         public FrmListadoContrataciones()
         {
             InitializeComponent();
+            bool esAdministrativo = Sesion.UsuarioActual?.Rol == RolUsuario.Administrativo;
+            btnRegistrarPago.Visible = esAdministrativo;
+            btnIniciarPreparacion.Visible = !esAdministrativo;
+            btnAsignarEquipos.Visible = !esAdministrativo;
+            btnCompletarPreparacion.Visible = !esAdministrativo;
+            btnEntregar.Visible = !esAdministrativo;
+            btnRegistrarDevolucion.Visible = !esAdministrativo;
+
             dgvContrataciones.AutoGenerateColumns = false;
             cbVerTipos.SelectedIndex = 0;
             CargarSolicitudes();

@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblVerSeparado = new Label();
-            cbVerTipos = new ComboBox();
             btnVolver = new Button();
             btnAgregarDeposito = new Button();
             dgvDepositos = new DataGridView();
@@ -45,24 +43,6 @@
             pnlEncabezado.SuspendLayout();
             SuspendLayout();
             // 
-            // lblVerSeparado
-            // 
-            lblVerSeparado.AutoSize = true;
-            lblVerSeparado.Location = new Point(24, 76);
-            lblVerSeparado.Name = "lblVerSeparado";
-            lblVerSeparado.Size = new Size(26, 15);
-            lblVerSeparado.TabIndex = 0;
-            lblVerSeparado.Text = "Ver:";
-            lblVerSeparado.ForeColor = Color.FromArgb(70, 80, 98);
-            // 
-            // cbVerTipos
-            // 
-            cbVerTipos.FormattingEnabled = true;
-            cbVerTipos.Location = new Point(58, 72);
-            cbVerTipos.Name = "cbVerTipos";
-            cbVerTipos.Size = new Size(200, 23);
-            cbVerTipos.TabIndex = 1;
-            // 
             // btnVolver
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -70,7 +50,7 @@
             btnVolver.Location = new Point(24, 566);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(100, 32);
-            btnVolver.TabIndex = 3;
+            btnVolver.TabIndex = 1;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
             btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
@@ -84,7 +64,7 @@
             btnAgregarDeposito.Location = new Point(134, 566);
             btnAgregarDeposito.Name = "btnAgregarDeposito";
             btnAgregarDeposito.Size = new Size(136, 32);
-            btnAgregarDeposito.TabIndex = 4;
+            btnAgregarDeposito.TabIndex = 2;
             btnAgregarDeposito.Text = "&Agregar deposito";
             btnAgregarDeposito.UseVisualStyleBackColor = false;
             btnAgregarDeposito.Click += btnAgregarDeposito_Click;
@@ -123,7 +103,7 @@
             dgvDepositos.ReadOnly = true;
             dgvDepositos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDepositos.Size = new Size(960, 450);
-            dgvDepositos.TabIndex = 2;
+            dgvDepositos.TabIndex = 0;
             dgvDepositos.AlternatingRowsDefaultCellStyle = estiloAlternas1;
             dgvDepositos.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
             dgvDepositos.DefaultCellStyle = estiloFilas1;
@@ -165,7 +145,7 @@
             pnlEncabezado.Size = new Size(1008, 56);
             pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlEncabezado.TabIndex = 5;
+            pnlEncabezado.TabIndex = 3;
             pnlEncabezado.Controls.Add(lblTitulo);
             // 
             // lblTitulo
@@ -188,8 +168,6 @@
             Controls.Add(btnAgregarDeposito);
             Controls.Add(btnVolver);
             Controls.Add(dgvDepositos);
-            Controls.Add(cbVerTipos);
-            Controls.Add(lblVerSeparado);
             Controls.Add(pnlEncabezado);
             Name = "FrmListadoDepositos";
             Text = "Depósitos";
@@ -201,8 +179,6 @@
 
         #endregion
 
-        private Label lblVerSeparado;
-        private ComboBox cbVerTipos;
         private Button btnVolver;
         private Button btnAgregarDeposito;
         private DataGridView dgvDepositos;

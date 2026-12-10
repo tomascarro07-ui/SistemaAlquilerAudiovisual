@@ -9,9 +9,11 @@ namespace AlquilerAudiovisual.Desktop.Clientes
         public FrmListadoClientes()
         {
             InitializeComponent();
+            cbVerTipos.SelectedIndex = 0;
             CargarClientes();
             dgvClientes.AutoGenerateColumns = false;
         }
+
         private void CargarClientes()
         {
             List<Cliente> clientes = gestorClientes.LeerClientes();
@@ -30,6 +32,11 @@ namespace AlquilerAudiovisual.Desktop.Clientes
             }
             dgvClientes.DataSource = null;
             dgvClientes.DataSource = clientes;
+        }
+
+        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarClientes();
         }
 
         private void btnDesactivarUsuario_Click(object sender, EventArgs e)
@@ -123,11 +130,6 @@ namespace AlquilerAudiovisual.Desktop.Clientes
             {
                 principal.MostrarInicio();
             }
-        }
-
-        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            CargarClientes();
         }
     }
 }

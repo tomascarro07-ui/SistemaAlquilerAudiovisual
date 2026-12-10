@@ -60,16 +60,19 @@
             lblVerSeparado.Name = "lblVerSeparado";
             lblVerSeparado.Size = new Size(26, 15);
             lblVerSeparado.TabIndex = 0;
-            lblVerSeparado.Text = "Ver:";
+            lblVerSeparado.Text = "Estado:";
             lblVerSeparado.ForeColor = Color.FromArgb(70, 80, 98);
             // 
             // cbVerTipos
             // 
             cbVerTipos.FormattingEnabled = true;
-            cbVerTipos.Location = new Point(58, 72);
+            cbVerTipos.Items.AddRange(new object[] { "Todos", "Disponible", "Reservado", "EnPreparacion", "Alquilado", "EnMantenimiento", "FueraDeServicio" });
+            cbVerTipos.Location = new Point(78, 72);
             cbVerTipos.Name = "cbVerTipos";
             cbVerTipos.Size = new Size(200, 23);
             cbVerTipos.TabIndex = 1;
+            cbVerTipos.SelectedIndexChanged += cbVerTipos_SelectedIndexChanged;
+            cbVerTipos.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // btnVolver
             // 

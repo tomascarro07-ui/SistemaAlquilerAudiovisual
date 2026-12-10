@@ -10,14 +10,26 @@ namespace AlquilerAudiovisual.Desktop.Solicitudes
         public FrmListadoSolicitudes()
         {
             InitializeComponent();
+            cbVerTipos.SelectedIndex = 0;
             CargarSolicitudes();
             dgvSolicitudes.AutoGenerateColumns = false;
         }
 
         private void CargarSolicitudes()
         {
+            List<Solicitud> solicitudes = gestorSolicitudes.LeerSolicitudes();
+            string? filtro = cbVerTipos.SelectedItem as string;
+            if (filtro != null && filtro != "Todas")
+            {
+                solicitudes = solicitudes.Where(s => s.Estado.ToString() == filtro).ToList();
+            }
             dgvSolicitudes.DataSource = null;
-            dgvSolicitudes.DataSource = gestorSolicitudes.LeerSolicitudes();
+            dgvSolicitudes.DataSource = solicitudes;
+        }
+
+        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarSolicitudes();
         }
 
         private void btnAgregarUsuario_Click(object sender, EventArgs e)

@@ -12,13 +12,25 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             InitializeComponent();
             dgvContrataciones.AutoGenerateColumns = false;
+            cbVerTipos.SelectedIndex = 0;
             CargarSolicitudes();
         }
 
         private void CargarSolicitudes()
         {
+            List<Contratacion> contrataciones = gestorContratacion.LeerContrataciones();
+            string? filtro = cbVerTipos.SelectedItem as string;
+            if (filtro != null && filtro != "Todas")
+            {
+                contrataciones = contrataciones.Where(c => c.Estado.ToString() == filtro).ToList();
+            }
             dgvContrataciones.DataSource = null;
-            dgvContrataciones.DataSource = gestorContratacion.LeerContrataciones();
+            dgvContrataciones.DataSource = contrataciones;
+        }
+
+        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarSolicitudes();
         }
 
         private void btnIniciarPreparacion_Click(object sender, EventArgs e)

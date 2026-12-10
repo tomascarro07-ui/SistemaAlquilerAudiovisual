@@ -11,13 +11,25 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
         public FrmListadoEquipos()
         {
             InitializeComponent();
+            cbVerTipos.SelectedIndex = 0;
+            MostrarEquipos();
+        }
+
+        private void cbVerTipos_SelectedIndexChanged(object sender, EventArgs e)
+        {
             MostrarEquipos();
         }
 
         public void MostrarEquipos()
         {
             dgvEquipos.Rows.Clear();
-            foreach (Equipo equipo in gestorEquipamiento.LeerEquipos())
+            List<Equipo> equipos = gestorEquipamiento.LeerEquipos();
+            string? filtro = cbVerTipos.SelectedItem as string;
+            if (filtro != null && filtro != "Todos")
+            {
+                equipos = equipos.Where(e => e.Estado.ToString() == filtro).ToList();
+            }
+            foreach (Equipo equipo in equipos)
             {
                 string serie = "";
                 string stock = "";
@@ -41,10 +53,9 @@ namespace AlquilerAudiovisual.Desktop.Equipamiento
                     caracteristicas += caracteristica.Nombre + ": " + caracteristica.Valor;
                 }
 
-                    dgvEquipos.Rows.Add(equipo.IdEquipo, equipo.TipoEquipamiento.Nombre, equipo.Marca, equipo.Modelo,
-                    equipo.Estado, equipo.Deposito.Nombre, serie, caracteristicas, codigo, stock);
+                dgvEquipos.Rows.Add(equipo.IdEquipo, equipo.TipoEquipamiento.Nombre, equipo.Marca, equipo.Modelo,
+                equipo.Estado, equipo.Deposito.Nombre, serie, caracteristicas, codigo, stock);
             }
-
         }
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)

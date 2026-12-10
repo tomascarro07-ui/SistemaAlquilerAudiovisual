@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblVerSeparado = new Label();
-            cbVerTipos = new ComboBox();
             btnVolver = new Button();
             btnAgregarTipoEquipamiento = new Button();
             dgvTipoEquipamiento = new DataGridView();
@@ -42,24 +40,6 @@
             pnlEncabezado.SuspendLayout();
             SuspendLayout();
             // 
-            // lblVerSeparado
-            // 
-            lblVerSeparado.AutoSize = true;
-            lblVerSeparado.Location = new Point(24, 76);
-            lblVerSeparado.Name = "lblVerSeparado";
-            lblVerSeparado.Size = new Size(26, 15);
-            lblVerSeparado.TabIndex = 0;
-            lblVerSeparado.Text = "Ver:";
-            lblVerSeparado.ForeColor = Color.FromArgb(70, 80, 98);
-            // 
-            // cbVerTipos
-            // 
-            cbVerTipos.FormattingEnabled = true;
-            cbVerTipos.Location = new Point(58, 72);
-            cbVerTipos.Name = "cbVerTipos";
-            cbVerTipos.Size = new Size(200, 23);
-            cbVerTipos.TabIndex = 1;
-            // 
             // btnVolver
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -67,7 +47,7 @@
             btnVolver.Location = new Point(24, 566);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(100, 32);
-            btnVolver.TabIndex = 3;
+            btnVolver.TabIndex = 1;
             btnVolver.Text = "&Volver";
             btnVolver.UseVisualStyleBackColor = false;
             btnVolver.ForeColor = Color.FromArgb(40, 50, 70);
@@ -81,7 +61,7 @@
             btnAgregarTipoEquipamiento.Location = new Point(134, 566);
             btnAgregarTipoEquipamiento.Name = "btnAgregarTipoEquipamiento";
             btnAgregarTipoEquipamiento.Size = new Size(213, 32);
-            btnAgregarTipoEquipamiento.TabIndex = 4;
+            btnAgregarTipoEquipamiento.TabIndex = 2;
             btnAgregarTipoEquipamiento.Text = "&Agregar tipo de equipamiento";
             btnAgregarTipoEquipamiento.UseVisualStyleBackColor = false;
             btnAgregarTipoEquipamiento.Click += btnAgregarTipoEquipamiento_Click;
@@ -119,7 +99,7 @@
             dgvTipoEquipamiento.ReadOnly = true;
             dgvTipoEquipamiento.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTipoEquipamiento.Size = new Size(960, 450);
-            dgvTipoEquipamiento.TabIndex = 2;
+            dgvTipoEquipamiento.TabIndex = 0;
             dgvTipoEquipamiento.AlternatingRowsDefaultCellStyle = estiloAlternas1;
             dgvTipoEquipamiento.ColumnHeadersDefaultCellStyle = estiloEncabezado1;
             dgvTipoEquipamiento.DefaultCellStyle = estiloFilas1;
@@ -140,7 +120,7 @@
             pnlEncabezado.Size = new Size(1008, 56);
             pnlEncabezado.Location = new Point(0, 0);
             pnlEncabezado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlEncabezado.TabIndex = 5;
+            pnlEncabezado.TabIndex = 3;
             pnlEncabezado.Controls.Add(lblTitulo);
             // 
             // lblTitulo
@@ -163,8 +143,6 @@
             Controls.Add(btnAgregarTipoEquipamiento);
             Controls.Add(btnVolver);
             Controls.Add(dgvTipoEquipamiento);
-            Controls.Add(cbVerTipos);
-            Controls.Add(lblVerSeparado);
             Controls.Add(pnlEncabezado);
             Name = "FrmListadoTipoEquipamientos";
             Text = "Tipos de equipamiento";
@@ -176,8 +154,6 @@
 
         #endregion
 
-        private Label lblVerSeparado;
-        private ComboBox cbVerTipos;
         private Button btnVolver;
         private Button btnAgregarTipoEquipamiento;
         private DataGridView dgvTipoEquipamiento;

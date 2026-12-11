@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "1mPOJyz+fF4=",
+  "dgSpecHash": "Wa8dHcNdzP4=",
   "success": true,
-  "projectFilePath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+  "projectFilePath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.21\\microsoft.bcl.cryptography.9.0.21.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.data.sqlclient\\7.1.2\\microsoft.data.sqlclient.7.1.2.nupkg.sha512",
@@ -35,5 +35,30 @@
     "C:\\Users\\Admin\\.nuget\\packages\\system.text.json\\11.0.0\\system.text.json.11.0.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\system.threading.ratelimiting\\9.0.21\\system.threading.ratelimiting.9.0.21.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "El paquete \"System.Text.Json\" 11.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0-windows"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "El paquete \"System.Text.Json\" 11.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-mr7c-36pq-2g89",
+      "projectPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0-windows"
+      ]
+    }
+  ]
 }

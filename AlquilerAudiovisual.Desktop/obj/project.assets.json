@@ -1591,11 +1591,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "projectUniqueName": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
       "projectName": "AlquilerAudiovisual.Desktop",
-      "projectPath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
+      "projectPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\AlquilerAudiovisual.Desktop.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Desktop\\obj\\",
+      "outputPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Desktop\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1617,11 +1617,11 @@
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "projectReferences": {
-            "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj": {
-              "projectPath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj"
+            "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj": {
+              "projectPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj"
             },
-            "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Entities\\AlquilerAudiovisual.Entities.csproj": {
-              "projectPath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Entities\\AlquilerAudiovisual.Entities.csproj"
+            "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Entities\\AlquilerAudiovisual.Entities.csproj": {
+              "projectPath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Entities\\AlquilerAudiovisual.Entities.csproj"
             }
           }
         }
@@ -1636,7 +1636,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net10.0-windows": {
@@ -1667,7 +1667,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1960,5 +1960,27 @@
         }
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "El paquete \"System.Text.Json\" 11.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0-windows"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "El paquete \"System.Text.Json\" 11.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-mr7c-36pq-2g89",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0-windows"
+      ]
+    }
+  ]
 }

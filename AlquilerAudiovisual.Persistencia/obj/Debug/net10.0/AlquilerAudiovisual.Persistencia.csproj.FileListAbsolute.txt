@@ -1,31 +1,30 @@
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.exe
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.deps.json
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.runtimeconfig.json
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfoInputs.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfo.cs
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.CoreCompileInputs.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\refint\AlquilerAudiovisual.Persistencia.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.genruntimeconfig.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\ref\AlquilerAudiovisual.Persistencia.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\Alquiler.26A77E81.Up2Date
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.GeneratedMSBuildEditorConfig.editorconfig
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfoInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfo.cs
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.CoreCompileInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.sourcelink.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\refint\AlquilerAudiovisual.Persistencia.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.deps.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.AssemblyReference.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\Alquiler.26A77E81.Up2Date
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\ref\AlquilerAudiovisual.Persistencia.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.deps.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.AssemblyReference.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfoInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfo.cs
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\Alquiler.26A77E81.Up2Date
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\refint\AlquilerAudiovisual.Persistencia.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\ref\AlquilerAudiovisual.Persistencia.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.deps.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.AssemblyReference.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.GeneratedMSBuildEditorConfig.editorconfig
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfoInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.AssemblyInfo.cs
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.csproj.CoreCompileInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\Alquiler.26A77E81.Up2Date
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\refint\AlquilerAudiovisual.Persistencia.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\AlquilerAudiovisual.Persistencia.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Persistencia\obj\Debug\net10.0\ref\AlquilerAudiovisual.Persistencia.dll

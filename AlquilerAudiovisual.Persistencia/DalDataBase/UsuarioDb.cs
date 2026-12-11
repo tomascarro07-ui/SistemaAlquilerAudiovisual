@@ -13,7 +13,8 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
             try
             {
                 connection.Open();
-                SqlCommand command = new SqlCommand("SELECT IdUsuario, NombreUsuario, Contrasena, Rol FROM Usuario " +
+                SqlCommand command = new SqlCommand("SELECT IdUsuario, NombreUsuario, Contrasena, Rol " +
+                    "FROM Usuario " +
                     "WHERE NombreUsuario = @NombreUsuario", connection);
                 command.Parameters.AddWithValue("@NombreUsuario", nombreUsuario);
                 SqlDataReader reader = command.ExecuteReader();

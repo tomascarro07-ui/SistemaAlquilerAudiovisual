@@ -1,17 +1,24 @@
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfoInputs.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfo.cs
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.csproj.CoreCompileInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.GeneratedMSBuildEditorConfig.editorconfig
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfoInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfo.cs
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.csproj.CoreCompileInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.sourcelink.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.deps.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\refint\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\ref\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Entities\obj\Debug\net10.0\Alquiler.73A7D894.Up2Date
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.deps.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfoInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfo.cs
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\refint\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\ref\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\Alquiler.73A7D894.Up2Date
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.deps.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\bin\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfoInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.AssemblyInfo.cs
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.csproj.CoreCompileInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\refint\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\AlquilerAudiovisual.Entities.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\ref\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Entities\obj\Debug\net10.0\Alquiler.73A7D894.Up2Date

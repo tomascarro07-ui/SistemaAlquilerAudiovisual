@@ -78,7 +78,15 @@ namespace AlquilerAudiovisual.Desktop.Devoluciones
                     string motivo = Convert.ToString(dgvEquipos.Rows[i].Cells["colMotivo"].Value) ?? "";
 
                     int monto = 0;
-                    int.TryParse(Convert.ToString(dgvEquipos.Rows[i].Cells["colMonto"].Value), out monto);
+                    string textoMonto = (Convert.ToString(dgvEquipos.Rows[i].Cells["colMonto"].Value) ?? "").Trim();
+                    if (textoMonto != "")
+                    {
+                        if (!int.TryParse(textoMonto, out monto) || monto < 0)
+                        {
+                            MessageBox.Show("El monto de la fila " + (i + 1) + " debe ser un número entero mayor o igual a 0");
+                            return;
+                        }
+                    }
 
                     EstadoDevolucion estado = EstadoDevolucion.Correcto;
                     if (textoEstado == "Daño")

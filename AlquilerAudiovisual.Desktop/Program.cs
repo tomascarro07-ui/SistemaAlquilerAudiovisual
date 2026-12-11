@@ -17,7 +17,6 @@ namespace AlquilerAudiovisual.Desktop
                 configuration.GetConnectionString("AlquilerAudiovisualConnection")
                 ?? throw new InvalidOperationException("La cadena de conexión no se encuentra en el archivo de configuración.");
             ApplicationConfiguration.Initialize();
-            ApplicationConfiguration.Initialize();
             FrmLogin login = new FrmLogin();
             if (login.ShowDialog() == DialogResult.OK)
             {

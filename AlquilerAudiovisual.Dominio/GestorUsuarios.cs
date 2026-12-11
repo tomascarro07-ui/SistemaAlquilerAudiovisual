@@ -15,7 +15,7 @@ namespace AlquilerAudiovisual.Dominio
                 throw new Exception("Debe ingresar usuario y contraseña");
             }
 
-            Usuario? usuario = dalUsuario.ObtenerUsuarioPorNombre(nombreUsuario.Trim());
+            Usuario? usuario = dalUsuario.ObtenerUsuarioPorNombre(nombreUsuario);
             if (usuario == null || usuario.Contrasena != contrasena)
             {
                 throw new Exception("Usuario o contraseña incorrectos");

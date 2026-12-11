@@ -45,7 +45,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             if (!IsSelectedRowValid())
             {
-                MessageBox.Show("Por favor seleccione una solicitud para desactivar");
+                MessageBox.Show("Por favor seleccione una contratación para iniciar la preparación");
                 return;
             }
 
@@ -86,7 +86,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             if (!IsSelectedRowValid())
             {
-                MessageBox.Show("Por favor seleccione una solicitud para completar");
+                MessageBox.Show("Por favor seleccione una contratación para completar la preparación");
                 return;
             }
 
@@ -126,7 +126,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             if (!IsSelectedRowValid())
             {
-                MessageBox.Show("Por favor seleccione una solicitud para completar");
+                MessageBox.Show("Por favor seleccione una contratación para entregar");
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             if (!IsSelectedRowValid())
             {
-                MessageBox.Show("Por favor seleccione una contratación para asignar los equipos");
+                MessageBox.Show("Por favor seleccione una contratación para registrar la devolución");
                 return;
             }
 
@@ -197,7 +197,7 @@ namespace AlquilerAudiovisual.Desktop.Contrataciones
         {
             if (!IsSelectedRowValid())
             {
-                MessageBox.Show("Por favor seleccione una solicitud para realizar el pago");
+                MessageBox.Show("Por favor seleccione una contratación para realizar el pago");
                 return;
             }
 

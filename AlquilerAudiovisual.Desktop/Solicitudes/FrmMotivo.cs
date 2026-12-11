@@ -2,7 +2,7 @@
 {
     public partial class FrmMotivo : Form
     {
-        public string Motivo { get; private set; } = "";
+        public string Motivo = "";
 
         public FrmMotivo(string titulo)
         {
@@ -18,7 +18,7 @@
                 return;
             }
 
-            Motivo = txtMotivo.Text.Trim();
+            Motivo = txtMotivo.Text;
             DialogResult = DialogResult.OK;
         }
     }

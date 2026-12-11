@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "d/yYW09S7yE=",
+  "dgSpecHash": "9O9XC1KsQZA=",
   "success": true,
-  "projectFilePath": "C:\\Proyectos\\AlquilerAudioVisual\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj",
+  "projectFilePath": "C:\\Entrega_AlquilerAudiovisual\\Solucion\\AlquilerAudiovisual.Dominio\\AlquilerAudiovisual.Dominio.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.21\\microsoft.bcl.cryptography.9.0.21.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.data.sqlclient\\7.1.2\\microsoft.data.sqlclient.7.1.2.nupkg.sha512",

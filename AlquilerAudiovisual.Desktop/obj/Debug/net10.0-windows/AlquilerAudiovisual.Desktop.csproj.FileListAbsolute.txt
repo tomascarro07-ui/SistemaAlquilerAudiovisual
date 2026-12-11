@@ -1,115 +1,196 @@
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.exe
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.deps.json
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.json
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Form1.resources
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.GenerateResource.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfoInputs.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfo.cs
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.CoreCompileInputs.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\refint\AlquilerAudiovisual.Desktop.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.genruntimeconfig.cache
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\ref\AlquilerAudiovisual.Desktop.dll
-C:\Users\Admin\OneDrive\Documentos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\Alquiler.CD73C593.Up2Date
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.AssemblyReference.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.GenerateResource.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.GeneratedMSBuildEditorConfig.editorconfig
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfoInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfo.cs
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.CoreCompileInputs.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.sourcelink.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\refint\AlquilerAudiovisual.Desktop.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.exe
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.deps.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.pdb
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\Alquiler.CD73C593.Up2Date
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.genruntimeconfig.cache
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\ref\AlquilerAudiovisual.Desktop.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Bcl.Cryptography.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Extensions.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Internal.Logging.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Memory.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Options.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Primitives.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Logging.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Tokens.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.SqlServer.Server.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IdentityModel.Tokens.Jwt.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Threading.RateLimiting.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\cs\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\de\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\es\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\it\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pl\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\tr\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmListadoClientes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmRegistroClientes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmListadoContrataciones.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmPreparacionEquipamiento.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroPagos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Devoluciones.FrmRegistroDevolucion.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmCambioEstadoEquipo.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoEquipos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistroEquipos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmPrincipal.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Reportes.FrmConsultaReportes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmListadoSolicitudes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmRegistroSolicitudes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmActualizarClientes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Properties.Resources.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmActualizarSolicitudes.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroContrataciones.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Json.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IO.Pipelines.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Encodings.Web.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Json.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\browser\lib\net10.0\System.Text.Encodings.Web.dll
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\appsettings.json
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroTarifas.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmActualizarEquipamientos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoDepositos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarDepositos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoTipoEquipamientos.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarTipoEquipamiento.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmMotivo.resources
-C:\Proyectos\AlquilerAudioVisual\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmLogin.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.exe
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\appsettings.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.deps.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.dev.json
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Bcl.Cryptography.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Extensions.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Internal.Logging.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Logging.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.SqlServer.Server.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IO.Pipelines.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Encodings.Web.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Json.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Threading.RateLimiting.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\cs\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pl\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\tr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\browser\lib\net10.0\System.Text.Encodings.Web.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.AssemblyReference.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmActualizarClientes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmListadoClientes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmRegistroClientes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmListadoContrataciones.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmPreparacionEquipamiento.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroContrataciones.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroPagos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroTarifas.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Devoluciones.FrmRegistroDevolucion.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmActualizarEquipamientos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmCambioEstadoEquipo.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoDepositos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoEquipos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoTipoEquipamientos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarDepositos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarTipoEquipamiento.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistroEquipos.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmLogin.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmPrincipal.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Properties.Resources.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Reportes.FrmConsultaReportes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmActualizarSolicitudes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmListadoSolicitudes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmMotivo.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmRegistroSolicitudes.resources
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.GenerateResource.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfoInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfo.cs
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\Alquiler.CD73C593.Up2Date
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\refint\AlquilerAudiovisual.Desktop.dll
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.genruntimeconfig.cache
+C:\Users\Admin\OneDrive\Desktop\Entrega_AlquilerAudiovisual 123\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\ref\AlquilerAudiovisual.Desktop.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.exe
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\appsettings.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.deps.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.runtimeconfig.dev.json
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Bcl.Cryptography.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Extensions.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Internal.Logging.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Options.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Abstractions.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Logging.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Tokens.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\Microsoft.SqlServer.Server.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IdentityModel.Tokens.Jwt.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.IO.Pipelines.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Encodings.Web.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Text.Json.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\System.Threading.RateLimiting.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\cs\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\de\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\es\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\it\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pl\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\tr\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\runtimes\browser\lib\net10.0\System.Text.Encodings.Web.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Dominio.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Entities.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\bin\Debug\net10.0-windows\AlquilerAudiovisual.Persistencia.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.AssemblyReference.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmActualizarClientes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmListadoClientes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Clientes.FrmRegistroClientes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmListadoContrataciones.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmPreparacionEquipamiento.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroContrataciones.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroPagos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Contrataciones.FrmRegistroTarifas.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Devoluciones.FrmRegistroDevolucion.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmActualizarEquipamientos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmCambioEstadoEquipo.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoDepositos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoEquipos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmListadoTipoEquipamientos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarDepositos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistrarTipoEquipamiento.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Equipamiento.FrmRegistroEquipos.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmLogin.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.FrmPrincipal.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Properties.Resources.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Reportes.FrmConsultaReportes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmActualizarSolicitudes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmListadoSolicitudes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmMotivo.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.Solicitudes.FrmRegistroSolicitudes.resources
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.GenerateResource.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfoInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.AssemblyInfo.cs
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.csproj.CoreCompileInputs.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\Alquiler.CD73C593.Up2Date
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\refint\AlquilerAudiovisual.Desktop.dll
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.pdb
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\AlquilerAudiovisual.Desktop.genruntimeconfig.cache
+C:\Entrega_AlquilerAudiovisual\Solucion\AlquilerAudiovisual.Desktop\obj\Debug\net10.0-windows\ref\AlquilerAudiovisual.Desktop.dll

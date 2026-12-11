@@ -31,6 +31,7 @@ namespace AlquilerAudiovisual.Desktop
             }
 
             bool esAdministrativo = Sesion.UsuarioActual.Rol == RolUsuario.Administrativo;
+
             clientesToolStripMenuItem.Visible = esAdministrativo;
             solicitudesToolStripMenuItem.Visible = esAdministrativo;
             reportesToolStripMenuItem.Visible = esAdministrativo;

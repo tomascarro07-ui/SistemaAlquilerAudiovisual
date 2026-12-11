@@ -89,11 +89,13 @@ namespace AlquilerAudiovisual.Persistencia.DalDataBase
                 }
 
                 SqlCommand comandoCambio = new SqlCommand("INSERT INTO CambioEstadoEquipo(IdEquipo, FechaCambio, NuevoEstado, Observaciones) " +
-                    "VALUES (@IdEquipo, @FechaCambio, @NuevoEstado, @Observaciones); SELECT SCOPE_IDENTITY();", connection);
+                    "VALUES (@IdEquipo, @FechaCambio, @NuevoEstado, @Observaciones)", connection);
                 comandoCambio.Parameters.AddWithValue("@IdEquipo", equipo.IdEquipo);
                 comandoCambio.Parameters.AddWithValue("@FechaCambio", cambio.FechaCambio);
                 comandoCambio.Parameters.AddWithValue("@NuevoEstado", (int)cambio.NuevoEstado);
                 comandoCambio.Parameters.AddWithValue("@Observaciones", (object?)cambio.Observaciones ?? DBNull.Value);
+                comandoCambio.ExecuteNonQuery();
+                comandoCambio.CommandText = "SELECT MAX(IdCambioEstado) FROM CambioEstadoEquipo";
                 cambio.IdCambioEstado = Convert.ToInt32(comandoCambio.ExecuteScalar());
             }
         }
